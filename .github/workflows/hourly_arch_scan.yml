@@ -1,0 +1,56 @@
+name: Hourly Architectural Intelligence Scan
+
+on:
+  schedule:
+    # Runs every hour on the hour (UTC)
+    - cron: '0 * * * *'
+  workflow_dispatch: # Allows manual & Vercel Refresh Feed API dispatch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arch-intel-hourly-scan
+  cancel-in-progress: false
+
+jobs:
+  hourly-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ArchIntel Live Ingestion, Cover Extraction & Gemini Triage
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.8-flash"
+          GEMINI_EMBEDDING_MODEL: "gemini-embedding-001"
+        run: |
+          python main.py --max-per-source 2
+
+      - name: Commit and Push Updated Case Study DB & Reports
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ reports/
+          if git diff --staged --quiet; then
+            echo "No new architectural articles or report changes to commit."
+          else
+            git commit -m "chore(scan): automated hourly architectural scan & image sync"
+            git pull --rebase origin main
+            git push origin main
+          fi

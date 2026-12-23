@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import httpx
 import markdown as md_lib
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -102,6 +103,16 @@ COLUMN_DEFS = [
         "tag_label": "Material Launch",
     },
 ]
+
+GITHUB_REPO = "ScorVoid/arch-intel-agent"
+GITHUB_WORKFLOW_FILE = "hourly_arch_scan.yml"
+GITHUB_DISPATCH_URL = (
+    f"https://api.github.com/repos/{GITHUB_REPO}/actions/workflows/{GITHUB_WORKFLOW_FILE}/dispatches"
+)
+GITHUB_RUNS_URL = (
+    f"https://api.github.com/repos/{GITHUB_REPO}/actions/workflows/{GITHUB_WORKFLOW_FILE}/runs?per_page=1"
+)
+GITHUB_API_VERSION = "2022-11-28"
 
 # Global lazy singleton & thread-safe scan state
 _db_instance: Optional[CaseStudyDatabase] = None
@@ -378,6 +389,38 @@ class BookmarkPayload(BaseModel):
     url: Optional[str] = None
 
 
+def _github_headers(token: Optional[str]) -> Dict[str, str]:
+    """Builds GitHub REST API headers without logging or exposing the token."""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": GITHUB_API_VERSION,
+        "User-Agent": "ArchIntel-Agent/4.0",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+def _get_dispatch_token() -> str:
+    return (os.getenv("GITHUB_DISPATCH_TOKEN") or "").strip()
+
+
+def _is_cloud_dispatch_mode() -> bool:
+    return os.getenv("VERCEL") == "1" or bool(_get_dispatch_token())
+
+
+def _verify_cron_secret(request: Request) -> bool:
+    """
+    Optional Bearer token verification for GET Vercel Cron invocations.
+    Only enforced when CRON_SECRET is configured AND request method is GET.
+    """
+    cron_secret = (os.getenv("CRON_SECRET") or "").strip()
+    if not cron_secret or request.method != "GET":
+        return True
+    auth_header = (request.headers.get("authorization") or "").strip()
+    return auth_header == f"Bearer {cron_secret}"
+
+
 # ---------------------------------------------------------------------
 # API Endpoints
 # ---------------------------------------------------------------------
@@ -389,15 +432,98 @@ def health_check() -> Dict[str, str]:
 @app.get("/api/status")
 def api_status() -> Dict[str, Any]:
     """Returns live scan status, last sync timestamp, active feeds, and category counts."""
-    return _get_current_status()
+    status = _get_current_status()
+    status["persistent_cloud"] = _is_cloud_dispatch_mode()
+    return status
 
 
-@app.post("/api/scan-now")
-def api_scan_now():
+@app.api_route("/api/scan-now", methods=["POST", "GET"])
+def api_scan_now(request: Request):
     """
-    Initiates a non-blocking background live architectural scan.
-    Uses a thread lock + is_scanning flag to prevent duplicate concurrent runs.
+    Triggers either:
+      - Persistent cloud scan via GitHub Actions workflow dispatch (on Vercel or when
+        GITHUB_DISPATCH_TOKEN is set), OR
+      - Local background thread writing directly to SQLite (local dev fallback).
+    Supports POST (portal button) and GET (Vercel Cron with optional CRON_SECRET Bearer auth).
     """
+    if not _verify_cron_secret(request):
+        return JSONResponse(
+            status_code=401,
+            content={"status": "error", "message": "Unauthorized: invalid or missing CRON_SECRET Bearer token."},
+        )
+
+    dispatch_token = _get_dispatch_token()
+    if _is_cloud_dispatch_mode():
+        if not dispatch_token:
+            return JSONResponse(
+                status_code=500,
+                content={
+                    "status": "error",
+                    "persistent": True,
+                    "message": "GITHUB_DISPATCH_TOKEN is not configured in Vercel environment variables.",
+                },
+            )
+
+        try:
+            with httpx.Client(timeout=12.0) as client:
+                resp = client.post(
+                    GITHUB_DISPATCH_URL,
+                    headers=_github_headers(dispatch_token),
+                    json={"ref": "main"},
+                )
+        except httpx.HTTPError as exc:
+            logger.error("GitHub workflow dispatch network error: %s", type(exc).__name__)
+            return JSONResponse(
+                status_code=502,
+                content={
+                    "status": "error",
+                    "persistent": True,
+                    "message": "Could not reach GitHub Actions API to start cloud scan.",
+                },
+            )
+
+        if resp.status_code == 204:
+            return {
+                "status": "dispatched",
+                "persistent": True,
+                "message": "Permanent cloud scan started on GitHub Actions.",
+            }
+        if resp.status_code in (401, 403):
+            return JSONResponse(
+                status_code=resp.status_code,
+                content={
+                    "status": "error",
+                    "persistent": True,
+                    "message": (
+                        "GITHUB_DISPATCH_TOKEN is expired, invalid, or missing "
+                        "'Actions: Read and write' repository permission."
+                    ),
+                },
+            )
+        if resp.status_code == 404:
+            return JSONResponse(
+                status_code=404,
+                content={
+                    "status": "error",
+                    "persistent": True,
+                    "message": (
+                        f"Workflow .github/workflows/{GITHUB_WORKFLOW_FILE} was not found on 'main'. "
+                        "Confirm the filename matches exactly."
+                    ),
+                },
+            )
+
+        logger.warning("GitHub dispatch returned unexpected status %s", resp.status_code)
+        return JSONResponse(
+            status_code=resp.status_code if 400 <= resp.status_code < 600 else 502,
+            content={
+                "status": "error",
+                "persistent": True,
+                "message": f"GitHub Actions dispatch returned HTTP {resp.status_code}.",
+            },
+        )
+
+    # Local fallback mode (not on Vercel and no GITHUB_DISPATCH_TOKEN configured)
     global is_scanning
     with _scan_lock:
         if is_scanning:
@@ -405,7 +531,8 @@ def api_scan_now():
                 status_code=409,
                 content={
                     "status": "already_scanning",
-                    "message": "A live architectural scan is already in progress.",
+                    "persistent": False,
+                    "message": "A local architectural scan is already in progress.",
                 },
             )
         is_scanning = True
@@ -415,7 +542,89 @@ def api_scan_now():
 
     return {
         "status": "scanning",
+        "persistent": False,
         "message": "Live architectural scan initiated",
+    }
+
+
+@app.get("/api/scan-progress")
+def api_scan_progress() -> Dict[str, Any]:
+    """
+    Lightweight live scan progress proxy.
+    Queries the latest GitHub Actions run when GITHUB_DISPATCH_TOKEN is configured,
+    or reflects local background scan state in local dev mode.
+    """
+    db_status = _get_current_status()
+    last_scan_utc = db_status.get("last_scan_at")
+    dispatch_token = _get_dispatch_token()
+
+    if dispatch_token:
+        try:
+            with httpx.Client(timeout=10.0) as client:
+                resp = client.get(GITHUB_RUNS_URL, headers=_github_headers(dispatch_token))
+
+            if resp.status_code == 200:
+                payload = resp.json()
+                runs = payload.get("workflow_runs") or []
+                if not runs:
+                    return {
+                        "state": "idle",
+                        "conclusion": None,
+                        "updated_at": None,
+                        "run_url": None,
+                        "last_scan_utc": last_scan_utc,
+                    }
+
+                latest = runs[0]
+                gh_status = (latest.get("status") or "idle").lower()
+                if gh_status not in ("queued", "in_progress", "completed"):
+                    gh_status = "queued" if gh_status in ("requested", "waiting", "pending") else "idle"
+
+                return {
+                    "state": gh_status,
+                    "conclusion": latest.get("conclusion"),
+                    "updated_at": latest.get("updated_at") or latest.get("created_at"),
+                    "run_url": latest.get("html_url"),
+                    "last_scan_utc": last_scan_utc,
+                }
+
+            logger.warning("GitHub scan-progress returned HTTP %s", resp.status_code)
+            return {
+                "state": "idle",
+                "conclusion": None,
+                "updated_at": None,
+                "run_url": None,
+                "last_scan_utc": last_scan_utc,
+                "error": f"GitHub API returned HTTP {resp.status_code}",
+            }
+        except httpx.HTTPError as exc:
+            logger.warning("GitHub scan-progress network error: %s", type(exc).__name__)
+            return {
+                "state": "idle",
+                "conclusion": None,
+                "updated_at": None,
+                "run_url": None,
+                "last_scan_utc": last_scan_utc,
+                "error": "Could not reach GitHub Actions API.",
+            }
+
+    # Local status mapping (no GITHUB_DISPATCH_TOKEN)
+    if is_scanning:
+        state = "in_progress"
+        conclusion = None
+    elif last_scan_utc:
+        state = "completed"
+        conclusion = "failure" if db_status.get("last_error") else "success"
+    else:
+        state = "idle"
+        conclusion = None
+
+    return {
+        "state": state,
+        "conclusion": conclusion,
+        "updated_at": last_scan_utc,
+        "run_url": None,
+        "last_scan_utc": last_scan_utc,
     }
 
 

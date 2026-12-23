@@ -135,19 +135,45 @@
     </div>
   </header>
 
-  <!-- Scanning Progress Overlay -->
-  <div id="scan-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateInk/45 backdrop-blur-sm p-4">
-    <div class="bg-white border border-hairline rounded-2xl max-w-md w-full p-8 shadow-2xl text-center">
-      <div class="w-12 h-12 mx-auto rounded-full border-2 border-hairline border-t-slateInk animate-spin mb-5"></div>
-      <div class="font-meta text-[10px] uppercase tracking-[0.22em] text-bronze mb-2">Live Pipeline Active</div>
-      <h3 class="font-display text-3xl font-semibold text-slateInk">Scanning Architectural Feeds</h3>
-      <p id="scan-overlay-msg" class="text-sm text-graphite mt-2 leading-relaxed">
-        Fetching verified RSS feeds, extracting cover photography, running Gemini 3-part triage, and updating the Case Study DB…
-      </p>
-      <div class="mt-6 h-1 w-full bg-hairline rounded-full overflow-hidden">
-        <div class="h-full w-1/2 bg-slateInk rounded-full scan-bar"></div>
+  <!-- Live Cloud Scan Progress Banner (anchored below sticky navbar) -->
+  <div id="scan-status-banner"
+       class="hidden border-b border-hairline bg-[#1A1D20] text-[#FAFAF8] sticky top-16 z-30 transition-all">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="banner-spinner" class="w-4 h-4 rounded-full border-2 border-white/25 border-t-[#D4A373] animate-spin shrink-0"></span>
+        <span id="banner-check" class="hidden w-4 h-4 rounded-full bg-emerald-500 text-slateInk items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+        <span id="banner-warn" class="hidden w-4 h-4 rounded-full bg-red-500 text-white items-center justify-center text-[10px] font-bold shrink-0">!</span>
+        <div class="min-w-0">
+          <div id="banner-phase-label" class="font-meta text-[10px] uppercase tracking-[0.18em] text-[#D4A373]">Cloud Scanner</div>
+          <p id="banner-message" class="text-xs sm:text-sm text-white/95 truncate">Initializing architectural feed scan...</p>
+        </div>
       </div>
-      <p class="mt-3 font-meta text-[10px] uppercase tracking-wider text-graphite/70">Page refreshes automatically when complete</p>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a id="banner-run-link"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="hidden font-meta text-[11px] uppercase tracking-wider text-white/80 hover:text-white underline underline-offset-4">
+          View Run Log ↗
+        </a>
+        <button id="banner-reload-btn"
+                type="button"
+                onclick="window.location.reload()"
+                class="hidden px-3.5 py-1.5 rounded-full bg-white text-slateInk hover:bg-[#D4A373] hover:text-slateInk transition-colors font-meta text-[10px] uppercase tracking-wider font-semibold">
+          Reload Latest Brief
+        </button>
+        <button id="banner-dismiss-btn"
+                type="button"
+                onclick="hideScanBanner()"
+                class="text-white/55 hover:text-white text-xs px-1.5 py-0.5"
+                aria-label="Dismiss scan banner">
+          ✕
+        </button>
+      </div>
+    </div>
+    <div id="banner-progress-track" class="h-0.5 w-full bg-white/10 overflow-hidden">
+      <div class="h-full w-1/3 bg-[#D4A373] scan-bar"></div>
     </div>
   </div>
 
@@ -177,7 +203,12 @@
 
   <script>
     const FALLBACK_IMG = 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=80';
+    const SCAN_POLL_MS = 6000;
+    const MAX_POLL_CYCLES = 55;
     let scanPollTimer = null;
+    let scanPollCount = 0;
+    let baselineUpdatedAt = null;
+    let sawActiveRun = false;
 
     function showToast(message, tone = 'dark') {
       const box = document.getElementById('toast-container');
@@ -190,76 +221,258 @@
       setTimeout(() => {
         el.style.opacity = '0';
         setTimeout(() => el.remove(), 300);
-      }, 3200);
+      }, 3600);
     }
 
-    function setScanningUI(active, message) {
-      const overlay = document.getElementById('scan-overlay');
+    function setRefreshButtonState(active, labelText) {
       const btn = document.getElementById('refresh-feed-btn');
       const icon = document.getElementById('refresh-icon');
       const label = document.getElementById('refresh-btn-label');
-      const dot = document.getElementById('live-status-dot');
-      const statusText = document.getElementById('live-status-text');
-      const overlayMsg = document.getElementById('scan-overlay-msg');
-
       if (btn) btn.disabled = active;
       if (icon) icon.classList.toggle('animate-spin', active);
-      if (label) label.textContent = active ? 'Scanning…' : 'Refresh Feed';
-      if (overlay) {
-        overlay.classList.toggle('hidden', !active);
-        overlay.classList.toggle('flex', active);
+      if (label) label.textContent = labelText || (active ? 'Scanning…' : 'Refresh Feed');
+    }
+
+    function showScanBanner({ phase, message, mode = 'running', runUrl = null, showReload = false }) {
+      const banner = document.getElementById('scan-status-banner');
+      const spinner = document.getElementById('banner-spinner');
+      const check = document.getElementById('banner-check');
+      const warn = document.getElementById('banner-warn');
+      const phaseEl = document.getElementById('banner-phase-label');
+      const msgEl = document.getElementById('banner-message');
+      const runLink = document.getElementById('banner-run-link');
+      const reloadBtn = document.getElementById('banner-reload-btn');
+      const track = document.getElementById('banner-progress-track');
+      const dot = document.getElementById('live-status-dot');
+      const statusText = document.getElementById('live-status-text');
+
+      if (!banner) return;
+      banner.classList.remove('hidden');
+      if (phaseEl) phaseEl.textContent = phase || 'Cloud Scanner';
+      if (msgEl) msgEl.textContent = message || '';
+
+      const isRunning = mode === 'running';
+      const isSuccess = mode === 'success';
+      const isError = mode === 'error';
+
+      if (spinner) spinner.classList.toggle('hidden', !isRunning);
+      if (check) {
+        check.classList.toggle('hidden', !isSuccess);
+        check.classList.toggle('inline-flex', isSuccess);
       }
-      if (overlayMsg && message) overlayMsg.textContent = message;
+      if (warn) {
+        warn.classList.toggle('hidden', !isError);
+        warn.classList.toggle('inline-flex', isError);
+      }
+      if (track) track.classList.toggle('hidden', !isRunning);
+
+      if (runLink) {
+        if (runUrl) {
+          runLink.href = runUrl;
+          runLink.classList.remove('hidden');
+        } else {
+          runLink.classList.add('hidden');
+        }
+      }
+      if (reloadBtn) reloadBtn.classList.toggle('hidden', !showReload);
+
       if (dot) {
-        dot.classList.toggle('bg-amber-500', active);
-        dot.classList.toggle('bg-emerald-600', !active);
+        dot.classList.toggle('bg-amber-500', isRunning);
+        dot.classList.toggle('bg-emerald-600', !isRunning && !isError);
+        dot.classList.toggle('bg-red-500', isError);
       }
-      if (statusText && active) {
+      if (statusText && isRunning) {
         statusText.textContent = 'LIVE SCANNING IN PROGRESS…';
       }
     }
 
-    async function pollScanStatus() {
-      try {
-        const res = await fetch('/api/status', { cache: 'no-store' });
-        const data = await res.json();
-        const statusText = document.getElementById('live-status-text');
+    function hideScanBanner() {
+      const banner = document.getElementById('scan-status-banner');
+      if (banner) banner.classList.add('hidden');
+      if (scanPollTimer) {
+        clearTimeout(scanPollTimer);
+        scanPollTimer = null;
+      }
+    }
 
-        if (data.is_scanning) {
-          scanPollTimer = setTimeout(pollScanStatus, 2000);
-        } else {
-          if (statusText) {
-            statusText.textContent = `LIVE SCANNING ACTIVE • Last synced ${data.last_scan_relative}`;
-          }
-          setScanningUI(false);
-          if (data.last_error) {
-            showToast(`Scan finished with warning: ${data.last_error}`, 'error');
-          } else {
-            showToast('Feed refreshed — loading latest architectural intelligence…', 'sage');
-            setTimeout(() => window.location.reload(), 650);
-          }
+    async function pollScanProgress() {
+      scanPollCount += 1;
+      if (scanPollCount > MAX_POLL_CYCLES) {
+        setRefreshButtonState(false, 'Refresh Feed');
+        showScanBanner({
+          phase: 'Still Processing',
+          message: 'Cloud scan is taking longer than expected. Check the run log or reload shortly.',
+          mode: 'error',
+          showReload: true,
+        });
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/scan-progress', { cache: 'no-store' });
+        const data = await res.json();
+        const state = data.state || 'idle';
+        const conclusion = data.conclusion || null;
+        const runUrl = data.run_url || null;
+        const updatedAt = data.updated_at || null;
+
+        if (state === 'queued') {
+          sawActiveRun = true;
+          showScanBanner({
+            phase: 'Queued',
+            message: 'Queued in cloud scanner...',
+            mode: 'running',
+            runUrl,
+          });
+          scanPollTimer = setTimeout(pollScanProgress, SCAN_POLL_MS);
+          return;
         }
+
+        if (state === 'in_progress') {
+          sawActiveRun = true;
+          showScanBanner({
+            phase: 'Live Scan Running',
+            message: 'Live scanning verified architectural & material sources with Gemini AI...',
+            mode: 'running',
+            runUrl,
+          });
+          scanPollTimer = setTimeout(pollScanProgress, SCAN_POLL_MS);
+          return;
+        }
+
+        if (state === 'completed') {
+          const isNewRun = sawActiveRun || (baselineUpdatedAt && updatedAt && updatedAt !== baselineUpdatedAt);
+          if (!isNewRun && scanPollCount < 5) {
+            showScanBanner({
+              phase: 'Dispatching',
+              message: 'Waiting for newly dispatched cloud scan to appear in GitHub Actions...',
+              mode: 'running',
+              runUrl,
+            });
+            scanPollTimer = setTimeout(pollScanProgress, SCAN_POLL_MS);
+            return;
+          }
+
+          setRefreshButtonState(false, 'Refresh Feed');
+          if (conclusion === 'success' || conclusion === null) {
+            showScanBanner({
+              phase: 'Scan Complete',
+              message: 'Database permanently updated! Syncing fresh Vercel build...',
+              mode: 'success',
+              runUrl,
+              showReload: true,
+            });
+            const statusText = document.getElementById('live-status-text');
+            if (statusText) statusText.textContent = 'LIVE SCANNING ACTIVE • Last synced just now';
+            showToast('Permanent cloud scan complete! Reloading latest brief...', 'sage');
+            setTimeout(() => window.location.reload(), 12000);
+          } else {
+            showScanBanner({
+              phase: 'Scan Failed',
+              message: `Cloud scan finished with status "${conclusion}". Open the run log to inspect details.`,
+              mode: 'error',
+              runUrl,
+              showReload: false,
+            });
+          }
+          return;
+        }
+
+        // Idle state while waiting for run registration
+        if (data.error) {
+          setRefreshButtonState(false, 'Refresh Feed');
+          showScanBanner({
+            phase: 'Status Warning',
+            message: data.error,
+            mode: 'error',
+            showReload: true,
+          });
+          return;
+        }
+
+        scanPollTimer = setTimeout(pollScanProgress, SCAN_POLL_MS);
       } catch (err) {
-        setScanningUI(false);
-        showToast('Could not reach status endpoint.', 'error');
+        setRefreshButtonState(false, 'Refresh Feed');
+        showScanBanner({
+          phase: 'Connection Error',
+          message: 'Could not reach /api/scan-progress. Please try again.',
+          mode: 'error',
+        });
       }
     }
 
     async function triggerLiveScan() {
-      setScanningUI(true, 'Live architectural scan initiated. Pulling verified feeds & cover photography…');
+      if (scanPollTimer) clearTimeout(scanPollTimer);
+      scanPollCount = 0;
+      sawActiveRun = false;
+      baselineUpdatedAt = null;
+
+      setRefreshButtonState(true, 'Dispatching…');
+      showScanBanner({
+        phase: 'Initiating Scan',
+        message: 'Dispatching live architectural scan...',
+        mode: 'running',
+      });
+
+      // Capture baseline latest run timestamp so we detect the newly triggered run cleanly
+      try {
+        const preRes = await fetch('/api/scan-progress', { cache: 'no-store' });
+        if (preRes.ok) {
+          const preData = await preRes.json();
+          baselineUpdatedAt = preData.updated_at || null;
+        }
+      } catch (_) {}
+
       try {
         const res = await fetch('/api/scan-now', { method: 'POST' });
         const data = await res.json();
+
         if (res.status === 409 || data.status === 'already_scanning') {
-          showToast('A scan is already running — monitoring progress…');
-        } else if (data.status !== 'scanning') {
-          throw new Error(data.message || 'Scan could not be initiated');
+          sawActiveRun = true;
+          setRefreshButtonState(true, 'Scanning…');
+          showScanBanner({
+            phase: 'Already Running',
+            message: 'Live scanning verified architectural & material sources with Gemini AI...',
+            mode: 'running',
+          });
+          scanPollTimer = setTimeout(pollScanProgress, SCAN_POLL_MS);
+          return;
         }
-        if (scanPollTimer) clearTimeout(scanPollTimer);
-        scanPollTimer = setTimeout(pollScanStatus, 1800);
+
+        if (!res.ok || data.status === 'error') {
+          setRefreshButtonState(false, 'Refresh Feed');
+          showScanBanner({
+            phase: 'Dispatch Failed',
+            message: data.message || 'Could not start architectural scan.',
+            mode: 'error',
+          });
+          return;
+        }
+
+        setRefreshButtonState(true, 'Scanning…');
+        if (data.status === 'dispatched') {
+          showScanBanner({
+            phase: 'Queued',
+            message: 'Queued in cloud scanner...',
+            mode: 'running',
+          });
+        } else {
+          sawActiveRun = true;
+          showScanBanner({
+            phase: 'Live Scan Running',
+            message: 'Live scanning verified architectural & material sources with Gemini AI...',
+            mode: 'running',
+          });
+        }
+
+        scanPollTimer = setTimeout(pollScanProgress, SCAN_POLL_MS);
       } catch (err) {
-        setScanningUI(false);
-        showToast(`Scan error: ${err.message}`, 'error');
+        setRefreshButtonState(false, 'Refresh Feed');
+        showScanBanner({
+          phase: 'Network Error',
+          message: `Scan request failed: ${err.message}`,
+          mode: 'error',
+        });
       }
     }
 
@@ -279,9 +492,7 @@
         const saved = !!data.is_bookmarked;
         document.querySelectorAll(`[data-doc-id="${CSS.escape(id)}"]`).forEach((el) => {
           el.setAttribute('data-saved', saved ? 'true' : 'false');
-          el.classList.toggle('bg-slateInk', saved && el.dataset.style === 'pill');
-          el.classList.toggle('text-white', saved && el.dataset.style === 'pill');
-          el.classList.toggle('text-bronze', saved && el.dataset.style !== 'pill');
+          el.classList.toggle('text-bronze', saved);
           const lbl = el.querySelector('.bm-label');
           if (lbl) lbl.textContent = saved ? 'Saved' : 'Save to Case Studies';
           const svg = el.querySelector('svg');
@@ -295,11 +506,17 @@
       }
     }
 
-    // Resume status polling if page loaded during an active scan
+    // Resume polling if page loaded while a local scan is actively running
     {% if status.is_scanning %}
     window.addEventListener('DOMContentLoaded', () => {
-      setScanningUI(true);
-      scanPollTimer = setTimeout(pollScanStatus, 2000);
+      sawActiveRun = true;
+      setRefreshButtonState(true, 'Scanning…');
+      showScanBanner({
+        phase: 'Live Scan Running',
+        message: 'Live scanning verified architectural & material sources with Gemini AI...',
+        mode: 'running',
+      });
+      scanPollTimer = setTimeout(pollScanProgress, SCAN_POLL_MS);
     });
     {% endif %}
   </script>
