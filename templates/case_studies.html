@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}Case Study Search Engine — ArchIntel-Agent{% endblock %}
+
+{% block content %}
+<!-- Search Hero -->
+<section class="drafting-grid border-b border-rule">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <div class="max-w-3xl mb-6">
+      <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-blueprint mb-2">
+        <span>Verified Precedent Archive • SQLite Vector DB</span>
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl leading-[1.06] text-ink tracking-tight">
+        Case Study Search Engine
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-stoneMuted leading-relaxed">
+        Query {{ total_db_count }} verified architectural, interior, and material precedents by design brief,
+        typology, or material specification — with direct links to the original publications.
+      </p>
+    </div>
+
+    <!-- Search & Filter Form -->
+    <form method="get" action="/case-studies" class="bg-white border border-rule rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <label for="q-input" class="sr-only">Search architectural case studies</label>
+          <input id="q-input"
+                 type="text"
+                 name="q"
+                 value="{{ query }}"
+                 placeholder="e.g. adaptive reuse brick warehouse, timber R&D facility, coastal hospitality..."
+                 class="w-full rounded-lg border border-rule bg-[#FAF8F4] px-4 py-3 text-sm text-ink placeholder:text-stoneMuted/70 focus:outline-none focus:bg-white focus:border-blueprint transition-colors" />
+        </div>
+        <button type="submit"
+                class="px-6 py-3 rounded-lg bg-ink text-paper text-sm font-medium hover:bg-blueprint transition-colors shrink-0">
+          Search Precedents
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div>
+          <label for="category-select" class="block font-mono text-[10px] uppercase tracking-wider text-stoneMuted mb-1">Category</label>
+          <select id="category-select" name="category"
+                  class="w-full rounded-lg border border-rule bg-[#FAF8F4] px-3 py-2 text-xs text-ink focus:outline-none focus:border-blueprint">
+            {% for value, label in category_options %}
+            <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="typology-select" class="block font-mono text-[10px] uppercase tracking-wider text-stoneMuted mb-1">Project Typology</label>
+          <select id="typology-select" name="typology"
+                  class="w-full rounded-lg border border-rule bg-[#FAF8F4] px-3 py-2 text-xs text-ink focus:outline-none focus:border-blueprint">
+            <option value="ALL" {% if selected_typology == 'ALL' %}selected{% endif %}>All Typologies</option>
+            {% for typ in typologies %}
+            <option value="{{ typ }}" {% if selected_typology == typ %}selected{% endif %}>{{ typ }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="material-select" class="block font-mono text-[10px] uppercase tracking-wider text-stoneMuted mb-1">Material Filter</label>
+          <select id="material-select" name="material"
+                  class="w-full rounded-lg border border-rule bg-[#FAF8F4] px-3 py-2 text-xs text-ink focus:outline-none focus:border-blueprint">
+            <option value="ALL" {% if selected_material == 'ALL' %}selected{% endif %}>All Materials</option>
+            {% for mat in materials %}
+            <option value="{{ mat }}" {% if selected_material == mat %}selected{% endif %}>{{ mat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Prompt Suggestions -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-stoneMuted">Try:</span>
+          <a href="/case-studies?q=adaptive+reuse+power+station+brick" class="px-2.5 py-1 rounded-full bg-[#F2EEE6] text-ink/80 hover:bg-blueprint hover:text-white transition-colors">Adaptive reuse brick</a>
+          <a href="/case-studies?q=timber+cultural+opera+house" class="px-2.5 py-1 rounded-full bg-[#F2EEE6] text-ink/80 hover:bg-blueprint hover:text-white transition-colors">Timber &amp; cultural</a>
+          <a href="/case-studies?q=hospitality+restaurant+terrazzo+oak" class="px-2.5 py-1 rounded-full bg-[#F2EEE6] text-ink/80 hover:bg-blueprint hover:text-white transition-colors">Hospitality interiors</a>
+          <a href="/case-studies?material=Concrete" class="px-2.5 py-1 rounded-full bg-[#F2EEE6] text-ink/80 hover:bg-sage hover:text-white transition-colors">Concrete</a>
+        </div>
+        {% if has_active_filters %}
+        <a href="/case-studies" class="font-mono text-[11px] text-terracotta hover:underline underline-offset-4">
+          Reset Filters ×
+        </a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-3 border-b border-rule">
+    <div class="text-sm text-ink">
+      Showing <strong class="font-mono">{{ results|length }}</strong> verified case stud{{ 'y' if results|length == 1 else 'ies' }}
+      {% if query %}matching <span class="font-medium text-blueprint">“{{ query }}”</span>{% endif %}
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+      {% if selected_category != 'ALL' %}
+      <span class="px-2 py-0.5 rounded bg-blueprint/10 text-blueprint">{{ selected_category }}</span>
+      {% endif %}
+      {% if selected_typology != 'ALL' %}
+      <span class="px-2 py-0.5 rounded bg-terracotta/10 text-terracotta">Typology: {{ selected_typology }}</span>
+      {% endif %}
+      {% if selected_material != 'ALL' %}
+      <span class="px-2 py-0.5 rounded bg-sage/10 text-sage">Material: {{ selected_material }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if results %}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {% for item in results %}
+    <article class="bg-white border border-rule rounded-xl p-6 flex flex-col justify-between hover:border-ink/35 hover:shadow-sm transition-all">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full
+              {% if item.category == 'ARCHITECTURAL_NEWS' %}bg-blueprint/10 text-blueprint
+              {% elif item.category == 'INTERIOR_NEWS' %}bg-terracotta/10 text-terracotta
+              {% else %}bg-sage/10 text-sage{% endif %}">
+              {{ item.category_label }}
+            </span>
+            {% if item.project_typology %}
+            <span class="text-[11px] text-stoneMuted border border-rule rounded-full px-2.5 py-0.5">
+              {{ item.project_typology }}
+            </span>
+            {% endif %}
+          </div>
+          {% if item.match_pct is not none %}
+          <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-ink text-paper shrink-0">
+            {{ item.match_pct }}% Match
+          </span>
+          {% endif %}
+        </div>
+
+        <h2 class="font-serif text-2xl leading-snug text-ink mb-2">
+          <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="hover:text-blueprint transition-colors">
+            {{ item.title }}
+          </a>
+        </h2>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-stoneMuted mb-4">
+          {% if item.source_name %}
+          <span><strong class="font-medium text-ink/80">Source:</strong> {{ item.source_name }}</span>
+          {% endif %}
+          {% if item.architect_or_manufacturer and item.architect_or_manufacturer != 'Unknown' %}
+          <span><strong class="font-medium text-ink/80">Studio / Brand:</strong> {{ item.architect_or_manufacturer }}</span>
+          {% endif %}
+          {% if item.climate_or_location %}
+          <span><strong class="font-medium text-ink/80">Location:</strong> {{ item.climate_or_location }}</span>
+          {% endif %}
+        </div>
+
+        {% if item.materials_list %}
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          {% for mat in item.materials_list %}
+          <a href="/case-studies?material={{ mat | urlencode }}"
+             class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F2EEE6] text-ink/80 border border-rule hover:border-sage hover:text-sage transition-colors {% if selected_material|lower == mat|lower %}border-sage text-sage bg-sage/10{% endif %}">
+            {{ mat }}
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if item.bullets %}
+        <ul class="space-y-1.5 border-t border-rule/70 pt-3.5 text-sm text-[#3F3A34] leading-relaxed">
+          {% for bullet in item.bullets %}
+          <li class="flex items-start gap-2.5">
+            <span class="mt-2 w-1 h-1 rounded-full shrink-0 bg-ink/40"></span>
+            <span>{{ bullet }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-rule/60 flex items-center justify-between text-xs">
+        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1 font-medium text-blueprint hover:underline underline-offset-4">
+          <span>Verified Source</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        {% if item.publish_date %}
+        <span class="font-mono text-[11px] text-stoneMuted">{{ item.publish_date[:16] }}</span>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="bg-white border border-rule rounded-xl p-12 text-center">
+    <p class="font-serif text-2xl text-ink">No matching case studies found</p>
+    <p class="text-sm text-stoneMuted mt-2 max-w-md mx-auto">
+      Try broadening your query, choosing a different typology, or clearing the active material filter.
+    </p>
+    <a href="/case-studies"
+       class="mt-5 inline-flex items-center px-4 py-2 rounded-lg bg-ink text-paper text-xs font-medium hover:bg-blueprint transition-colors">
+      Show All Verified Case Studies
+    </a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
