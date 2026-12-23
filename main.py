@@ -15,6 +15,7 @@ import argparse
 import logging
 from datetime import datetime
 from pathlib import Path
+from typing import Optional
 from dotenv import load_dotenv
 
 # Ensure the root directory is on the python search path
@@ -29,7 +30,7 @@ from src.digest_builder import DailyDigestBuilder
 
 # Top-level ASGI exports for Vercel Serverless Runtime
 # Guarantees Vercel finds 'app', 'application', or 'handler' if it targets main.py
-from api.index import app
+from app import app
 application = app
 handler = app
 
@@ -41,6 +42,73 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 )
 logger = logging.getLogger("ArchIntel.Main")
+
+
+def run_scan_cycle(
+    max_per_source: int = 1,
+    max_sources: Optional[int] = 4,
+    skip_indexing: bool = False,
+) -> dict:
+    """
+    Executes a bounded ingestion, Gemini 3-part triage, SQLite indexing,
+    and daily brief update cycle. Safe for on-demand background scans from FastAPI.
+    """
+    from datetime import timezone
+
+    load_dotenv()
+    start_time = datetime.now(timezone.utc)
+    ingestor = FeedIngestor()
+    enabled_sources = [s for s in ingestor.sources if s.get("enabled", True)]
+    if max_sources is not None:
+        enabled_sources = enabled_sources[:max_sources]
+
+    raw_articles = []
+    for src in enabled_sources:
+        try:
+            raw_articles.extend(ingestor.ingest_feed(src, max_items=max_per_source))
+        except Exception as e:
+            logger.warning(f"Error ingesting {src.get('name')}: {e}")
+
+    triage_engine = AITriageEngine()
+    triaged_items = []
+    for article in raw_articles:
+        try:
+            analysis = triage_engine.triage_article(article)
+            triaged_items.append({"article": article, "analysis": analysis})
+        except Exception as e:
+            logger.warning(f"Error triaging '{article.get('title')}': {e}")
+
+    indexed_count = 0
+    total_now = 0
+    db = CaseStudyDatabase()
+    if not skip_indexing:
+        for item in triaged_items:
+            if db.index_article(item["article"], item["analysis"]):
+                indexed_count += 1
+        try:
+            db.export_seed_json()
+        except Exception as e:
+            logger.warning(f"Seed JSON export skipped: {e}")
+    total_now = db.get_total_count()
+
+    report_name = None
+    if triaged_items:
+        try:
+            builder = DailyDigestBuilder()
+            report_file = builder.generate_digest(triaged_items, run_date=datetime.now())
+            report_name = report_file.name if report_file else None
+        except Exception as e:
+            logger.warning(f"Daily digest update skipped: {e}")
+
+    return {
+        "status": "completed",
+        "sources_polled": len(enabled_sources),
+        "ingested_count": len(raw_articles),
+        "indexed_count": indexed_count,
+        "total_now": total_now,
+        "report_name": report_name,
+        "timestamp": start_time.isoformat(),
+    }
 
 
 def run_pipeline(max_per_source: int = 3, skip_indexing: bool = False):

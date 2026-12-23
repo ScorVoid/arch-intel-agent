@@ -1,266 +1,252 @@
 {% extends "base.html" %}
-{% block title %}Daily 3-Part Brief — ArchIntel-Agent{% endblock %}
+{% block title %}Daily Brief — ArchIntel Architectural Intelligence Portal{% endblock %}
 
 {% block content %}
-<!-- Editorial Hero -->
-<section class="drafting-grid border-b border-rule">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+<!-- Editorial Masthead & Metrics -->
+<section class="subtle-grid border-b border-hairline">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-terracotta mb-3">
+        <div class="inline-flex items-center gap-2 font-meta text-[11px] uppercase tracking-[0.2em] text-bronze mb-2.5">
           <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-          <span>Verified Editorial Digest • {{ brief.date }}</span>
+          <span>Editorial Issue • {{ brief_date }}</span>
+          {% if report_filename %}
+          <span class="text-hairline">|</span>
+          <span class="text-graphite">{{ report_filename }}</span>
+          {% endif %}
         </div>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-ink tracking-tight">
-          Daily Architectural &amp; Material Brief
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-[64px] font-semibold leading-[0.98] tracking-tight text-slateInk">
+          Architectural Intelligence Brief
         </h1>
-        <p class="mt-3 text-sm sm:text-base text-stoneMuted max-w-2xl leading-relaxed">
-          Three-part intelligence compiled from vetted global &amp; Indian publications — partitioned across
-          built architecture, spatial interiors, and newly launched materials.
+        <p class="mt-3 text-sm sm:text-base text-graphite max-w-2xl leading-relaxed">
+          Visual three-pillar curation from verified global and Indian publications — uniting built works,
+          spatial interiors, and breakthrough material launches in one studio journal.
         </p>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-        {% if available_reports|length > 1 %}
-        <form method="get" action="/" class="flex items-center gap-2">
-          <label for="report-select" class="sr-only">Select report edition</label>
-          <select id="report-select" name="report" onchange="this.form.submit()"
-                  class="bg-white border border-rule rounded-lg px-3 py-2 text-xs font-mono text-ink focus:outline-none focus:border-ink">
-            {% for fname in available_reports %}
-            <option value="{{ fname }}" {% if fname == brief.filename %}selected{% endif %}>{{ fname }}</option>
-            {% endfor %}
-          </select>
-        </form>
-        {% endif %}
-        <a href="/case-studies"
-           class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-blueprint text-white text-xs sm:text-sm font-medium hover:bg-[#162944] transition-colors shadow-sm">
-          <span>Explore Case Study DB</span>
-          <span aria-hidden="true">→</span>
-        </a>
+      <!-- Column View Switcher -->
+      <div class="flex flex-wrap items-center gap-1.5 bg-white border border-hairline rounded-full p-1 self-start lg:self-end shadow-sm" role="group" aria-label="Grid layout filter">
+        <button type="button" data-col-filter="all"
+                class="col-filter-btn px-3.5 py-1.5 rounded-full font-meta text-[11px] uppercase tracking-wider font-medium bg-slateInk text-linen transition-colors">
+          3-Column Grid
+        </button>
+        {% for col in columns %}
+        <button type="button" data-col-filter="{{ col.id }}"
+                class="col-filter-btn px-3.5 py-1.5 rounded-full font-meta text-[11px] uppercase tracking-wider font-medium text-graphite hover:text-slateInk transition-colors">
+          {{ col.short_title }}
+        </button>
+        {% endfor %}
       </div>
     </div>
 
-    <!-- Executive Metrics Strip -->
-    {% if brief.metrics %}
-    <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-      {% for metric in brief.metrics %}
-      <div class="bg-white/90 border border-rule rounded-lg px-4 py-3">
-        <div class="font-mono text-2xl font-medium text-ink leading-none">{{ metric.value }}</div>
-        <div class="mt-1.5 text-[11px] uppercase tracking-wider text-stoneMuted leading-snug">{{ metric.label }}</div>
+    <!-- 4 Architectural Metrics Cards -->
+    <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border border-hairline rounded-xl px-5 py-4 flex items-end justify-between">
+        <div>
+          <div class="font-meta text-[10px] uppercase tracking-[0.18em] text-graphite">Active Feeds</div>
+          <div class="font-display text-4xl font-bold text-slateInk leading-none mt-2">{{ status.active_feeds }}</div>
+        </div>
+        <span class="font-meta text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#F3F1EC] text-sage">Verified</span>
       </div>
-      {% endfor %}
+
+      <div class="bg-white border border-hairline rounded-xl px-5 py-4 flex items-end justify-between">
+        <div>
+          <div class="font-meta text-[10px] uppercase tracking-[0.18em] text-graphite">Architectural Projects</div>
+          <div class="font-display text-4xl font-bold text-slateInk leading-none mt-2">{{ status.counts.architecture }}</div>
+        </div>
+        <span class="w-2.5 h-2.5 rounded-full bg-slateInk"></span>
+      </div>
+
+      <div class="bg-white border border-hairline rounded-xl px-5 py-4 flex items-end justify-between">
+        <div>
+          <div class="font-meta text-[10px] uppercase tracking-[0.18em] text-graphite">Interior Works</div>
+          <div class="font-display text-4xl font-bold text-slateInk leading-none mt-2">{{ status.counts.interiors }}</div>
+        </div>
+        <span class="w-2.5 h-2.5 rounded-full bg-bronze"></span>
+      </div>
+
+      <div class="bg-white border border-hairline rounded-xl px-5 py-4 flex items-end justify-between">
+        <div>
+          <div class="font-meta text-[10px] uppercase tracking-[0.18em] text-graphite">Material Launches</div>
+          <div class="font-display text-4xl font-bold text-slateInk leading-none mt-2">{{ status.counts.materials }}</div>
+        </div>
+        <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+      </div>
     </div>
-    {% endif %}
   </div>
 </section>
 
-<!-- 3-Part Tabbed Brief -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  {% if not brief.has_content %}
-  <div class="bg-white border border-rule rounded-xl p-12 text-center">
-    <p class="font-serif text-2xl text-ink">No daily brief reports found yet.</p>
-    <p class="text-sm text-stoneMuted mt-2">Run <code class="font-mono text-xs bg-[#EDE8DF] px-2 py-0.5 rounded">python main.py</code> to generate the first brief in <code class="font-mono text-xs bg-[#EDE8DF] px-2 py-0.5 rounded">reports/</code>.</p>
-  </div>
-  {% else %}
-  <!-- Tab Controls -->
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-rule mb-8">
-    <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto -mb-px" role="tablist" aria-label="Daily brief categories">
-      {% for sec in brief.sections %}
-      <button type="button"
-              role="tab"
-              data-tab-target="{{ sec.id }}"
-              aria-selected="{{ 'true' if loop.first else 'false' }}"
-              class="brief-tab whitespace-nowrap px-3 sm:px-4 py-3.5 text-xs sm:text-sm font-medium border-b-2 transition-colors flex items-center gap-2 {% if loop.first %}border-ink text-ink{% else %}border-transparent text-stoneMuted hover:text-ink{% endif %}">
-        <span>{{ sec.title }}</span>
-        <span class="font-mono text-[11px] px-1.5 py-0.5 rounded-full bg-black/5 text-stoneMuted">{{ sec.count }}</span>
-      </button>
-      {% endfor %}
-    </div>
-
-    <div class="pb-3 md:pb-0 flex items-center justify-between md:justify-end gap-3 text-xs">
-      {% if brief.filename %}
-      <span class="font-mono text-[11px] text-stoneMuted hidden sm:inline">{{ brief.filename }}</span>
-      {% endif %}
-      <button type="button" id="toggle-all-btn"
-              class="px-3 py-1.5 rounded-md border border-rule bg-white text-stoneMuted hover:text-ink hover:border-ink/40 transition-colors font-medium">
-        Show All 3 Sections
-      </button>
-    </div>
-  </div>
-
-  <!-- Tab Panels -->
-  <div class="space-y-12">
-    {% for sec in brief.sections %}
-    <div id="panel-{{ sec.id }}"
-         role="tabpanel"
-         data-section-panel="{{ sec.id }}"
-         class="brief-panel {% if not loop.first %}hidden{% endif %}">
-      <!-- Section Heading -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-        <div>
-          <div class="flex items-center gap-2.5 mb-1">
-            <span class="font-mono text-xs px-2 py-0.5 rounded {% if sec.accent == 'slate' %}bg-blueprint/10 text-blueprint{% elif sec.accent == 'terracotta' %}bg-terracotta/10 text-terracotta{% else %}bg-sage/10 text-sage{% endif %}">
-              SECTION {{ sec.number }}
-            </span>
-            <span class="text-xs text-stoneMuted font-mono">{{ sec.count }} curated item{{ '' if sec.count == 1 else 's' }}</span>
-          </div>
-          <h2 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">{{ sec.title }}</h2>
-          <p class="text-sm text-stoneMuted mt-1">{{ sec.subtitle }}</p>
+<!-- Three-Column Visual Editorial Grid -->
+<section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div id="editorial-columns-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+    {% for col in columns %}
+    <div data-column="{{ col.id }}" class="editorial-col space-y-6">
+      <!-- Column Header -->
+      <div class="border-b-2 pb-4 {% if col.accent_color == 'navy' %}border-slateInk{% elif col.accent_color == 'bronze' %}border-bronze{% else %}border-sage{% endif %}">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="font-meta text-[10px] uppercase tracking-[0.22em] font-semibold {% if col.accent_color == 'navy' %}text-navy{% elif col.accent_color == 'bronze' %}text-bronze{% else %}text-sage{% endif %}">
+            COLUMN {{ col.number }}
+          </span>
+          <span class="font-meta text-[11px] text-graphite">{{ col.count }} {{ 'story' if col.count == 1 else 'stories' }}</span>
         </div>
+        <h2 class="font-display text-3xl font-bold text-slateInk tracking-tight">{{ col.title }}</h2>
+        <p class="text-xs text-graphite mt-1 leading-relaxed">{{ col.subtitle }}</p>
       </div>
 
-      {% if sec.articles %}
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {% for art in sec.articles %}
-        <article class="bg-white border border-rule rounded-xl p-6 flex flex-col justify-between hover:border-ink/35 hover:shadow-sm transition-all">
-          <div>
-            <!-- Card Top Meta -->
-            <div class="flex items-center justify-between gap-3 mb-3">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-mono text-[11px] text-stoneMuted">{{ "%02d"|format(loop.index) }}</span>
-                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full {% if sec.accent == 'slate' %}bg-blueprint/10 text-blueprint{% elif sec.accent == 'terracotta' %}bg-terracotta/10 text-terracotta{% else %}bg-sage/10 text-sage{% endif %}">
-                  {{ art.source }}
-                </span>
-                {% if art.typology %}
-                <span class="text-[11px] text-stoneMuted border border-rule rounded-full px-2.5 py-0.5">
-                  {{ art.typology }}
-                </span>
-                {% endif %}
-              </div>
+      <!-- Cards Stack -->
+      <div class="cards-stack grid grid-cols-1 gap-6">
+        {% for card in col.cards %}
+        <article class="arch-card rounded-xl overflow-hidden flex flex-col">
+          <!-- Full-Bleed Cover Image -->
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#ECE8E0]">
+            <a href="{{ card.url }}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
+              <img src="{{ card.image_url }}"
+                   alt="{{ card.title }}"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src=FALLBACK_IMG;"
+                   class="cover-img w-full h-full object-cover" />
+            </a>
+            <!-- Subtle Scrim -->
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15"></div>
+
+            <!-- Overlay Category Badge -->
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full font-meta text-[10px] uppercase tracking-[0.14em] font-medium backdrop-blur-sm {{ col.badge_class }}">
+              {{ col.tag_label }}
+            </span>
+
+            <!-- Reading Time Pill -->
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-slateInk font-meta text-[10px] tracking-wide backdrop-blur-sm">
+              {{ card.reading_time }}
+            </span>
+
+            <!-- Overlay Location Pill -->
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/55 text-white font-meta text-[10px] tracking-wide backdrop-blur-sm truncate max-w-[75%]">
+                <svg class="w-3 h-3 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span class="truncate">{{ card.location }}</span>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-white/90 text-slateInk font-meta text-[9px] uppercase tracking-wider font-semibold shrink-0">
+                {{ card.source_name }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 flex-1 flex flex-col">
+            <!-- Typology Badge & Firm -->
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <span class="px-2 py-0.5 rounded border border-hairline bg-[#FAF8F4] font-meta text-[10px] uppercase tracking-wider text-slateInk/80">
+                {{ card.project_typology }}
+              </span>
             </div>
 
-            <!-- Title -->
-            <h3 class="font-serif text-2xl leading-snug text-ink mb-2">
-              {% if art.url %}
-              <a href="{{ art.url }}" target="_blank" rel="noopener noreferrer" class="hover:text-blueprint transition-colors">
-                {{ art.title }}
+            <!-- Editorial Headline -->
+            <h3 class="font-headline text-[21px] font-semibold leading-[1.24] text-slateInk mb-1.5">
+              <a href="{{ card.url }}" target="_blank" rel="noopener noreferrer" class="hover:text-bronze transition-colors">
+                {{ card.title }}
               </a>
-              {% else %}
-              {{ art.title }}
-              {% endif %}
             </h3>
 
-            <!-- Studio & Location -->
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-stoneMuted mb-4">
-              {% if art.studio %}
-              <span><strong class="font-medium text-ink/80">Studio / Brand:</strong> {{ art.studio }}</span>
-              {% endif %}
-              {% if art.location %}
-              <span><strong class="font-medium text-ink/80">Context:</strong> {{ art.location }}</span>
-              {% endif %}
+            <!-- Architect / Firm / Manufacturer -->
+            <div class="font-meta text-xs text-graphite mb-3.5">
+              <span class="text-slateInk/55 uppercase text-[10px] tracking-wider mr-1">By</span>
+              <span class="font-medium text-slateInk">{{ card.architect_or_manufacturer }}</span>
             </div>
 
-            <!-- Materials -->
-            {% if art.materials %}
-            <div class="flex flex-wrap gap-1.5 mb-4">
-              {% for mat in art.materials %}
+            <!-- 3 Clean Bullet Summaries -->
+            {% if card.bullets %}
+            <ul class="space-y-2 border-t border-hairline/80 pt-3.5 text-[13px] leading-relaxed text-[#3B4046] mb-4">
+              {% for b in card.bullets %}
+              <li class="flex items-start gap-2">
+                <span class="mt-2 w-1 h-1 rounded-full shrink-0 {% if col.accent_color == 'navy' %}bg-navy{% elif col.accent_color == 'bronze' %}bg-bronze{% else %}bg-sage{% endif %}"></span>
+                <span>{{ b }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+
+            <!-- Material Tag Pills -->
+            {% if card.materials_list %}
+            <div class="flex flex-wrap gap-1.5 mt-auto mb-4">
+              {% for mat in card.materials_list %}
               <a href="/case-studies?material={{ mat | urlencode }}"
-                 class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F2EEE6] text-ink/80 border border-rule hover:border-sage hover:text-sage transition-colors">
+                 class="px-2 py-0.5 rounded-full bg-[#F3F1EC] border border-hairline font-meta text-[10px] text-slateInk/80 hover:border-sage hover:text-sage transition-colors">
                 {{ mat }}
               </a>
               {% endfor %}
             </div>
             {% endif %}
 
-            <!-- Takeaways -->
-            {% if art.takeaways %}
-            <ul class="space-y-2 border-t border-rule/70 pt-4 text-sm text-[#3F3A34] leading-relaxed">
-              {% for bullet in art.takeaways %}
-              <li class="flex items-start gap-2.5">
-                <span class="mt-2 w-1 h-1 rounded-full shrink-0 {% if sec.accent == 'slate' %}bg-blueprint{% elif sec.accent == 'terracotta' %}bg-terracotta{% else %}bg-sage{% endif %}"></span>
-                <span>{{ bullet }}</span>
-              </li>
-              {% endfor %}
-            </ul>
-            {% endif %}
-          </div>
+            <!-- Card Footer Actions -->
+            <div class="pt-3.5 border-t border-hairline/80 flex items-center justify-between gap-2 text-xs">
+              <a href="{{ card.url }}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 font-meta text-[11px] uppercase tracking-wider font-semibold text-navy hover:text-bronze transition-colors">
+                <span>Read Source</span>
+                <span aria-hidden="true">↗</span>
+              </a>
 
-          {% if art.url %}
-          <div class="mt-5 pt-3 border-t border-rule/60 flex items-center justify-between text-xs">
-            <a href="{{ art.url }}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1 font-medium text-blueprint hover:underline underline-offset-4">
-              <span>Read Verified Source</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="/case-studies?q={{ art.title | urlencode }}"
-               class="text-stoneMuted hover:text-ink transition-colors">
-              Find Similar →
-            </a>
+              <button type="button"
+                      onclick="toggleBookmark(this)"
+                      data-doc-id="{{ card.id }}"
+                      data-saved="{{ 'true' if card.is_bookmarked else 'false' }}"
+                      class="inline-flex items-center gap-1.5 font-meta text-[11px] font-medium transition-colors {% if card.is_bookmarked %}text-bronze{% else %}text-graphite hover:text-slateInk{% endif %}">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="{% if card.is_bookmarked %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span class="bm-label">{% if card.is_bookmarked %}Saved{% else %}Save to Case Studies{% endif %}</span>
+              </button>
+            </div>
           </div>
-          {% endif %}
         </article>
+        {% else %}
+        <div class="bg-white border border-hairline rounded-xl p-8 text-center text-sm text-graphite">
+          No stories in this column yet. Click <strong class="text-slateInk">Refresh Feed</strong> to trigger a live scan.
+        </div>
         {% endfor %}
       </div>
-      {% elif sec.fallback_html %}
-      <div class="bg-white border border-rule rounded-xl p-6 prose-brief">
-        {{ sec.fallback_html | safe }}
-      </div>
-      {% else %}
-      <div class="bg-white border border-rule rounded-xl p-10 text-center text-sm text-stoneMuted">
-        No verified items captured in this section for the selected cycle.
-      </div>
-      {% endif %}
     </div>
     {% endfor %}
   </div>
-  {% endif %}
 </section>
 
 <script>
   (function () {
-    const tabs = Array.from(document.querySelectorAll('.brief-tab'));
-    const panels = Array.from(document.querySelectorAll('.brief-panel'));
-    const toggleAllBtn = document.getElementById('toggle-all-btn');
-    let showingAll = false;
+    const btns = Array.from(document.querySelectorAll('.col-filter-btn'));
+    const cols = Array.from(document.querySelectorAll('.editorial-col'));
+    const grid = document.getElementById('editorial-columns-grid');
 
-    function activateTab(targetId, updateHash = true) {
-      showingAll = false;
-      if (toggleAllBtn) toggleAllBtn.textContent = 'Show All 3 Sections';
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.colFilter;
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-slateInk', active);
+          b.classList.toggle('text-linen', active);
+          b.classList.toggle('text-graphite', !active);
+        });
 
-      tabs.forEach((tab) => {
-        const isActive = tab.dataset.tabTarget === targetId;
-        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        tab.classList.toggle('border-ink', isActive);
-        tab.classList.toggle('text-ink', isActive);
-        tab.classList.toggle('border-transparent', !isActive);
-        tab.classList.toggle('text-stoneMuted', !isActive);
-      });
-
-      panels.forEach((panel) => {
-        panel.classList.toggle('hidden', panel.dataset.sectionPanel !== targetId);
-      });
-
-      if (updateHash && history.replaceState) {
-        history.replaceState(null, '', '#' + targetId);
-      }
-    }
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => activateTab(tab.dataset.tabTarget));
-    });
-
-    if (toggleAllBtn) {
-      toggleAllBtn.addEventListener('click', () => {
-        showingAll = !showingAll;
-        if (showingAll) {
-          panels.forEach((p) => p.classList.remove('hidden'));
-          tabs.forEach((t) => {
-            t.setAttribute('aria-selected', 'true');
-            t.classList.remove('border-ink', 'text-ink');
-            t.classList.add('border-transparent', 'text-stoneMuted');
+        if (target === 'all') {
+          grid.className = 'grid grid-cols-1 lg:grid-cols-3 gap-8 items-start';
+          cols.forEach((c) => {
+            c.classList.remove('hidden');
+            const stack = c.querySelector('.cards-stack');
+            if (stack) stack.className = 'cards-stack grid grid-cols-1 gap-6';
           });
-          toggleAllBtn.textContent = 'Return to Tab View';
         } else {
-          activateTab(tabs[0]?.dataset.tabTarget || 'architecture');
+          grid.className = 'grid grid-cols-1 gap-8';
+          cols.forEach((c) => {
+            const match = c.dataset.column === target;
+            c.classList.toggle('hidden', !match);
+            const stack = c.querySelector('.cards-stack');
+            if (stack && match) {
+              stack.className = 'cards-stack grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+            }
+          });
         }
       });
-    }
-
-    // Honor URL hash on load (e.g., /#interiors or /#materials)
-    const initialHash = window.location.hash.replace('#', '');
-    if (initialHash && panels.some((p) => p.dataset.sectionPanel === initialHash)) {
-      activateTab(initialHash, false);
-    }
+    });
   })();
 </script>
 {% endblock %}

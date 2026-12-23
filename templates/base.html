@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}ArchIntel-Agent — Architectural Intelligence{% endblock %}</title>
+  <title>{% block title %}ArchIntel — Architectural Intelligence Portal{% endblock %}</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            headline: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            meta: ['"Space Grotesk"', 'Inter', 'sans-serif'],
           },
           colors: {
-            paper: '#F7F4EE',
-            ink: '#171717',
-            stoneMuted: '#6B645C',
-            rule: '#E4DED3',
-            blueprint: '#1D3557',
-            terracotta: '#9A5B2F',
-            sage: '#2D6A4F',
+            linen: '#FAFAF8',
+            slateInk: '#1A1D20',
+            graphite: '#5B6168',
+            hairline: '#E6E2DA',
+            bronze: '#9E6240',
+            navy: '#243447',
+            sage: '#2D5D4E',
           }
         }
       }
@@ -32,74 +33,275 @@
   </script>
   <style>
     body {
-      background-color: #F7F4EE;
-      color: #171717;
+      background-color: #FAFAF8;
+      color: #1A1D20;
       font-family: 'Inter', system-ui, sans-serif;
     }
-    .drafting-grid {
-      background-image:
-        linear-gradient(to right, rgba(23, 23, 23, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(23, 23, 23, 0.035) 1px, transparent 1px);
-      background-size: 32px 32px;
+    .arch-card {
+      background: #FFFFFF;
+      border: 1px solid #E6E2DA;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
     }
-    .prose-brief h3 { font-family: 'Instrument Serif', serif; font-size: 1.5rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-    .prose-brief p { margin-bottom: 0.75rem; color: #3F3A34; line-height: 1.65; }
-    .prose-brief ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; color: #3F3A34; }
-    .prose-brief a { color: #1D3557; text-decoration: underline; text-underline-offset: 3px; }
-    .prose-brief code { font-family: 'JetBrains Mono', monospace; font-size: 0.8em; background: #EDE8DF; padding: 0.125rem 0.375rem; border-radius: 0.25rem; }
+    .arch-card:hover {
+      border-color: rgba(26, 29, 32, 0.28);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -18px rgba(26, 29, 32, 0.16);
+    }
+    .arch-card:hover .cover-img {
+      transform: scale(1.045);
+    }
+    .cover-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .subtle-grid {
+      background-image:
+        linear-gradient(to right, rgba(26, 29, 32, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 29, 32, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    @keyframes scanPulse {
+      0%, 100% { transform: translateX(-100%); }
+      50% { transform: translateX(100%); }
+    }
+    .scan-bar {
+      animation: scanPulse 1.8s ease-in-out infinite;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-blueprint selection:text-white">
-  <!-- Navigation -->
-  <header class="sticky top-0 z-40 border-b border-rule bg-[#F7F4EE]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 group">
-        <div class="w-8 h-8 rounded border border-ink/80 bg-ink text-paper flex items-center justify-center font-mono text-xs font-medium tracking-tighter group-hover:bg-blueprint group-hover:border-blueprint transition-colors">
+<body class="min-h-screen flex flex-col antialiased selection:bg-slateInk selection:text-linen">
+  <!-- Persistent Editorial Top Bar -->
+  <header class="sticky top-0 z-40 bg-[#FAFAF8]/92 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-8 h-8 bg-slateInk text-linen flex items-center justify-center font-meta text-xs font-bold tracking-tight group-hover:bg-bronze transition-colors">
           AI
         </div>
-        <div class="leading-tight">
-          <div class="font-serif text-xl tracking-tight text-ink">ArchIntel<span class="text-terracotta">.</span></div>
-          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-stoneMuted hidden sm:block">Architectural Intelligence</div>
+        <div class="leading-none">
+          <div class="font-display text-2xl font-bold tracking-tight text-slateInk">ArchIntel<span class="text-bronze">.</span></div>
+          <div class="font-meta text-[9px] uppercase tracking-[0.22em] text-graphite hidden sm:block mt-0.5">Architectural Intelligence</div>
         </div>
       </a>
 
-      <nav class="flex items-center gap-1 sm:gap-2">
+      <!-- Primary Navigation -->
+      <nav class="hidden md:flex items-center gap-1">
         <a href="/"
-           class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors {% if active_page == 'brief' %}bg-ink text-paper{% else %}text-stoneMuted hover:text-ink hover:bg-black/5{% endif %}">
+           class="px-4 py-1.5 rounded-full font-meta text-xs uppercase tracking-[0.12em] font-medium transition-colors {% if active_page == 'brief' %}bg-slateInk text-linen{% else %}text-graphite hover:text-slateInk hover:bg-black/5{% endif %}">
           Daily Brief
         </a>
         <a href="/case-studies"
-           class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 {% if active_page == 'case_studies' %}bg-ink text-paper{% else %}text-stoneMuted hover:text-ink hover:bg-black/5{% endif %}">
-          <span>Case Studies</span>
-          <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-full {% if active_page == 'case_studies' %}bg-white/20 text-paper{% else %}bg-black/5 text-stoneMuted{% endif %}">
+           class="px-4 py-1.5 rounded-full font-meta text-xs uppercase tracking-[0.12em] font-medium transition-colors flex items-center gap-2 {% if active_page == 'case_studies' %}bg-slateInk text-linen{% else %}text-graphite hover:text-slateInk hover:bg-black/5{% endif %}">
+          <span>Case Studies DB</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] {% if active_page == 'case_studies' %}bg-white/20 text-white{% else %}bg-black/5 text-slateInk{% endif %}" id="nav-db-count">
             {{ total_db_count }}
           </span>
         </a>
       </nav>
+
+      <!-- Live Status Badge + Refresh Feed Button -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div id="live-status-pill"
+             class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-hairline bg-white font-meta text-[10px] uppercase tracking-[0.12em] text-graphite">
+          <span id="live-status-dot" class="w-2 h-2 rounded-full {% if status.is_scanning %}bg-amber-500 animate-ping{% else %}bg-emerald-600 animate-pulse{% endif %}"></span>
+          <span id="live-status-text">
+            {% if status.is_scanning %}
+              LIVE SCANNING IN PROGRESS
+            {% else %}
+              LIVE SCANNING ACTIVE • Last synced {{ status.last_scan_relative }}
+            {% endif %}
+          </span>
+        </div>
+
+        <button type="button"
+                id="refresh-feed-btn"
+                onclick="triggerLiveScan()"
+                class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-slateInk text-linen hover:bg-bronze transition-colors font-meta text-[11px] uppercase tracking-[0.12em] font-medium shadow-sm disabled:opacity-60 disabled:cursor-wait">
+          <svg id="refresh-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+            <path d="M21 3v5h-5"/>
+          </svg>
+          <span id="refresh-btn-label">Refresh Feed</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Strip -->
+    <div class="md:hidden border-t border-hairline/70 px-4 py-2 flex items-center justify-between gap-2 bg-[#FAFAF8]">
+      <div class="flex items-center gap-2">
+        <a href="/" class="px-3 py-1 rounded-full font-meta text-[10px] uppercase tracking-wider {% if active_page == 'brief' %}bg-slateInk text-linen{% else %}text-graphite bg-black/5{% endif %}">Daily Brief</a>
+        <a href="/case-studies" class="px-3 py-1 rounded-full font-meta text-[10px] uppercase tracking-wider {% if active_page == 'case_studies' %}bg-slateInk text-linen{% else %}text-graphite bg-black/5{% endif %}">Case Studies ({{ total_db_count }})</a>
+      </div>
+      <span class="font-meta text-[10px] text-graphite truncate">{{ status.last_scan_relative }}</span>
     </div>
   </header>
+
+  <!-- Scanning Progress Overlay -->
+  <div id="scan-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateInk/45 backdrop-blur-sm p-4">
+    <div class="bg-white border border-hairline rounded-2xl max-w-md w-full p-8 shadow-2xl text-center">
+      <div class="w-12 h-12 mx-auto rounded-full border-2 border-hairline border-t-slateInk animate-spin mb-5"></div>
+      <div class="font-meta text-[10px] uppercase tracking-[0.22em] text-bronze mb-2">Live Pipeline Active</div>
+      <h3 class="font-display text-3xl font-semibold text-slateInk">Scanning Architectural Feeds</h3>
+      <p id="scan-overlay-msg" class="text-sm text-graphite mt-2 leading-relaxed">
+        Fetching verified RSS feeds, extracting cover photography, running Gemini 3-part triage, and updating the Case Study DB…
+      </p>
+      <div class="mt-6 h-1 w-full bg-hairline rounded-full overflow-hidden">
+        <div class="h-full w-1/2 bg-slateInk rounded-full scan-bar"></div>
+      </div>
+      <p class="mt-3 font-meta text-[10px] uppercase tracking-wider text-graphite/70">Page refreshes automatically when complete</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Main Content -->
   <main class="flex-1">
     {% block content %}{% endblock %}
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-rule mt-16 bg-[#F2EEE6]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stoneMuted">
-      <div class="flex items-center gap-3">
-        <span class="font-serif text-base text-ink">ArchIntel-Agent</span>
-        <span class="text-rule">|</span>
-        <span>Zero-trust curation from verified global &amp; Indian architectural publications.</span>
+  <!-- Editorial Footer -->
+  <footer class="border-t border-hairline mt-20 bg-[#F3F1EC]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-display text-2xl font-bold text-slateInk">ArchIntel<span class="text-bronze">.</span></div>
+        <p class="text-xs text-graphite mt-1">Curated from strictly whitelisted global &amp; Indian architectural publications with zero-hallucination triage.</p>
       </div>
-      <div class="flex items-center gap-4 font-mono text-[11px]">
-        <a href="/api/health" class="hover:text-ink transition-colors">Status</a>
-        <span>•</span>
-        <a href="/case-studies" class="hover:text-ink transition-colors">Precedent DB ({{ total_db_count }})</a>
-        <span>•</span>
-        <a href="https://github.com/ScorVoid/arch-intel-agent" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub ↗</a>
+      <div class="flex flex-wrap items-center gap-5 font-meta text-[11px] uppercase tracking-[0.12em] text-graphite">
+        <a href="/api/status" class="hover:text-slateInk transition-colors">Status JSON</a>
+        <a href="/api/health" class="hover:text-slateInk transition-colors">Health</a>
+        <a href="/case-studies?saved=true" class="hover:text-slateInk transition-colors">Saved Shortlist</a>
+        <a href="https://github.com/ScorVoid/arch-intel-agent" target="_blank" rel="noopener noreferrer" class="hover:text-slateInk transition-colors">GitHub ↗</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    const FALLBACK_IMG = 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=80';
+    let scanPollTimer = null;
+
+    function showToast(message, tone = 'dark') {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const el = document.createElement('div');
+      const bg = tone === 'error' ? 'bg-red-900 text-white' : tone === 'sage' ? 'bg-sage text-white' : 'bg-slateInk text-linen';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-lg shadow-lg text-xs font-meta tracking-wide ${bg} transition-opacity duration-300`;
+      el.textContent = message;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function setScanningUI(active, message) {
+      const overlay = document.getElementById('scan-overlay');
+      const btn = document.getElementById('refresh-feed-btn');
+      const icon = document.getElementById('refresh-icon');
+      const label = document.getElementById('refresh-btn-label');
+      const dot = document.getElementById('live-status-dot');
+      const statusText = document.getElementById('live-status-text');
+      const overlayMsg = document.getElementById('scan-overlay-msg');
+
+      if (btn) btn.disabled = active;
+      if (icon) icon.classList.toggle('animate-spin', active);
+      if (label) label.textContent = active ? 'Scanning…' : 'Refresh Feed';
+      if (overlay) {
+        overlay.classList.toggle('hidden', !active);
+        overlay.classList.toggle('flex', active);
+      }
+      if (overlayMsg && message) overlayMsg.textContent = message;
+      if (dot) {
+        dot.classList.toggle('bg-amber-500', active);
+        dot.classList.toggle('bg-emerald-600', !active);
+      }
+      if (statusText && active) {
+        statusText.textContent = 'LIVE SCANNING IN PROGRESS…';
+      }
+    }
+
+    async function pollScanStatus() {
+      try {
+        const res = await fetch('/api/status', { cache: 'no-store' });
+        const data = await res.json();
+        const statusText = document.getElementById('live-status-text');
+
+        if (data.is_scanning) {
+          scanPollTimer = setTimeout(pollScanStatus, 2000);
+        } else {
+          if (statusText) {
+            statusText.textContent = `LIVE SCANNING ACTIVE • Last synced ${data.last_scan_relative}`;
+          }
+          setScanningUI(false);
+          if (data.last_error) {
+            showToast(`Scan finished with warning: ${data.last_error}`, 'error');
+          } else {
+            showToast('Feed refreshed — loading latest architectural intelligence…', 'sage');
+            setTimeout(() => window.location.reload(), 650);
+          }
+        }
+      } catch (err) {
+        setScanningUI(false);
+        showToast('Could not reach status endpoint.', 'error');
+      }
+    }
+
+    async function triggerLiveScan() {
+      setScanningUI(true, 'Live architectural scan initiated. Pulling verified feeds & cover photography…');
+      try {
+        const res = await fetch('/api/scan-now', { method: 'POST' });
+        const data = await res.json();
+        if (res.status === 409 || data.status === 'already_scanning') {
+          showToast('A scan is already running — monitoring progress…');
+        } else if (data.status !== 'scanning') {
+          throw new Error(data.message || 'Scan could not be initiated');
+        }
+        if (scanPollTimer) clearTimeout(scanPollTimer);
+        scanPollTimer = setTimeout(pollScanStatus, 1800);
+      } catch (err) {
+        setScanningUI(false);
+        showToast(`Scan error: ${err.message}`, 'error');
+      }
+    }
+
+    async function toggleBookmark(btn) {
+      const id = btn.getAttribute('data-doc-id');
+      if (!id) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/bookmark', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id }),
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || 'Bookmark failed');
+
+        const saved = !!data.is_bookmarked;
+        document.querySelectorAll(`[data-doc-id="${CSS.escape(id)}"]`).forEach((el) => {
+          el.setAttribute('data-saved', saved ? 'true' : 'false');
+          el.classList.toggle('bg-slateInk', saved && el.dataset.style === 'pill');
+          el.classList.toggle('text-white', saved && el.dataset.style === 'pill');
+          el.classList.toggle('text-bronze', saved && el.dataset.style !== 'pill');
+          const lbl = el.querySelector('.bm-label');
+          if (lbl) lbl.textContent = saved ? 'Saved' : 'Save to Case Studies';
+          const svg = el.querySelector('svg');
+          if (svg) svg.setAttribute('fill', saved ? 'currentColor' : 'none');
+        });
+        showToast(saved ? 'Saved to Case Studies shortlist.' : 'Removed from shortlist.');
+      } catch (err) {
+        showToast('Could not update bookmark.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Resume status polling if page loaded during an active scan
+    {% if status.is_scanning %}
+    window.addEventListener('DOMContentLoaded', () => {
+      setScanningUI(true);
+      scanPollTimer = setTimeout(pollScanStatus, 2000);
+    });
+    {% endif %}
+  </script>
 </body>
 </html>

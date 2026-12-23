@@ -7,27 +7,32 @@ Architectural Design Notes for AI Engineering:
 1. Why Vector Embeddings for Architecture?
    Architects search using descriptive, conceptual language:
    "Hospitality project in a humid coastal climate using sustainable timber and perforated brick"
-   Traditional keyword search fails when an article discusses "resorts", "tropical shores", "CLT mass timber",
-   and "porous terracotta screens". Vector embeddings map both the user's prompt and the articles
-   into an n-dimensional geometric space where conceptual similarity translates directly to vector proximity.
+   Vector embeddings map both the user's prompt and articles into an n-dimensional
+   geometric space where conceptual similarity translates directly to vector proximity.
 2. Production SQLite + Dense Vector Search:
-   Using SQLite with NumPy vector similarity offers distinct enterprise advantages:
-   - Zero compilation overhead: Standard library SQLite requires no external C++ toolchains on Windows.
-   - Atomic persistence: All case study records and embeddings reside in `data/case_studies_db/case_studies.sqlite3`.
-   - Hybrid Filtering: Combines hard SQL filters (`category`, `typology`) with dense semantic ranking.
+   - Zero compilation overhead (stdlib sqlite3).
+   - Atomic persistence in `data/case_studies_db/case_studies.sqlite3`.
+   - Rich editorial metadata: `image_url`, `architect_or_manufacturer`, `location`,
+     `materials_list` (JSON array), `reading_time`, and `timestamp`.
+   - Hybrid filtering: combines SQL metadata filters (`category`, `typology`,
+     `location`, `material`) with dense cosine similarity ranking.
 3. Offline & Online Embedding Support:
-   When `GEMINI_API_KEY` is provided, high-dimensional embeddings are generated via Google GenAI's
-   `text-embedding-004`. In offline/test mode, an intelligent fallback vectorizer allows local testing.
+   Uses Google GenAI embeddings when `GEMINI_API_KEY` is configured, with a
+   deterministic fallback vectorizer for offline/local execution.
 """
 
-import os
 import json
-import sqlite3
 import logging
+import os
+import sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import Any, Dict, List, Optional
+
 import numpy as np
 from dotenv import load_dotenv
+
+from src.ingestor import estimate_reading_time, get_fallback_image, is_valid_image_url
 
 load_dotenv()
 logger = logging.getLogger("ArchIntel.CaseStudyDB")
@@ -35,29 +40,74 @@ logger = logging.getLogger("ArchIntel.CaseStudyDB")
 DEFAULT_DB_DIR = Path(__file__).resolve().parent.parent / "data" / "case_studies_db"
 DEFAULT_DB_PATH = DEFAULT_DB_DIR / "case_studies.sqlite3"
 
+_CASE_STUDY_SELECT = """
+    SELECT id, url, title, source_name, publish_date, category,
+           architect_or_manufacturer, project_typology, climate_or_location,
+           location, materials_used, materials_list, image_url, reading_time,
+           timestamp, bullet_1, bullet_2, bullet_3, is_bookmarked
+    FROM case_studies
+"""
+
 
 def _resolve_db_path(custom_path: Optional[Path] = None) -> Path:
     if custom_path:
         return custom_path
-    
-    # If on Vercel serverless environment, copy packaged database to writable /tmp
+
+    # On Vercel serverless runtime, copy packaged database to writable /tmp
     if os.environ.get("VERCEL") == "1":
         tmp_db = Path("/tmp/case_studies.sqlite3")
         if not tmp_db.exists() and DEFAULT_DB_PATH.exists():
             try:
                 import shutil
+
                 shutil.copyfile(str(DEFAULT_DB_PATH), str(tmp_db))
                 logger.info("Copied packaged SQLite database to /tmp/case_studies.sqlite3 for Vercel")
             except Exception as e:
                 logger.warning(f"Failed to copy DB to /tmp: {e}")
         return tmp_db
-        
+
     return DEFAULT_DB_PATH
+
+
+def _parse_materials_list(raw_list: Optional[str], fallback_csv: Optional[str]) -> List[str]:
+    """Safely deserializes materials_list JSON array or falls back to comma-separated text."""
+    if raw_list:
+        try:
+            parsed = json.loads(raw_list)
+            if isinstance(parsed, list):
+                return [str(m).strip() for m in parsed if str(m).strip() and str(m).strip().upper() != "N/A"]
+        except Exception:
+            pass
+    if fallback_csv and fallback_csv.strip().upper() != "N/A":
+        return [m.strip() for m in fallback_csv.split(",") if m.strip()]
+    return []
+
+
+def _enrich_row(row_dict: Dict[str, Any]) -> Dict[str, Any]:
+    """Ensures every returned record carries normalized editorial fields & cover photography."""
+    data = dict(row_dict)
+    mats = _parse_materials_list(data.get("materials_list"), data.get("materials_used"))
+    data["materials_list"] = mats
+    if not data.get("location"):
+        data["location"] = data.get("climate_or_location") or "Global"
+    if not is_valid_image_url(data.get("image_url")):
+        data["image_url"] = get_fallback_image(
+            category=data.get("category") or "",
+            typology=data.get("project_typology") or "",
+            materials=data.get("materials_used") or "",
+            title=data.get("title") or "",
+            seed=data.get("url") or data.get("id") or "",
+        )
+    if not data.get("reading_time"):
+        combined = " ".join(str(data.get(k) or "") for k in ("bullet_1", "bullet_2", "bullet_3"))
+        data["reading_time"] = estimate_reading_time(combined)
+    return data
 
 
 class CaseStudyDatabase:
     """
-    Manages persistent indexing and semantic retrieval of architectural precedents in SQLite.
+    Manages persistent indexing, editorial enrichment, and semantic retrieval
+    of architectural precedents in SQLite.
     """
 
     def __init__(self, db_path: Optional[Path] = None):
@@ -69,7 +119,6 @@ class CaseStudyDatabase:
 
         self._init_db()
 
-        # Connect to Google GenAI for embeddings if API key is provided
         self.api_key = os.getenv("GEMINI_API_KEY")
         self.embedding_model = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
         self.genai_client = None
@@ -77,6 +126,7 @@ class CaseStudyDatabase:
         if self.api_key and self.api_key != "YOUR_GEMINI_API_KEY_HERE":
             try:
                 from google import genai
+
                 self.genai_client = genai.Client(api_key=self.api_key)
                 logger.info(f"Initialized Google GenAI Embeddings client ({self.embedding_model})")
             except Exception as e:
@@ -88,7 +138,7 @@ class CaseStudyDatabase:
         return conn
 
     def _init_db(self):
-        """Creates the case studies table and indexes if not already present."""
+        """Creates table, applies non-destructive column migrations, seeds & backfills."""
         try:
             with self._get_connection() as conn:
                 conn.execute("""
@@ -102,7 +152,12 @@ class CaseStudyDatabase:
                         architect_or_manufacturer TEXT,
                         project_typology TEXT,
                         climate_or_location TEXT,
+                        location TEXT,
                         materials_used TEXT,
+                        materials_list TEXT,
+                        image_url TEXT,
+                        reading_time TEXT,
+                        timestamp TEXT,
                         bullet_1 TEXT,
                         bullet_2 TEXT,
                         bullet_3 TEXT,
@@ -113,14 +168,25 @@ class CaseStudyDatabase:
                 """)
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_category ON case_studies(category)")
                 conn.execute("CREATE INDEX IF NOT EXISTS idx_typology ON case_studies(project_typology)")
-                
-                # Safe column migration for existing tables
-                try:
-                    conn.execute("ALTER TABLE case_studies ADD COLUMN is_bookmarked INTEGER DEFAULT 0")
-                except Exception:
-                    pass  # Column already exists
 
-                # Auto-seed from data/seed_case_studies.json if database is empty (e.g. freshly booted on Vercel)
+                # Safe migrations for pre-existing databases
+                migrations = [
+                    ("is_bookmarked", "INTEGER DEFAULT 0"),
+                    ("image_url", "TEXT"),
+                    ("location", "TEXT"),
+                    ("materials_list", "TEXT"),
+                    ("reading_time", "TEXT"),
+                    ("timestamp", "TEXT"),
+                ]
+                existing_cols = {r[1] for r in conn.execute("PRAGMA table_info(case_studies)").fetchall()}
+                for col_name, col_type in migrations:
+                    if col_name not in existing_cols:
+                        try:
+                            conn.execute(f"ALTER TABLE case_studies ADD COLUMN {col_name} {col_type}")
+                        except Exception:
+                            pass
+
+                # Auto-seed from data/seed_case_studies.json if DB is empty
                 try:
                     count = conn.execute("SELECT COUNT(*) FROM case_studies").fetchone()[0]
                     if count == 0:
@@ -128,40 +194,117 @@ class CaseStudyDatabase:
                         if seed_path.exists():
                             with open(seed_path, "r", encoding="utf-8") as f:
                                 seed_data = json.load(f)
+                            now_iso = datetime.now(timezone.utc).isoformat()
                             for row in seed_data:
-                                conn.execute("""
+                                mat_list = row.get("materials_list")
+                                if isinstance(mat_list, list):
+                                    mat_list_json = json.dumps(mat_list)
+                                elif isinstance(mat_list, str) and mat_list.strip():
+                                    mat_list_json = mat_list
+                                else:
+                                    mat_list_json = json.dumps(_parse_materials_list(None, row.get("materials_used")))
+
+                                img = row.get("image_url")
+                                if not is_valid_image_url(img):
+                                    img = get_fallback_image(
+                                        category=row.get("category") or "",
+                                        typology=row.get("project_typology") or "",
+                                        materials=row.get("materials_used") or "",
+                                        title=row.get("title") or "",
+                                        seed=row.get("url") or row.get("id") or "",
+                                    )
+
+                                conn.execute(
+                                    """
                                     INSERT OR REPLACE INTO case_studies (
                                         id, url, title, source_name, publish_date, category,
                                         architect_or_manufacturer, project_typology, climate_or_location,
-                                        materials_used, bullet_1, bullet_2, bullet_3, document_text, embedding, is_bookmarked
-                                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                                Beweisen
-                                """.replace("Beweisen", ""), (
-                                    row.get("id"), row.get("url"), row.get("title"), row.get("source_name"),
-                                    row.get("publish_date"), row.get("category"), row.get("architect_or_manufacturer"),
-                                    row.get("project_typology"), row.get("climate_or_location"), row.get("materials_used"),
-                                    row.get("bullet_1"), row.get("bullet_2"), row.get("bullet_3"), row.get("document_text"),
-                                    row.get("embedding"), row.get("is_bookmarked", 0)
-                                ))
+                                        location, materials_used, materials_list, image_url, reading_time,
+                                        timestamp, bullet_1, bullet_2, bullet_3, document_text, embedding, is_bookmarked
+                                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                    """,
+                                    (
+                                        row.get("id"),
+                                        row.get("url"),
+                                        row.get("title"),
+                                        row.get("source_name"),
+                                        row.get("publish_date"),
+                                        row.get("category"),
+                                        row.get("architect_or_manufacturer"),
+                                        row.get("project_typology"),
+                                        row.get("climate_or_location"),
+                                        row.get("location") or row.get("climate_or_location") or "Global",
+                                        row.get("materials_used"),
+                                        mat_list_json,
+                                        img,
+                                        row.get("reading_time") or estimate_reading_time(row.get("document_text") or ""),
+                                        row.get("timestamp") or now_iso,
+                                        row.get("bullet_1"),
+                                        row.get("bullet_2"),
+                                        row.get("bullet_3"),
+                                        row.get("document_text"),
+                                        row.get("embedding"),
+                                        row.get("is_bookmarked", 0),
+                                    ),
+                                )
                             conn.commit()
                             logger.info(f"Auto-seeded {len(seed_data)} verified precedents from seed JSON")
                 except Exception as seed_err:
                     logger.debug(f"Auto-seeding check skipped: {seed_err}")
-                    
+
+                # Backfill any existing rows missing image_url / location / materials_list / reading_time / timestamp
+                try:
+                    missing = conn.execute(
+                        """
+                        SELECT id, url, title, category, project_typology, climate_or_location,
+                               materials_used, document_text, image_url, location, materials_list,
+                               reading_time, timestamp
+                        FROM case_studies
+                        WHERE image_url IS NULL OR image_url = ''
+                           OR location IS NULL OR location = ''
+                           OR materials_list IS NULL OR materials_list = ''
+                           OR reading_time IS NULL OR reading_time = ''
+                           OR timestamp IS NULL OR timestamp = ''
+                        """
+                    ).fetchall()
+                    if missing:
+                        now_iso = datetime.now(timezone.utc).isoformat()
+                        for r in missing:
+                            new_img = r["image_url"] if is_valid_image_url(r["image_url"]) else get_fallback_image(
+                                category=r["category"] or "",
+                                typology=r["project_typology"] or "",
+                                materials=r["materials_used"] or "",
+                                title=r["title"] or "",
+                                seed=r["url"] or r["id"] or "",
+                            )
+                            new_loc = r["location"] or r["climate_or_location"] or "Global"
+                            new_mats = r["materials_list"] or json.dumps(_parse_materials_list(None, r["materials_used"]))
+                            new_rt = r["reading_time"] or estimate_reading_time(r["document_text"] or r["title"] or "")
+                            new_ts = r["timestamp"] or now_iso
+                            conn.execute(
+                                """
+                                UPDATE case_studies
+                                SET image_url = ?, location = ?, materials_list = ?, reading_time = ?, timestamp = ?
+                                WHERE id = ?
+                                """,
+                                (new_img, new_loc, new_mats, new_rt, new_ts, r["id"]),
+                            )
+                        conn.commit()
+                        logger.info(f"Backfilled editorial image & metadata fields for {len(missing)} records")
+                except Exception as bf_err:
+                    logger.debug(f"Backfill skipped: {bf_err}")
+
                 conn.commit()
         except Exception as e:
             logger.warning(f"Could not initialize or migrate schema (might be read-only): {e}")
 
     def _get_embedding(self, text: str) -> List[float]:
-        """
-        Generates semantic embedding vector.
-        Uses Google GenAI gemini-embedding-001 when available, or a deterministic vector fallback offline.
-        """
+        """Generates semantic embedding vector via Google GenAI or offline fallback."""
         if self.genai_client:
             try:
                 response = self.genai_client.models.embed_content(
                     model=self.embedding_model,
-                    contents=text
+                    contents=text,
                 )
                 embeddings = getattr(response, "embeddings", None)
                 if embeddings and len(embeddings) > 0:
@@ -172,8 +315,6 @@ class CaseStudyDatabase:
             except Exception as e:
                 logger.warning(f"GenAI embedding error: {e}. Falling back to local vectorizer.")
 
-        # Offline deterministic fallback vectorizer (dimension 128)
-        # Allows full testing of cosine ranking without active API key
         return self._offline_vectorize(text)
 
     def _offline_vectorize(self, text: str, dim: int = 128) -> List[float]:
@@ -189,9 +330,7 @@ class CaseStudyDatabase:
         return vec.tolist()
 
     def index_article(self, article: Dict[str, Any], triage_result: Any) -> bool:
-        """
-        Indexes a verified article and its structured metadata into SQLite.
-        """
+        """Indexes a verified article, cover photography, and structured metadata into SQLite."""
         if not getattr(triage_result, "is_relevant", True):
             logger.info(f"Skipping indexing for irrelevant article: {article.get('title')}")
             return False
@@ -211,13 +350,33 @@ class CaseStudyDatabase:
         architect = getattr(triage_result, "architect_or_manufacturer", "Unknown") or "Unknown"
         typology = getattr(triage_result, "project_typology", "General") or "General"
         climate = getattr(triage_result, "climate_or_location", "Global") or "Global"
+        location = article.get("location") or climate
+
         materials = getattr(triage_result, "materials_used", []) or []
-        materials_str = ", ".join(materials) if isinstance(materials, list) else str(materials)
+        if isinstance(materials, list):
+            mat_clean = [str(m).strip() for m in materials if str(m).strip()]
+        else:
+            mat_clean = [m.strip() for m in str(materials).split(",") if m.strip()]
+        materials_str = ", ".join(mat_clean)
+        materials_list_json = json.dumps(mat_clean)
 
         bullets = getattr(triage_result, "three_bullet_summary", [])
         bullet_1 = bullets[0] if len(bullets) > 0 else ""
         bullet_2 = bullets[1] if len(bullets) > 1 else ""
         bullet_3 = bullets[2] if len(bullets) > 2 else ""
+
+        raw_img = article.get("image_url")
+        image_url = raw_img if is_valid_image_url(raw_img) else get_fallback_image(
+            category=category_str,
+            typology=typology,
+            materials=materials_str,
+            title=title,
+            seed=url,
+        )
+        reading_time = article.get("reading_time") or estimate_reading_time(
+            article.get("raw_content") or f"{bullet_1} {bullet_2} {bullet_3}"
+        )
+        timestamp = datetime.now(timezone.utc).isoformat()
 
         document_text = f"""
 TITLE: {title}
@@ -240,17 +399,43 @@ CONTENT:
 
         try:
             with self._get_connection() as conn:
-                conn.execute("""
+                conn.execute(
+                    """
                     INSERT OR REPLACE INTO case_studies (
                         id, url, title, source_name, publish_date, category,
                         architect_or_manufacturer, project_typology, climate_or_location,
-                        materials_used, bullet_1, bullet_2, bullet_3, document_text, embedding
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """, (
-                    doc_id, url, title, source_name, publish_date, category_str,
-                    architect, typology, climate, materials_str,
-                    bullet_1, bullet_2, bullet_3, document_text, embedding_json
-                ))
+                        location, materials_used, materials_list, image_url, reading_time,
+                        timestamp, bullet_1, bullet_2, bullet_3, document_text, embedding,
+                        is_bookmarked
+                    ) VALUES (
+                        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                        COALESCE((SELECT is_bookmarked FROM case_studies WHERE url = ?), 0)
+                    )
+                    """,
+                    (
+                        doc_id,
+                        url,
+                        title,
+                        source_name,
+                        publish_date,
+                        category_str,
+                        architect,
+                        typology,
+                        climate,
+                        location,
+                        materials_str,
+                        materials_list_json,
+                        image_url,
+                        reading_time,
+                        timestamp,
+                        bullet_1,
+                        bullet_2,
+                        bullet_3,
+                        document_text,
+                        embedding_json,
+                        url,
+                    ),
+                )
                 conn.commit()
             logger.info(f"Indexed case study: '{title}' [{category_str}]")
             return True
@@ -263,7 +448,8 @@ CONTENT:
         query: str,
         n_results: int = 5,
         category: Optional[str] = None,
-        typology: Optional[str] = None
+        typology: Optional[str] = None,
+        location: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """
         Retrieves top-matching case studies given a natural-language architectural project query.
@@ -285,12 +471,17 @@ CONTENT:
             conditions.append("project_typology LIKE ?")
             params.append(f"%{typology}%")
 
+        if location and location != "ALL":
+            conditions.append("(location LIKE ? OR climate_or_location LIKE ?)")
+            params.extend([f"%{location}%", f"%{location}%"])
+
         where_clause = f"WHERE {' AND '.join(conditions)}" if conditions else ""
 
         sql = f"""
             SELECT id, url, title, source_name, publish_date, category,
                    architect_or_manufacturer, project_typology, climate_or_location,
-                   materials_used, bullet_1, bullet_2, bullet_3, embedding, is_bookmarked
+                   location, materials_used, materials_list, image_url, reading_time,
+                   timestamp, bullet_1, bullet_2, bullet_3, embedding, is_bookmarked
             FROM case_studies
             {where_clause}
         """
@@ -319,20 +510,20 @@ CONTENT:
             except Exception:
                 similarity = 0.5
 
-            doc_data["similarity_score"] = round(similarity, 3)
-            scored_results.append(doc_data)
+            enriched = _enrich_row(doc_data)
+            enriched["similarity_score"] = round(similarity, 3)
+            scored_results.append(enriched)
 
-        # Sort descending by similarity score
         scored_results.sort(key=lambda x: x["similarity_score"], reverse=True)
         return scored_results[:n_results]
 
     def toggle_bookmark(self, doc_id: str) -> bool:
-        """
-        Toggles the bookmark status (1 or 0) for a case study.
-        Matches by id or url. Returns the new bookmarked state.
-        """
+        """Toggles bookmark status (1 or 0) for a case study matched by id or url."""
         with self._get_connection() as conn:
-            row = conn.execute("SELECT is_bookmarked, id FROM case_studies WHERE id = ? OR url = ?", (doc_id, doc_id)).fetchone()
+            row = conn.execute(
+                "SELECT is_bookmarked, id FROM case_studies WHERE id = ? OR url = ?",
+                (doc_id, doc_id),
+            ).fetchone()
             if not row:
                 return False
             current = row[0] or 0
@@ -344,17 +535,10 @@ CONTENT:
 
     def get_bookmarked(self) -> List[Dict[str, Any]]:
         """Returns all shortlisted/bookmarked case studies."""
-        sql = """
-            SELECT id, url, title, source_name, publish_date, category,
-                   architect_or_manufacturer, project_typology, climate_or_location,
-                   materials_used, bullet_1, bullet_2, bullet_3, is_bookmarked
-            FROM case_studies
-            WHERE is_bookmarked = 1
-            ORDER BY rowid DESC
-        """
+        sql = f"{_CASE_STUDY_SELECT} WHERE is_bookmarked = 1 ORDER BY rowid DESC"
         with self._get_connection() as conn:
             rows = conn.execute(sql).fetchall()
-            return [dict(r) for r in rows]
+            return [_enrich_row(dict(r)) for r in rows]
 
     def get_total_count(self) -> int:
         """Returns total number of indexed case studies."""
@@ -365,40 +549,49 @@ CONTENT:
         except Exception:
             return 0
 
+    def get_category_counts(self) -> Dict[str, int]:
+        """Returns item counts partitioned by the 3 core categories."""
+        counts = {"ARCHITECTURAL_NEWS": 0, "INTERIOR_NEWS": 0, "MATERIAL_LAUNCH_NEWS": 0}
+        try:
+            with self._get_connection() as conn:
+                rows = conn.execute("SELECT category, COUNT(*) FROM case_studies GROUP BY category").fetchall()
+                for cat, cnt in rows:
+                    if cat in counts:
+                        counts[cat] = int(cnt)
+        except Exception:
+            pass
+        return counts
+
+    def get_last_updated(self) -> Optional[str]:
+        """Returns the most recent ISO timestamp stored in case_studies."""
+        try:
+            with self._get_connection() as conn:
+                row = conn.execute("SELECT MAX(timestamp) FROM case_studies").fetchone()
+                return row[0] if row and row[0] else None
+        except Exception:
+            return None
+
     def get_all_recent(self, limit: int = 60, category: Optional[str] = None) -> List[Dict[str, Any]]:
-        """
-        Retrieves recent indexed articles, optionally filtered by category.
-        """
-        params = []
+        """Retrieves recent indexed articles, optionally filtered by category."""
+        params: List[Any] = []
         where_clause = ""
         if category and category != "ALL":
             where_clause = "WHERE category = ?"
             params.append(category)
 
-        sql = f"""
-            SELECT id, url, title, source_name, publish_date, category,
-                   architect_or_manufacturer, project_typology, climate_or_location,
-                   materials_used, bullet_1, bullet_2, bullet_3, is_bookmarked
-            FROM case_studies
-            {where_clause}
-            ORDER BY rowid DESC
-            LIMIT ?
-        """
+        sql = f"{_CASE_STUDY_SELECT} {where_clause} ORDER BY rowid DESC LIMIT ?"
         params.append(limit)
 
         try:
             with self._get_connection() as conn:
                 rows = conn.execute(sql, params).fetchall()
-                return [dict(r) for r in rows]
+                return [_enrich_row(dict(r)) for r in rows]
         except Exception as e:
             logger.warning(f"Error fetching recent articles: {e}")
             return []
 
     def get_articles_by_ids(self, article_ids: List[str]) -> List[Dict[str, Any]]:
-        """
-        Retrieves case study records matching any of the provided IDs or URLs.
-        Preserves the input ordering.
-        """
+        """Retrieves case study records matching any of the provided IDs or URLs."""
         if not article_ids:
             return []
 
@@ -407,22 +600,15 @@ CONTENT:
             return []
 
         placeholders = ",".join("?" for _ in clean_ids)
-        sql = f"""
-            SELECT id, url, title, source_name, publish_date, category,
-                   architect_or_manufacturer, project_typology, climate_or_location,
-                   materials_used, bullet_1, bullet_2, bullet_3, is_bookmarked
-            FROM case_studies
-            WHERE id IN ({placeholders}) OR url IN ({placeholders})
-        """
+        sql = f"{_CASE_STUDY_SELECT} WHERE id IN ({placeholders}) OR url IN ({placeholders})"
         try:
             with self._get_connection() as conn:
                 rows = conn.execute(sql, clean_ids + clean_ids).fetchall()
-                items = [dict(r) for r in rows]
+                items = [_enrich_row(dict(r)) for r in rows]
         except Exception as e:
             logger.warning(f"Error fetching articles by IDs: {e}")
             return []
 
-        # Order by input IDs
         id_map = {item["id"]: item for item in items}
         url_map = {item["url"]: item for item in items}
         ordered = []
@@ -435,18 +621,15 @@ CONTENT:
         return ordered
 
     def export_seed_json(self, output_path: Optional[Path] = None) -> int:
-        """
-        Exports all indexed case studies from SQLite into data/seed_case_studies.json.
-        Enables seamless persistence on serverless platforms (Vercel) by bundling
-        the latest scraped architectural precedents with the repository.
-        """
+        """Exports all indexed case studies (including cover imagery & metadata) to JSON."""
         target = output_path or (Path(__file__).resolve().parent.parent / "data" / "seed_case_studies.json")
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
             sql = """
                 SELECT id, url, title, source_name, publish_date, category,
                        architect_or_manufacturer, project_typology, climate_or_location,
-                       materials_used, bullet_1, bullet_2, bullet_3, document_text,
+                       location, materials_used, materials_list, image_url, reading_time,
+                       timestamp, bullet_1, bullet_2, bullet_3, document_text,
                        embedding, is_bookmarked
                 FROM case_studies
                 ORDER BY rowid DESC

@@ -1,50 +1,65 @@
 """
 File: app.py
-Purpose: Vercel-Native FastAPI Entrypoint for ArchIntel-Agent.
+Purpose: Vercel-Native FastAPI Entrypoint & Editorial Architectural Intelligence Portal.
 
-Provides two clean architectural editorial views powered by Jinja2 + Tailwind CSS:
-  - /              : Daily 3-Part Brief parsed from the latest Markdown report in reports/
-  - /case-studies  : Search & filter engine over data/case_studies_db/case_studies.sqlite3
-  - /api/health    : Health check endpoint returning {"status": "ok"}
-
-All existing backend ingestion, 3-part Gemini triage, and Case Study DB logic in src/
-remains untouched. Optional local Streamlit UI lives in streamlit_app.py.
+Features:
+  - /               : 3-Column Visual Editorial Brief (Architectural, Interior, Material)
+                      with cover photography, metrics strip, and live bookmarking.
+  - /case-studies   : Visual Case Study Search Engine with Typology, Material, Location,
+                      Category, and Saved-Only filters backed by SQLite vector DB.
+  - /api/scan-now   : Non-blocking background live scan trigger with concurrency lock.
+  - /api/status     : Real-time scan status, last sync timestamp, and category counts.
+  - /api/bookmark   : Persistent SQLite bookmark/shortlist toggle.
+  - /api/case-studies: JSON search/filter endpoint.
+  - /api/health     : Lightweight health endpoint returning {"status": "ok"}.
 """
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 import re
 import sys
+import threading
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import markdown as md_lib
 from fastapi import FastAPI, Query, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel
 
-# Ensure project root is importable regardless of working directory / runtime
+# Ensure project root is importable across local & Vercel environments
 BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
+from src.ai_triage import AITriageEngine
 from src.case_study_db import CaseStudyDatabase
+from src.digest_builder import DailyDigestBuilder
+from src.ingestor import FeedIngestor, estimate_reading_time, get_fallback_image
 
 logger = logging.getLogger("ArchIntel.Web")
 
 # Top-level ASGI application instance expected by Vercel's Python runtime
 app = FastAPI(
     title="ArchIntel-Agent",
-    description="Architectural Intelligence Briefs & Verified Case Study Search Engine",
-    version="3.1.0",
+    description="Editorial Architectural Intelligence Portal & Case Study Search Engine",
+    version="4.0.0",
 )
 
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 REPORTS_DIR = BASE_DIR / "reports"
 TMP_REPORTS_DIR = Path("/tmp/reports")
+STATUS_FILE = (
+    Path("/tmp/archintel_scan_status.json")
+    if os.environ.get("VERCEL") == "1"
+    else BASE_DIR / "data" / "scan_status.json"
+)
 
 CATEGORY_LABELS = {
     "ARCHITECTURAL_NEWS": "Architecture",
@@ -52,37 +67,51 @@ CATEGORY_LABELS = {
     "MATERIAL_LAUNCH_NEWS": "Material",
 }
 
-SECTION_DEFS = [
+COLUMN_DEFS = [
     {
         "id": "architecture",
+        "category": "ARCHITECTURAL_NEWS",
         "number": "01",
-        "heading_pattern": r"^##\s*1\.\s*Architectural News.*$",
-        "title": "1. Architectural News",
-        "short_title": "Architectural News",
-        "subtitle": "Structures, civic & cultural developments, masterplans, and structural engineering feats.",
-        "accent": "slate",
+        "title": "Architectural News",
+        "short_title": "Architecture",
+        "subtitle": "Built works, civic & cultural landmarks, masterplans, and structural feats.",
+        "badge_class": "bg-[#1A1D20]/90 text-white",
+        "accent_color": "navy",
+        "tag_label": "Architecture",
     },
     {
         "id": "interiors",
+        "category": "INTERIOR_NEWS",
         "number": "02",
-        "heading_pattern": r"^##\s*2\.\s*Interior News.*$",
-        "title": "2. Interior News",
-        "short_title": "Interior News",
-        "subtitle": "Spatial design, hospitality, residential interiors, lighting design, and acoustic environments.",
-        "accent": "terracotta",
+        "title": "Interior News",
+        "short_title": "Interiors",
+        "subtitle": "Spatial interiors, hospitality, lighting design, and acoustic environments.",
+        "badge_class": "bg-[#9E6240]/92 text-white",
+        "accent_color": "bronze",
+        "tag_label": "Interiors",
     },
     {
         "id": "materials",
+        "category": "MATERIAL_LAUNCH_NEWS",
         "number": "03",
-        "heading_pattern": r"^##\s*3\.\s*Newly Launched Material News.*$",
-        "title": "3. Newly Launched Material News",
-        "short_title": "Newly Launched Material News",
-        "subtitle": "Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.",
-        "accent": "sage",
+        "title": "Material Launch News",
+        "short_title": "Materials",
+        "subtitle": "Engineered surfaces, bio-based composites, facades, and tactile finishes.",
+        "badge_class": "bg-[#2D5D4E]/92 text-white",
+        "accent_color": "sage",
+        "tag_label": "Material Launch",
     },
 ]
 
+# Global lazy singleton & thread-safe scan state
 _db_instance: Optional[CaseStudyDatabase] = None
+_scan_lock = threading.Lock()
+is_scanning: bool = False
+_scan_meta: Dict[str, Any] = {
+    "last_scan_at": None,
+    "last_result": None,
+    "last_error": None,
+}
 
 
 def get_db() -> CaseStudyDatabase:
@@ -93,8 +122,165 @@ def get_db() -> CaseStudyDatabase:
     return _db_instance
 
 
+def _count_active_feeds() -> int:
+    """Counts enabled publications in config/trusted_sources.yaml."""
+    try:
+        ingestor = FeedIngestor()
+        return sum(1 for s in ingestor.sources if s.get("enabled", True))
+    except Exception:
+        return 0
+
+
+def _load_status_file() -> Dict[str, Any]:
+    if STATUS_FILE.exists():
+        try:
+            return json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+
+def _save_status_file(payload: Dict[str, Any]) -> None:
+    try:
+        STATUS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        STATUS_FILE.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    except Exception as exc:
+        logger.debug("Could not persist scan status file: %s", exc)
+
+
+def _format_relative_time(iso_ts: Optional[str]) -> str:
+    """Formats an ISO timestamp into a crisp human-readable relative string."""
+    if not iso_ts:
+        return "awaiting first sync"
+    try:
+        dt = datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        delta_sec = max(0, int((datetime.now(timezone.utc) - dt).total_seconds()))
+        if delta_sec < 60:
+            return "just now"
+        mins = delta_sec // 60
+        if mins < 60:
+            return f"{mins} min ago"
+        hours = mins // 60
+        if hours < 24:
+            return f"{hours} hr ago" if hours == 1 else f"{hours} hrs ago"
+        days = hours // 24
+        return f"{days} day ago" if days == 1 else f"{days} days ago"
+    except Exception:
+        return "recently"
+
+
+def _get_current_status() -> Dict[str, Any]:
+    """Builds the canonical status dictionary used by both API and templates."""
+    db = get_db()
+    disk = _load_status_file()
+    last_scan_at = _scan_meta.get("last_scan_at") or disk.get("last_scan_at") or db.get_last_updated()
+    cat_counts = db.get_category_counts()
+    total_items = db.get_total_count()
+    active_feeds = _count_active_feeds()
+
+    return {
+        "is_scanning": is_scanning,
+        "status": "scanning" if is_scanning else "idle",
+        "last_scan_at": last_scan_at,
+        "last_scan_relative": _format_relative_time(last_scan_at),
+        "total_items": total_items,
+        "active_feeds": active_feeds,
+        "counts": {
+            "architecture": cat_counts.get("ARCHITECTURAL_NEWS", 0),
+            "interiors": cat_counts.get("INTERIOR_NEWS", 0),
+            "materials": cat_counts.get("MATERIAL_LAUNCH_NEWS", 0),
+        },
+        "bookmarked_count": len(db.get_bookmarked()),
+        "last_result": _scan_meta.get("last_result") or disk.get("last_result"),
+        "last_error": _scan_meta.get("last_error") or disk.get("last_error"),
+    }
+
+
+def _execute_live_scan() -> None:
+    """Background worker executing bounded RSS ingestion, image extraction, Gemini triage & DB update."""
+    global is_scanning
+    try:
+        logger.info("Starting background live architectural scan...")
+        max_sources = 4 if os.environ.get("VERCEL") == "1" else 6
+        max_items = 1 if os.environ.get("VERCEL") == "1" else 2
+
+        ingestor = FeedIngestor()
+        enabled_sources = [s for s in ingestor.sources if s.get("enabled", True)][:max_sources]
+
+        raw_articles: List[Dict[str, Any]] = []
+        for src in enabled_sources:
+            try:
+                raw_articles.extend(ingestor.ingest_feed(src, max_items=max_items))
+            except Exception as exc:
+                logger.warning("Feed scan warning (%s): %s", src.get("name"), exc)
+
+        triage_engine = AITriageEngine()
+        db = get_db()
+        triaged_items: List[Dict[str, Any]] = []
+        indexed_count = 0
+
+        for art in raw_articles:
+            try:
+                analysis = triage_engine.triage_article(art)
+                triaged_items.append({"article": art, "analysis": analysis})
+                if getattr(analysis, "is_relevant", True):
+                    if db.index_article(art, analysis):
+                        indexed_count += 1
+            except Exception as exc:
+                logger.warning("Triage warning (%s): %s", art.get("title"), exc)
+
+        report_name = None
+        if triaged_items:
+            try:
+                builder = DailyDigestBuilder()
+                report_path = builder.generate_digest(triaged_items)
+                report_name = report_path.name if report_path else None
+            except Exception as exc:
+                logger.warning("Digest build skipped: %s", exc)
+
+        try:
+            db.export_seed_json()
+        except Exception as exc:
+            logger.debug("Seed export skipped: %s", exc)
+
+        completed_at = datetime.now(timezone.utc).isoformat()
+        result_summary = {
+            "sources_polled": len(enabled_sources),
+            "ingested_count": len(raw_articles),
+            "indexed_count": indexed_count,
+            "total_now": db.get_total_count(),
+            "report_name": report_name,
+        }
+        _scan_meta["last_scan_at"] = completed_at
+        _scan_meta["last_result"] = result_summary
+        _scan_meta["last_error"] = None
+        _save_status_file(
+            {
+                "last_scan_at": completed_at,
+                "last_result": result_summary,
+                "last_error": None,
+            }
+        )
+        logger.info("Live architectural scan finished: %s", result_summary)
+    except Exception as exc:
+        logger.error("Live architectural scan failed: %s", exc)
+        _scan_meta["last_error"] = str(exc)
+        _save_status_file(
+            {
+                "last_scan_at": _scan_meta.get("last_scan_at"),
+                "last_result": _scan_meta.get("last_result"),
+                "last_error": str(exc),
+            }
+        )
+    finally:
+        with _scan_lock:
+            is_scanning = False
+
+
 def _list_available_reports() -> List[Path]:
-    """Returns Markdown reports sorted newest-first across reports/ and /tmp/reports."""
+    """Returns Markdown reports sorted newest-first."""
     seen: Dict[str, Path] = {}
     search_dirs = [REPORTS_DIR]
     if os.environ.get("VERCEL") == "1" and TMP_REPORTS_DIR.exists():
@@ -107,257 +293,146 @@ def _list_available_reports() -> List[Path]:
             for path in directory.glob(pattern):
                 if path.is_file() and path.name not in seen:
                     seen[path.name] = path
-
     return sorted(seen.values(), key=lambda p: p.name, reverse=True)
 
 
-def _extract_metrics(header_md: str) -> List[Dict[str, str]]:
-    """Extracts bulleted executive metrics from the report header."""
-    metrics: List[Dict[str, str]] = []
-    for match in re.finditer(r"^\s*-\s*\*\*(.+?):\*\*\s*(.+?)\s*$", header_md, re.MULTILINE):
-        metrics.append({"label": match.group(1).strip(), "value": match.group(2).strip()})
-    return metrics
+def _normalize_card(raw: Dict[str, Any], default_category: str = "ARCHITECTURAL_NEWS") -> Dict[str, Any]:
+    """Normalizes a DB record or parsed report item into a unified visual card dict."""
+    cat_code = raw.get("category") or default_category
+    title = (raw.get("title") or "Untitled Project").strip()
+    url = (raw.get("url") or "").strip()
+    typology = (raw.get("project_typology") or raw.get("typology") or "Contemporary").strip()
+    location = (raw.get("location") or raw.get("climate_or_location") or "Global").strip()
+    architect = (raw.get("architect_or_manufacturer") or raw.get("studio") or "Featured Studio").strip()
+    source_name = (raw.get("source_name") or raw.get("source") or "Verified Source").strip()
 
+    mats_list = raw.get("materials_list")
+    if not isinstance(mats_list, list):
+        raw_mats = raw.get("materials_used") or ""
+        mats_list = [m.strip() for m in raw_mats.split(",") if m.strip() and m.strip().upper() != "N/A"]
+    mats_list = [m for m in mats_list if m.lower() != "specified on site"]
 
-def _parse_report_articles(section_body: str) -> Tuple[List[Dict[str, Any]], str]:
-    """
-    Parses structured article entries (### [Title](URL)) from a report section.
-    Also returns rendered HTML via python-markdown as a safe fallback for unstructured text.
-    """
-    cleaned_body = re.sub(r"\n---\s*\n\*Report auto-generated.*$", "", section_body, flags=re.DOTALL).strip()
-    cleaned_body = re.sub(r"\n---\s*$", "", cleaned_body).strip()
+    bullets = raw.get("bullets") or [
+        b for b in (raw.get("bullet_1"), raw.get("bullet_2"), raw.get("bullet_3")) if b and str(b).strip()
+    ]
+    bullets = bullets[:3]
 
-    # Drop leading italic section subtitle line if present
-    cleaned_body = re.sub(r"^\*[^*\n]+\*\s*", "", cleaned_body).strip()
+    image_url = raw.get("image_url") or get_fallback_image(
+        category=cat_code,
+        typology=typology,
+        materials=", ".join(mats_list),
+        title=title,
+        seed=url or title,
+    )
+    reading_time = raw.get("reading_time") or estimate_reading_time(" ".join(bullets))
 
-    fallback_html = md_lib.markdown(cleaned_body, extensions=["extra", "sane_lists"]) if cleaned_body else ""
-
-    if not cleaned_body or cleaned_body.startswith("_No major verified"):
-        return [], fallback_html
-
-    chunks = re.split(r"(?m)^(?=###\s+)", cleaned_body)
-    articles: List[Dict[str, Any]] = []
-
-    for chunk in chunks:
-        chunk = chunk.strip()
-        if not chunk.startswith("### "):
-            continue
-
-        lines = chunk.splitlines()
-        heading = lines[0].replace("### ", "", 1).strip()
-
-        link_match = re.match(r"^\[(.+?)\]\((.+?)\)$", heading)
-        if link_match:
-            title = link_match.group(1).strip()
-            url = link_match.group(2).strip()
-        else:
-            title = heading
-            url = ""
-
-        meta_text = "\n".join(lines[1:])
-
-        def _grab(label: str) -> str:
-            m = re.search(rf"\*\*{re.escape(label)}:\*\*\s*([^|\n]+)", meta_text)
-            return m.group(1).strip() if m else ""
-
-        source = _grab("Source")
-        studio = _grab("Studio / Manufacturer")
-        typology = _grab("Typology")
-        location = _grab("Location / Climate")
-
-        materials: List[str] = []
-        mat_match = re.search(r"\*\*Materials Identified:\*\*\s*(.+)", meta_text)
-        if mat_match:
-            raw_mats = mat_match.group(1)
-            backticked = re.findall(r"`([^`]+)`", raw_mats)
-            if backticked:
-                materials = [m.strip() for m in backticked if m.strip() and m.strip().lower() != "specified on site"]
-            else:
-                materials = [m.strip() for m in raw_mats.split(",") if m.strip() and m.strip().lower() != "specified on site"]
-
-        takeaways: List[str] = []
-        in_takeaways = False
-        for line in lines[1:]:
-            stripped = line.strip()
-            if stripped.startswith("**Key Takeaways:**"):
-                in_takeaways = True
-                continue
-            if in_takeaways and stripped.startswith("- "):
-                takeaways.append(stripped[2:].strip())
-
-        if not takeaways:
-            for line in lines[1:]:
-                stripped = line.strip()
-                if stripped.startswith("- "):
-                    takeaways.append(stripped[2:].strip())
-
-        articles.append(
-            {
-                "title": title,
-                "url": url,
-                "source": source or "Verified Source",
-                "studio": studio,
-                "typology": typology,
-                "location": location,
-                "materials": materials,
-                "takeaways": takeaways,
-            }
-        )
-
-    return articles, fallback_html
-
-
-def parse_daily_brief(report_path: Path) -> Dict[str, Any]:
-    """Reads and structures a 3-part Markdown daily brief."""
-    raw_text = report_path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
-
-    # Extract title & date metadata from header
-    title_match = re.search(r"^#\s+(.+)$", raw_text, re.MULTILINE)
-    report_title = title_match.group(1).strip() if title_match else "ArchIntel-Agent Daily Intelligence Brief"
-
-    date_match = re.search(r"\*\*Date:\*\*\s*([^|\n]+)", raw_text)
-    report_date = date_match.group(1).strip() if date_match else report_path.stem.replace("-daily-brief", "")
-
-    # Locate the three category headings
-    matches: List[Tuple[Dict[str, str], int, int]] = []
-    for sdef in SECTION_DEFS:
-        m = re.search(sdef["heading_pattern"], raw_text, re.MULTILINE | re.IGNORECASE)
-        if m:
-            matches.append((sdef, m.start(), m.end()))
-
-    matches.sort(key=lambda item: item[1])
-
-    header_end = matches[0][1] if matches else len(raw_text)
-    header_md = raw_text[:header_end]
-    metrics = _extract_metrics(header_md)
-
-    sections_by_id: Dict[str, Dict[str, Any]] = {}
-    for idx, (sdef, _start, content_start) in enumerate(matches):
-        next_start = matches[idx + 1][1] if idx + 1 < len(matches) else len(raw_text)
-        section_body = raw_text[content_start:next_start]
-        articles, fallback_html = _parse_report_articles(section_body)
-        sections_by_id[sdef["id"]] = {
-            **sdef,
-            "articles": articles,
-            "count": len(articles),
-            "fallback_html": fallback_html,
-        }
-
-    ordered_sections: List[Dict[str, Any]] = []
-    for sdef in SECTION_DEFS:
-        if sdef["id"] in sections_by_id:
-            ordered_sections.append(sections_by_id[sdef["id"]])
-        else:
-            ordered_sections.append(
-                {
-                    **sdef,
-                    "articles": [],
-                    "count": 0,
-                    "fallback_html": "",
-                }
-            )
-
-    total_items = sum(sec["count"] for sec in ordered_sections)
+    match_pct = None
+    if raw.get("similarity_score") is not None:
+        match_pct = round(max(0.0, min(1.0, float(raw["similarity_score"]))) * 100, 1)
 
     return {
-        "filename": report_path.name,
-        "title": report_title,
-        "date": report_date,
-        "metrics": metrics,
-        "total_items": total_items,
-        "sections": ordered_sections,
-        "has_content": True,
+        "id": raw.get("id") or url,
+        "url": url,
+        "title": title,
+        "category": cat_code,
+        "category_label": CATEGORY_LABELS.get(cat_code, "Architecture"),
+        "source_name": source_name,
+        "architect_or_manufacturer": architect,
+        "project_typology": typology,
+        "location": location,
+        "materials_list": mats_list[:4],
+        "bullets": bullets,
+        "image_url": image_url,
+        "reading_time": reading_time,
+        "publish_date": raw.get("publish_date") or "",
+        "is_bookmarked": bool(raw.get("is_bookmarked", 0)),
+        "match_pct": match_pct,
     }
 
 
 def _collect_filter_options(db: CaseStudyDatabase) -> Dict[str, Any]:
-    """Queries distinct typologies, materials, and total count from SQLite via CaseStudyDatabase."""
+    """Extracts dynamic typology, material, and location filter options from SQLite."""
     typologies = set()
     materials = set()
-    total_count = 0
-
-    try:
-        total_count = db.get_total_count()
-        rows = db.get_all_recent(limit=500)
-        for row in rows:
-            raw_typ = (row.get("project_typology") or "").strip()
-            if raw_typ and raw_typ.upper() != "N/A":
-                typologies.add(raw_typ)
-            raw_mat = (row.get("materials_used") or "").strip()
-            if raw_mat and raw_mat.upper() != "N/A":
-                for piece in raw_mat.split(","):
-                    mat = piece.strip()
-                    if mat and mat.lower() != "specified on site":
-                        materials.add(mat)
-    except Exception as exc:
-        logger.warning("Could not load filter options from CaseStudyDatabase: %s", exc)
-
+    locations = set()
+    rows = db.get_all_recent(limit=500)
+    for row in rows:
+        t = (row.get("project_typology") or "").strip()
+        if t and t.upper() != "N/A":
+            typologies.add(t)
+        loc = (row.get("location") or row.get("climate_or_location") or "").strip()
+        if loc and loc.upper() != "N/A":
+            locations.add(loc)
+        for mat in row.get("materials_list") or []:
+            if mat and mat.lower() != "specified on site":
+                materials.add(mat)
     return {
         "typologies": sorted(typologies),
         "materials": sorted(materials, key=lambda s: s.lower()),
-        "total_count": total_count,
+        "locations": sorted(locations),
     }
 
 
-def _split_materials(raw_materials: Optional[str]) -> List[str]:
-    if not raw_materials or raw_materials.strip().upper() == "N/A":
-        return []
-    return [m.strip() for m in raw_materials.split(",") if m.strip()]
+class BookmarkPayload(BaseModel):
+    id: Optional[str] = None
+    url: Optional[str] = None
 
 
+# ---------------------------------------------------------------------
+# API Endpoints
+# ---------------------------------------------------------------------
 @app.get("/api/health")
 def health_check() -> Dict[str, str]:
-    """Lightweight health endpoint for Vercel & uptime monitoring."""
     return {"status": "ok"}
 
 
-@app.get("/", response_class=HTMLResponse)
-def daily_brief_view(
-    request: Request,
-    report: Optional[str] = Query(None, description="Optional report filename from reports/"),
-):
-    """Renders the latest 3-Part Daily Architectural Intelligence Brief."""
-    available_reports = _list_available_reports()
-    selected_path: Optional[Path] = None
+@app.get("/api/status")
+def api_status() -> Dict[str, Any]:
+    """Returns live scan status, last sync timestamp, active feeds, and category counts."""
+    return _get_current_status()
 
-    if available_reports:
-        if report:
-            for candidate in available_reports:
-                if candidate.name == report:
-                    selected_path = candidate
-                    break
-        if selected_path is None:
-            selected_path = available_reports[0]
 
-    if selected_path is not None:
-        brief = parse_daily_brief(selected_path)
-    else:
-        brief = {
-            "filename": "",
-            "title": "ArchIntel-Agent Daily Intelligence Brief",
-            "date": "No report found",
-            "metrics": [],
-            "total_items": 0,
-            "sections": [{**sdef, "articles": [], "count": 0, "fallback_html": ""} for sdef in SECTION_DEFS],
-            "has_content": False,
-        }
+@app.post("/api/scan-now")
+def api_scan_now():
+    """
+    Initiates a non-blocking background live architectural scan.
+    Uses a thread lock + is_scanning flag to prevent duplicate concurrent runs.
+    """
+    global is_scanning
+    with _scan_lock:
+        if is_scanning:
+            return JSONResponse(
+                status_code=409,
+                content={
+                    "status": "already_scanning",
+                    "message": "A live architectural scan is already in progress.",
+                },
+            )
+        is_scanning = True
 
-    total_db_count = 0
-    try:
-        total_db_count = get_db().get_total_count()
-    except Exception:
-        pass
+    worker = threading.Thread(target=_execute_live_scan, daemon=True, name="ArchIntelLiveScan")
+    worker.start()
 
-    return templates.TemplateResponse(
-        request=request,
-        name="daily_brief.html",
-        context={
-            "active_page": "brief",
-            "brief": brief,
-            "available_reports": [p.name for p in available_reports],
-            "total_db_count": total_db_count,
-        },
-    )
+    return {
+        "status": "scanning",
+        "message": "Live architectural scan initiated",
+    }
+
+
+@app.post("/api/bookmark")
+def api_toggle_bookmark(payload: BookmarkPayload):
+    """Toggles saved/bookmarked status in SQLite for a case study."""
+    identifier = (payload.id or payload.url or "").strip()
+    if not identifier:
+        return JSONResponse(status_code=400, content={"success": False, "error": "Missing id or url"})
+    db = get_db()
+    new_state = db.toggle_bookmark(identifier)
+    return {
+        "success": True,
+        "id": identifier,
+        "is_bookmarked": new_state,
+        "bookmarked_count": len(db.get_bookmarked()),
+    }
 
 
 def _query_case_studies(
@@ -365,65 +440,159 @@ def _query_case_studies(
     category: str = "ALL",
     typology: str = "ALL",
     material: str = "ALL",
+    location: str = "ALL",
+    saved_only: bool = False,
     limit: int = 60,
 ) -> List[Dict[str, Any]]:
-    """Shared search/filter logic backed by src.case_study_db.CaseStudyDatabase."""
+    """Shared search & filter engine backed by src.case_study_db.CaseStudyDatabase."""
     db = get_db()
     clean_q = (q or "").strip()
     clean_cat = (category or "ALL").strip()
     clean_typ = (typology or "ALL").strip()
     clean_mat = (material or "ALL").strip()
+    clean_loc = (location or "ALL").strip()
 
     cat_arg = clean_cat if clean_cat and clean_cat != "ALL" else None
     typ_arg = clean_typ if clean_typ and clean_typ != "ALL" else None
+    loc_arg = clean_loc if clean_loc and clean_loc != "ALL" else None
 
     if clean_q:
-        results = db.search_case_studies(
+        rows = db.search_case_studies(
             query=clean_q,
-            n_results=max(limit, 50),
+            n_results=max(limit, 60),
             category=cat_arg,
             typology=typ_arg,
+            location=loc_arg,
         )
     else:
-        results = db.get_all_recent(limit=200, category=cat_arg)
+        rows = db.get_all_recent(limit=250, category=cat_arg)
         if typ_arg:
-            typ_lower = typ_arg.lower()
-            results = [r for r in results if typ_lower in (r.get("project_typology") or "").lower()]
+            t_low = typ_arg.lower()
+            rows = [r for r in rows if t_low in (r.get("project_typology") or "").lower()]
+        if loc_arg:
+            l_low = loc_arg.lower()
+            rows = [
+                r for r in rows
+                if l_low in (r.get("location") or r.get("climate_or_location") or "").lower()
+            ]
 
     if clean_mat and clean_mat != "ALL":
-        mat_lower = clean_mat.lower()
-        results = [r for r in results if mat_lower in (r.get("materials_used") or "").lower()]
-
-    formatted: List[Dict[str, Any]] = []
-    for item in results[:limit]:
-        enriched = dict(item)
-        cat_code = enriched.get("category") or "ARCHITECTURAL_NEWS"
-        enriched["category_label"] = CATEGORY_LABELS.get(cat_code, cat_code)
-        enriched["materials_list"] = _split_materials(enriched.get("materials_used"))
-        enriched["bullets"] = [
-            b for b in (enriched.get("bullet_1"), enriched.get("bullet_2"), enriched.get("bullet_3")) if b
+        m_low = clean_mat.lower()
+        rows = [
+            r for r in rows
+            if m_low in (r.get("materials_used") or "").lower()
+            or any(m_low in str(m).lower() for m in (r.get("materials_list") or []))
         ]
-        if "similarity_score" in enriched and enriched["similarity_score"] is not None:
-            enriched["match_pct"] = round(max(0.0, min(1.0, float(enriched["similarity_score"]))) * 100, 1)
-        else:
-            enriched["match_pct"] = None
-        formatted.append(enriched)
 
-    return formatted
+    if saved_only:
+        rows = [r for r in rows if r.get("is_bookmarked")]
+
+    return [_normalize_card(r) for r in rows[:limit]]
+
+
+@app.get("/api/case-studies")
+def api_case_studies(
+    q: str = Query(""),
+    category: str = Query("ALL"),
+    typology: str = Query("ALL"),
+    material: str = Query("ALL"),
+    location: str = Query("ALL"),
+    saved: bool = Query(False),
+    limit: int = Query(40, ge=1, le=100),
+) -> Dict[str, Any]:
+    results = _query_case_studies(
+        q=q, category=category, typology=typology, material=material, location=location, saved_only=saved, limit=limit
+    )
+    return {"query": q.strip(), "count": len(results), "results": results}
+
+
+# ---------------------------------------------------------------------
+# Editorial Web Views
+# ---------------------------------------------------------------------
+def _parse_brief_date(report_path: Optional[Path]) -> str:
+    if not report_path or not report_path.exists():
+        return datetime.now().strftime("%B %d, %Y")
+    text = report_path.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"\*\*Date:\*\*\s*([^|\n]+)", text)
+    if m:
+        return m.group(1).strip()
+    return report_path.stem.replace("-daily-brief", "")
+
+
+@app.get("/", response_class=HTMLResponse)
+def daily_brief_portal(request: Request):
+    """
+    Renders the 3-Column Visual Architectural Intelligence Portal:
+      - Column 1: Architectural News
+      - Column 2: Interior News
+      - Column 3: Material Launch News
+    Pulls enriched cover imagery, reading times, materials, and bookmark states from SQLite.
+    """
+    db = get_db()
+    status = _get_current_status()
+    reports = _list_available_reports()
+    latest_report = reports[0] if reports else None
+    brief_date = _parse_brief_date(latest_report)
+
+    columns: List[Dict[str, Any]] = []
+    for cdef in COLUMN_DEFS:
+        raw_items = db.get_all_recent(limit=24, category=cdef["category"])
+        # Deduplicate cleanly by URL so columns stay crisp and editorial
+        seen_urls = set()
+        cards = []
+        for row in raw_items:
+            u = (row.get("url") or "").strip()
+            if u and u in seen_urls:
+                continue
+            if u:
+                seen_urls.add(u)
+            cards.append(_normalize_card(row, default_category=cdef["category"]))
+
+        columns.append(
+            {
+                **cdef,
+                "cards": cards,
+                "count": len(cards),
+            }
+        )
+
+    return templates.TemplateResponse(
+        request=request,
+        name="daily_brief.html",
+        context={
+            "active_page": "brief",
+            "status": status,
+            "total_db_count": status["total_items"],
+            "brief_date": brief_date,
+            "report_filename": latest_report.name if latest_report else "",
+            "columns": columns,
+        },
+    )
 
 
 @app.get("/case-studies", response_class=HTMLResponse)
-def case_studies_view(
+def case_studies_portal(
     request: Request,
-    q: str = Query("", description="Natural language architectural search query"),
-    category: str = Query("ALL", description="Category filter"),
-    typology: str = Query("ALL", description="Project typology filter"),
-    material: str = Query("ALL", description="Material filter"),
+    q: str = Query("", description="Natural language search query"),
+    category: str = Query("ALL"),
+    typology: str = Query("ALL"),
+    material: str = Query("ALL"),
+    location: str = Query("ALL"),
+    saved: bool = Query(False),
 ):
-    """Renders the Case Study Search Engine backed by SQLite via src/case_study_db.py."""
+    """Renders the visual Case Studies DB search & filter portal."""
     db = get_db()
+    status = _get_current_status()
     options = _collect_filter_options(db)
-    results = _query_case_studies(q=q, category=category, typology=typology, material=material, limit=60)
+    results = _query_case_studies(
+        q=q,
+        category=category,
+        typology=typology,
+        material=material,
+        location=location,
+        saved_only=saved,
+        limit=60,
+    )
 
     has_active_filters = any(
         [
@@ -431,6 +600,8 @@ def case_studies_view(
             category not in ("", "ALL"),
             typology not in ("", "ALL"),
             material not in ("", "ALL"),
+            location not in ("", "ALL"),
+            saved,
         ]
     )
 
@@ -439,14 +610,18 @@ def case_studies_view(
         name="case_studies.html",
         context={
             "active_page": "case_studies",
+            "status": status,
+            "total_db_count": status["total_items"],
             "results": results,
             "query": q.strip(),
             "selected_category": category or "ALL",
             "selected_typology": typology or "ALL",
             "selected_material": material or "ALL",
+            "selected_location": location or "ALL",
+            "saved_only": saved,
             "typologies": options["typologies"],
             "materials": options["materials"],
-            "total_db_count": options["total_count"],
+            "locations": options["locations"],
             "has_active_filters": has_active_filters,
             "category_options": [
                 ("ALL", "All Categories"),
@@ -456,20 +631,3 @@ def case_studies_view(
             ],
         },
     )
-
-
-@app.get("/api/case-studies")
-def api_case_studies(
-    q: str = Query("", description="Search query"),
-    category: str = Query("ALL", description="Category filter"),
-    typology: str = Query("ALL", description="Typology filter"),
-    material: str = Query("ALL", description="Material filter"),
-    limit: int = Query(30, ge=1, le=100),
-) -> Dict[str, Any]:
-    """JSON endpoint for searching verified case studies."""
-    results = _query_case_studies(q=q, category=category, typology=typology, material=material, limit=limit)
-    return {
-        "query": q.strip(),
-        "count": len(results),
-        "results": results,
-    }
