@@ -4,76 +4,76 @@
 > Executive Architectural & Material Intelligence compiled from verified global publications.
 
 ### Executive Pipeline Metrics
-- **Verified Curated Items:** 22
-- **Architectural Innovations:** 16
+- **Verified Curated Items:** 19
+- **Architectural Innovations:** 13
 - **Spatial & Interior Design:** 3
 - **Newly Launched Materials:** 3
-- **Off-Topic / Ads Filtered Out:** 0
+- **Off-Topic / Ads Filtered Out:** 3
 
 ---
 
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
 
-### [Amina Wind Resort / Jaime Guzman Creative Group](https://www.archdaily.com/1190813/amina-wind-resort-jaime-guzman-creative-group)
+### [From Diplomacy to Mobility: Six Legislative Responses Cities Are Using to Confront Climate Change](https://www.archdaily.com/1036162/from-diplomacy-to-mobility-six-legislative-responses-cities-are-using-to-confront-climate-change)
+**Source:** ArchDaily | **Studio / Manufacturer:** City of Sydney | **Typology:** Civic / Urban Policy
+**Location / Climate:** Sydney, Australia / Global
+**Materials Identified:** `Specified on site`
+
+**Key Takeaways:**
+- Municipal governments worldwide are leveraging legislative tools and building code amendments to directly regulate building emissions and urban environmental impacts.
+- Sydney has mandated that all new residential, medium-to-large commercial, and hotel buildings must operate 100% on electricity starting January 1, 2027.
+- Mixed-use food and beverage facilities are granted temporary gas exemptions provided spatial and electrical infrastructure is pre-engineered for future electrification.
+
+### [Farewell to Masters: Remembering the Architects We Lost in 2026](https://www.archdaily.com/1190637/farewell-to-masters-remembering-the-architects-we-lost-in-2026)
 **Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Amina Wind Resort / Jaime Guzman Creative Group.
+- Core Project: Overview of Farewell to Masters: Remembering the Architects We Lost in 2026.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily.
 
-### [Estrela Azul House / Siqueira + Azul Arquitetura](https://www.archdaily.com/1190624/estrela-azul-house-siqueira-plus-azul-arquitetura)
-**Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Estrela Azul House / Siqueira + Azul Arquitetura.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily.
-
-### ["Exceptionally crafted" rammed-earth house wins RIBA House of the Year 2026](https://www.dezeen.com/2026/12/23/riba-house-year-2026-rammed-earth/)
+### [MVRDV "pushes the boundaries of what we see as normal" with photovoltaic-covered building in Taiwan](https://www.dezeen.com/2026/12/24/mvrdv-sun-rock-solar-panels/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of "Exceptionally crafted" rammed-earth house wins RIBA House of the Year 2026.
+- Core Project: Overview of MVRDV "pushes the boundaries of what we see as normal" with photovoltaic-covered building in Taiwan.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
-### [Damien Blumetti builds on Sarasota architecture legacy with raised waterfront house](https://www.dezeen.com/2026/12/23/cocoanut-bayou-house-damien-blumetti-architect-florida/)
-**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Damien Blumetti builds on Sarasota architecture legacy with raised waterfront house.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Architecture.
-
-### [5 vernacular homes in India that reconnect with regional design traditions](https://www.architecturaldigest.in/story/vernacular-homes-in-india-that-reconnect-with-regional-design-traditions/)
+### [Radhikaraje Gaekwad explores Nupur Tron’s 19th century Art Nouveau mansion in Brussels](https://www.architecturaldigest.in/story/this-19th-century-art-nouveau-mansion-has-been-lovingly-restored-by-an-indian-curator-nupur-tron-brussels-radhikaraje-gaekwad/)
 **Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of 5 vernacular homes in India that reconnect with regional design traditions.
+- Core Project: Overview of Radhikaraje Gaekwad explores Nupur Tron’s 19th century Art Nouveau mansion in Brussels.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Architectural Digest India.
 
-### [The practice of Varna Shashidhar Landscape Architecture](https://thinkmatter.in/2026/12/22/the-practice-of-vsla/)
-**Source:** Matter Architecture | **Studio / Manufacturer:** Matter Architecture | **Typology:** Mixed / Contemporary
+### [Rethinking the Christmas tree: 7 beautiful alternatives for the holiday season](https://www.architecturaldigest.in/story/rethinking-the-christmas-tree-7-beautiful-alternatives-for-the-holiday-season/)
+**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of The practice of Varna Shashidhar Landscape Architecture.
+- Core Project: Overview of Rethinking the Christmas tree: 7 beautiful alternatives for the holiday season.
 - Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Matter Architecture.
+- Spatial Impact: Architectural precedent documented by Architectural Digest India.
+
+### [The practice of Varna Shashidhar Landscape Architecture](https://thinkmatter.in/2026/12/22/the-practice-of-vsla/)
+**Source:** Matter Architecture | **Studio / Manufacturer:** Varna Shashidhar Landscape Architecture (VSLA) | **Typology:** Landscape Architecture
+**Location / Climate:** Bengaluru, India
+**Materials Identified:** `Specified on site`
+
+**Key Takeaways:**
+- Profile and theoretical discourse examining the methodology of Bengaluru-based practice Varna Shashidhar Landscape Architecture (VSLA).
+- Design approach emphasizes ecological consciousness and contextual collaboration at the intersection of built form and natural systems.
+- Advocates for sensitive spatial integration that elevates everyday regional landscapes beyond mere aesthetic or superficial sensory cues.
 
 ### [The Future of Drawing](https://thinkmatter.in/2026/10/13/the-future-of-drawing/)
 **Source:** Matter Architecture | **Studio / Manufacturer:** Matter Architecture | **Typology:** Mixed / Contemporary
@@ -85,110 +85,90 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Matter Architecture.
 
-### [Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner](https://www.designpataki.com/inside-a-faridabad-home-where-the-furniture-is-as-eclectic-as-its-owner/)
-**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Design Pataki.
-
-### [Aqua Splash: Here’s How To Style Your Home With Pantone Colour Of The Year 2027](https://www.designpataki.com/aqua-splash-heres-how-to-style-your-home-with-pantone-colour-of-the-year-2027/)
-**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Aqua Splash: Here’s How To Style Your Home With Pantone Colour Of The Year 2027.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Design Pataki.
-
-### [Grand Café Do aims to recapture spirit of Rotterdam's beloved Brasserie Engels](https://www.dezeen.com/2026/12/21/grand-cafe-do-rotterdam/)
-**Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Grand Café Do aims to recapture spirit of Rotterdam's beloved Brasserie Engels.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Interiors.
-
-### [Amina Wind Resort / Jaime Guzman Creative Group](https://www.archdaily.com/1190813/amina-wind-resort-jaime-guzman-creative-group)
-**Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Amina Wind Resort / Jaime Guzman Creative Group.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
-
-### [TOP 10 personal gadgets of 2026: from retro tech to playful inventions](https://www.designboom.com/technology/top-10-personal-gadgets-of-2026/)
-**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of TOP 10 personal gadgets of 2026: from retro tech to playful inventions.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Designboom.
-
-### [designboom listens: the festive soundtrack from our favorite holiday films](https://www.designboom.com/design/designboom-listens-festive-soundtrack-favorite-holiday-films/)
-**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of designboom listens: the festive soundtrack from our favorite holiday films.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Designboom.
-
-### [Studio Ma Completes Harmoniously Rugged Addition at Scottsdale’s Museum of the West](https://www.architecturalrecord.com/articles/18618-studio-ma-completes-harmoniously-rugged-addition-at-scottsdales-museum-of-the-west)
-**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Studio Ma Completes Harmoniously Rugged Addition at Scottsdale’s Museum of the West.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Record.
-
-### [Perkin&Will’s Suzhou Science and Technology Museum Melds Nature with Futuristic Architecture](https://www.architecturalrecord.com/articles/18616-perkin-and-wills-suzhou-science-and-technology-museum-melds-nature-with-futuristic-architecture)
-**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Perkin&Will’s Suzhou Science and Technology Museum Melds Nature with Futuristic Architecture.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Record.
-
-### [Amina Wind Resort / Jaime Guzman Creative Group](https://www.archdaily.com/1190813/amina-wind-resort-jaime-guzman-creative-group)
-**Source:** ArchDaily Materials | **Studio / Manufacturer:** Jaime Guzman Creative Group | **Typology:** Hospitality / Residential
-**Location / Climate:** La Ventana, Baja California Sur, Mexico / Arid Coastal
+### [From Diplomacy to Mobility: Six Legislative Responses Cities Are Using to Confront Climate Change](https://www.archdaily.com/1036162/from-diplomacy-to-mobility-six-legislative-responses-cities-are-using-to-confront-climate-change)
+**Source:** ArchDaily Interiors | **Studio / Manufacturer:** Studio / Architect | **Typology:** Civic / Mixed-Use / Policy
+**Location / Climate:** Sydney, Australia / Global
 **Materials Identified:** `Specified on site`
 
 **Key Takeaways:**
-- Jaime Guzman Creative Group has completed the Ámina Wind Resort, a six-year development functioning as an autonomous, fully off-grid residential boutique hotel.
-- The development is engineered for extreme coastal isolation, operating independently of municipal utility grids along a pristine twenty-kilometre shoreline.
-- Situated south of La Ventana in Baja California Sur facing the Sea of Cortez, the project introduces sustainable, low-impact hospitality infrastructure to a world-renowned kitesurfing and marine sanctuary.
+- Municipalities worldwide are establishing rigorous regulatory frameworks and updated building codes to systematically curb carbon emissions generated by new construction.
+- Sydney has approved planning amendments mandating 100% all-electric operations for new residential, medium- to large-scale commercial, and hospitality developments starting January 1, 2027.
+- Spatial and MEP designs must accommodate future-proofed electrical capacities, transitioning away from fossil fuel gas grids while maintaining operational flexibility for retail and F&B components.
+
+### [lee jimin stitches memories of food, family and hospitality into delicate sculptures](https://www.designboom.com/art/lee-jimin-memories-food-family-hospitality-delicate-sculptures/)
+**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of lee jimin stitches memories of food, family and hospitality into delicate sculptures.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Designboom.
+
+### [cyril lancelin reimagines christmas tree as immersive inflatable hexflake in perth](https://www.designboom.com/art/cyril-lancelin-christmas-tree-immersive-inflatable-hexflake-perth/)
+**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of cyril lancelin reimagines christmas tree as immersive inflatable hexflake in perth.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Designboom.
+
+### [A New Book Takes a Serious Look at the Built Environment of Video Games](https://www.architecturalrecord.com/articles/18609-a-new-book-takes-a-serious-look-at-the-built-environment-of-video-games)
+**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of A New Book Takes a Serious Look at the Built Environment of Video Games.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Architectural Record.
+
+### [In Northern Portugal, an Expanse of Disused Land is Transformed into a Green Urban Gateway](https://www.architecturalrecord.com/articles/18590-in-northern-portugal-an-expanse-of-disused-land-is-transformed-into-a-green-urban-gateway)
+**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of In Northern Portugal, an Expanse of Disused Land is Transformed into a Green Urban Gateway.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Architectural Record.
+
+### [From Diplomacy to Mobility: Six Legislative Responses Cities Are Using to Confront Climate Change](https://www.archdaily.com/1036162/from-diplomacy-to-mobility-six-legislative-responses-cities-are-using-to-confront-climate-change)
+**Source:** ArchDaily Materials | **Studio / Manufacturer:** City of Sydney (and global municipal authorities) | **Typology:** Civic
+**Location / Climate:** Global / Sydney, Australia
+**Materials Identified:** `Specified on site`
+
+**Key Takeaways:**
+- Municipalities globally are ratifying strict legislative and building code amendments, such as Sydney's mandate requiring all new residential, hotel, and commercial developments to operate fully on electricity by January 2027.
+- Technical policy frameworks focus on eliminating on-site fossil fuel infrastructure, enforcing building-scale electrification, and mandating spatial and electrical capacity allowances for future electrification in mixed-use tenancies.
+- The regulatory shift highlights how localized governance and building performance mandates are replacing voluntary frameworks to confront the construction sector's 40 percent share of global carbon emissions.
 
 ---
 
 ## 2. Interior News
 *Spatial design, hospitality, residential interiors, lighting design, and acoustic environments.*
 
-### [13 festive Christmas menus at restaurants in Delhi and Mumbai you must try out this winter](https://www.architecturaldigest.in/story/festive-christmas-menus-at-restaurants-in-delhi-and-mumbai-you-must-try-out-this-winter/)
-**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+### [Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner](https://www.designpataki.com/inside-a-faridabad-home-where-the-furniture-is-as-eclectic-as-its-owner/)
+**Source:** Design Pataki | **Studio / Manufacturer:** Mridu Sahai Patnaik / studio archohm | **Typology:** Residential
+**Location / Climate:** Faridabad, India
+**Materials Identified:** `Industrial Concrete`, `Exposed Brickwork`, `Metal Mesh`, `Natural Stone Slabs`, `Undyed Jute`, `Terracotta`, `Water Hyacinth`
 
 **Key Takeaways:**
-- Core Project: Overview of 13 festive Christmas menus at restaurants in Delhi and Mumbai you must try out this winter.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Digest India.
+- Studio Archohm reconfigured a 900 sqft apartment in Faridabad for a nomadic design entrepreneur, taking cues from hospitality concepts to challenge conventional domestic zoning.
+- The interior stripped back existing plaster, false ceilings, and Italian marble to expose raw brickwork, industrial concrete flooring, and structural elements paired with organic accents like jute, terracotta, and water hyacinth.
+- Spatial interventions include knocking down bedroom partitions to create an expansive multi-functional living zone and integrating structural features like a column-cantilevered dining table supported by visible metal suspenders.
+
+### [NoMad Singapore targets lifestyle travellers with art-filled interiors](https://www.dezeen.com/2026/12/24/nomad-singapore-art-filled-interiors/)
+**Source:** Dezeen Interiors | **Studio / Manufacturer:** WOHA (Architecture) / Kevin Klein Design (Interiors) | **Typology:** Hospitality
+**Location / Climate:** Singapore / Tropical
+**Materials Identified:** `Specified on site`
+
+**Key Takeaways:**
+- NoMad hotel chain opens its debut location in Singapore featuring architecture by WOHA and interior design by Kevin Klein Design.
+- Interior scheme focuses on curated, art-filled lifestyle hospitality spaces integrated into WOHA's contextual urban architectural framework.
+- Marks a key hospitality expansion in Southeast Asia blending boutique residential-style art curation with contemporary tropical urban hotel design.
 
 ### [The best interiors of 2026](https://www.dezeen.com/2026/12/21/best-interiors-2026-review/)
 **Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
@@ -200,28 +180,18 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
-### [Estrela Azul House / Siqueira + Azul Arquitetura](https://www.archdaily.com/1190624/estrela-azul-house-siqueira-plus-azul-arquitetura)
-**Source:** ArchDaily Interiors | **Studio / Manufacturer:** Siqueira + Azul Arquitetura | **Typology:** Residential
-**Location / Climate:** Costa Verde, Brazil / Coastal Tropical
-**Materials Identified:** `Specified on site`
-
-**Key Takeaways:**
-- Siqueira + Azul Arquitetura conceived Casa Estrela Azul as a fluid spatial extension embedded within the coastal vegetation of Costa Verde.
-- The layout prioritizes visual porosity toward the horizon, though specific material compositions remain unstated in the initial project brief.
-- Generous transitional shaded thresholds blur interior-exterior boundaries to facilitate natural ventilation, passive cooling, and biophilic immersion.
-
 ---
 
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
 
-### [Estrela Azul House / Siqueira + Azul Arquitetura](https://www.archdaily.com/1190624/estrela-azul-house-siqueira-plus-azul-arquitetura)
+### [Farewell to Masters: Remembering the Architects We Lost in 2026](https://www.archdaily.com/1190637/farewell-to-masters-remembering-the-architects-we-lost-in-2026)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Estrela Azul House / Siqueira + Azul Arquitetura.
+- Core Project: Overview of Farewell to Masters: Remembering the Architects We Lost in 2026.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
