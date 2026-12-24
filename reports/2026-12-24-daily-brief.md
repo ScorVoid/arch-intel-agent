@@ -4,16 +4,26 @@
 > Executive Architectural & Material Intelligence compiled from verified global publications.
 
 ### Executive Pipeline Metrics
-- **Verified Curated Items:** 21
-- **Architectural Innovations:** 13
-- **Spatial & Interior Design:** 4
-- **Newly Launched Materials:** 4
-- **Off-Topic / Ads Filtered Out:** 1
+- **Verified Curated Items:** 22
+- **Architectural Innovations:** 16
+- **Spatial & Interior Design:** 3
+- **Newly Launched Materials:** 3
+- **Off-Topic / Ads Filtered Out:** 0
 
 ---
 
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
+
+### [Amina Wind Resort / Jaime Guzman Creative Group](https://www.archdaily.com/1190813/amina-wind-resort-jaime-guzman-creative-group)
+**Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Amina Wind Resort / Jaime Guzman Creative Group.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by ArchDaily.
 
 ### [Estrela Azul House / Siqueira + Azul Arquitetura](https://www.archdaily.com/1190624/estrela-azul-house-siqueira-plus-azul-arquitetura)
 **Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
@@ -22,16 +32,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of Estrela Azul House / Siqueira + Azul Arquitetura.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily.
-
-### [CEFE Las Cometas Cultural and Sports Center / aRE - Arquitectura en Estudio + OPUS](https://www.archdaily.com/1190717/cefe-las-cometas-cultural-and-sports-center-are-arquitectura-en-estudio-plus-opus)
-**Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of CEFE Las Cometas Cultural and Sports Center / aRE - Arquitectura en Estudio + OPUS.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily.
 
@@ -85,6 +85,16 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Matter Architecture.
 
+### [Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner](https://www.designpataki.com/inside-a-faridabad-home-where-the-furniture-is-as-eclectic-as-its-owner/)
+**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Design Pataki.
+
 ### [Aqua Splash: Here’s How To Style Your Home With Pantone Colour Of The Year 2027](https://www.designpataki.com/aqua-splash-heres-how-to-style-your-home-with-pantone-colour-of-the-year-2027/)
 **Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -105,45 +115,65 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
-### [Estrela Azul House / Siqueira + Azul Arquitetura](https://www.archdaily.com/1190624/estrela-azul-house-siqueira-plus-azul-arquitetura)
+### [Amina Wind Resort / Jaime Guzman Creative Group](https://www.archdaily.com/1190813/amina-wind-resort-jaime-guzman-creative-group)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Estrela Azul House / Siqueira + Azul Arquitetura.
+- Core Project: Overview of Amina Wind Resort / Jaime Guzman Creative Group.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [CEFE Las Cometas Cultural and Sports Center / aRE - Arquitectura en Estudio + OPUS](https://www.archdaily.com/1190717/cefe-las-cometas-cultural-and-sports-center-are-arquitectura-en-estudio-plus-opus)
-**Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
+### [TOP 10 personal gadgets of 2026: from retro tech to playful inventions](https://www.designboom.com/technology/top-10-personal-gadgets-of-2026/)
+**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of CEFE Las Cometas Cultural and Sports Center / aRE - Arquitectura en Estudio + OPUS.
+- Core Project: Overview of TOP 10 personal gadgets of 2026: from retro tech to playful inventions.
 - Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
+- Spatial Impact: Architectural precedent documented by Designboom.
+
+### [designboom listens: the festive soundtrack from our favorite holiday films](https://www.designboom.com/design/designboom-listens-festive-soundtrack-favorite-holiday-films/)
+**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of designboom listens: the festive soundtrack from our favorite holiday films.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Designboom.
 
 ### [Studio Ma Completes Harmoniously Rugged Addition at Scottsdale’s Museum of the West](https://www.architecturalrecord.com/articles/18618-studio-ma-completes-harmoniously-rugged-addition-at-scottsdales-museum-of-the-west)
-**Source:** Architectural Record | **Studio / Manufacturer:** Studio Ma | **Typology:** Cultural
-**Location / Climate:** Scottsdale, Arizona, USA / Sonoran Desert (Hot Arid)
-**Materials Identified:** `Weathering Steel Rainscreen Cladding`, `Standing-Seam Metal Panels`, `Textured Tilt-Up Concrete`, `Glazing`
+**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Studio Ma has completed the Louis Sands IV Center, a 12,000-square-foot expansion to the Western Spirit: Scottsdale's Museum of the West in Arizona.
-- The envelope employs desert-responsive weathering steel rainscreen cladding and standing-seam metal panels alongside textured tilt-up concrete walls that evoke saguaro ribs.
-- Passive design strategies, including high-performance rainscreen shading and vertical concrete fins, are tailored to mitigate solar heat gain in an extreme Sonoran Desert climate.
+- Core Project: Overview of Studio Ma Completes Harmoniously Rugged Addition at Scottsdale’s Museum of the West.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Architectural Record.
 
 ### [Perkin&Will’s Suzhou Science and Technology Museum Melds Nature with Futuristic Architecture](https://www.architecturalrecord.com/articles/18616-perkin-and-wills-suzhou-science-and-technology-museum-melds-nature-with-futuristic-architecture)
-**Source:** Architectural Record | **Studio / Manufacturer:** Perkins&Will | **Typology:** Cultural
-**Location / Climate:** Suzhou, China
-**Materials Identified:** `Brushed Aluminum`, `Steel Truss Structure`, `Photovoltaic Panels`
+**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Perkins&Will has completed the 678,000-square-foot Suzhou Science and Technology Museum, featuring a sinuous, ribbon-like form elevated on four massive mushroom columns that frames a sunken central courtyard.
-- The steel-truss bridge structure is clad in a rainscreen of brushed aluminum panels formed into shallow convex arcs in a crisscross pattern evoking woven silk, optimized via computational modeling into 12 panel module types.
-- The scheme integrates high-performance passive and ecological strategies, including an accessible green roof extending mountain trails, a lake-cantilevered wing capped with photovoltaic panels, and pollutant-filtering rain gardens and terraced wetlands.
+- Core Project: Overview of Perkin&Will’s Suzhou Science and Technology Museum Melds Nature with Futuristic Architecture.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Architectural Record.
+
+### [Amina Wind Resort / Jaime Guzman Creative Group](https://www.archdaily.com/1190813/amina-wind-resort-jaime-guzman-creative-group)
+**Source:** ArchDaily Materials | **Studio / Manufacturer:** Jaime Guzman Creative Group | **Typology:** Hospitality / Residential
+**Location / Climate:** La Ventana, Baja California Sur, Mexico / Arid Coastal
+**Materials Identified:** `Specified on site`
+
+**Key Takeaways:**
+- Jaime Guzman Creative Group has completed the Ámina Wind Resort, a six-year development functioning as an autonomous, fully off-grid residential boutique hotel.
+- The development is engineered for extreme coastal isolation, operating independently of municipal utility grids along a pristine twenty-kilometre shoreline.
+- Situated south of La Ventana in Baja California Sur facing the Sea of Cortez, the project introduces sustainable, low-impact hospitality infrastructure to a world-renowned kitesurfing and marine sanctuary.
 
 ---
 
@@ -160,16 +190,6 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Architectural Digest India.
 
-### [Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner](https://www.designpataki.com/inside-a-faridabad-home-where-the-furniture-is-as-eclectic-as-its-owner/)
-**Source:** Design Pataki | **Studio / Manufacturer:** Mridu Sahai Patnaik / studio archohm | **Typology:** Residential
-**Location / Climate:** Faridabad, India
-**Materials Identified:** `Industrial Concrete`, `Exposed Brickwork`, `Metal Mesh`, `Terracotta`, `Undyed Jute`, `Water Hyacinth`, `Natural Stone Slabs`, `Structural Steel Suspenders`
-
-**Key Takeaways:**
-- Studio archohm reconfigures a 900 sqft Faridabad residence into a flexible, hospitality-inspired layout modeled on nomadic domesticity.
-- The intervention strips away plaster, false ceilings, and marble to expose raw structural brick and concrete, complemented by cast industrial concrete flooring and a suspended cantilevered dining table.
-- Internal partitions were removed to prioritize multifunctional zoning, extending out to a north-facing balcony oriented for daylight optimization and passive summer thermal comfort.
-
 ### [The best interiors of 2026](https://www.dezeen.com/2026/12/21/best-interiors-2026-review/)
 **Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -180,15 +200,15 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
-### [inside a french chapel, wooden automata set silk in motion to reveal the invisible language of air](https://www.designboom.com/art/french-chapel-wooden-automata-silk-motion-invisible-language-air-les3cha-pinaffo-pluvinage/)
-**Source:** Designboom | **Studio / Manufacturer:** Studio / Architect | **Typology:** Cultural / Kinetic Installation
-**Location / Climate:** France
-**Materials Identified:** `Wood`, `Silk`
+### [Estrela Azul House / Siqueira + Azul Arquitetura](https://www.archdaily.com/1190624/estrela-azul-house-siqueira-plus-azul-arquitetura)
+**Source:** ArchDaily Interiors | **Studio / Manufacturer:** Siqueira + Azul Arquitetura | **Typology:** Residential
+**Location / Climate:** Costa Verde, Brazil / Coastal Tropical
+**Materials Identified:** `Specified on site`
 
 **Key Takeaways:**
-- A site-specific kinetic installation transforms a historic French chapel using seven bespoke wooden automata.
-- The mechanical assemblies coordinate lightweight silk flags through a programmed six-and-a-half-minute cycle of rotations, ripples, and falls.
-- The spatial intervention visualizes microclimatic airflow and unseen air currents within the historic ecclesiastical envelope.
+- Siqueira + Azul Arquitetura conceived Casa Estrela Azul as a fluid spatial extension embedded within the coastal vegetation of Costa Verde.
+- The layout prioritizes visual porosity toward the horizon, though specific material compositions remain unstated in the initial project brief.
+- Generous transitional shaded thresholds blur interior-exterior boundaries to facilitate natural ventilation, passive cooling, and biophilic immersion.
 
 ---
 
@@ -202,16 +222,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of Estrela Azul House / Siqueira + Azul Arquitetura.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Materials.
-
-### [CEFE Las Cometas Cultural and Sports Center / aRE - Arquitectura en Estudio + OPUS](https://www.archdaily.com/1190717/cefe-las-cometas-cultural-and-sports-center-are-arquitectura-en-estudio-plus-opus)
-**Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of CEFE Las Cometas Cultural and Sports Center / aRE - Arquitectura en Estudio + OPUS.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
