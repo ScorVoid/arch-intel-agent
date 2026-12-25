@@ -15,35 +15,35 @@
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
 
-### [Earth House / Gávea Arquitetos](https://www.archdaily.com/1190330/earth-house-gavea-arquitetos)
-**Source:** ArchDaily | **Studio / Manufacturer:** Gávea Arquitetos | **Typology:** Residential
-**Location / Climate:** Global
-**Materials Identified:** `Earth`
+### [IBSP II House / Ignacio Rojas Hirigoyen Arquitectos + Leonardo Guzmán Valencia](https://www.archdaily.com/1190869/ibsp-ii-house-ignacio-rojas-hirigoyen-arquitectos-plus-leonardo-guzman-valencia)
+**Source:** ArchDaily | **Studio / Manufacturer:** Ignacio Rojas Hirigoyen Arquitectos + Leonardo Guzmán Valencia | **Typology:** Residential
+**Location / Climate:** Matanzas, Chile / Coastal Marine
+**Materials Identified:** `Specified on site`
 
 **Key Takeaways:**
-- Earth House by Gávea Arquitetos is a residential reconstruction project developed to replace a home previously destroyed by fire.
-- The technical design emphasizes durability, protective shelter, and resilience, utilizing enduring earth-based construction methods implied by its typology.
-- The spatial narrative translates memory and loss into a resilient, sheltering architectural envelope designed to withstand environmental hazards.
+- IBSP II House is a coastal residence situated on an extreme 45-degree slope directly facing the Pacific Ocean in Matanzas.
+- The project utilizes a standardized structural and construction system that adapts to complex topographical and climatic demands without imposing a predetermined aesthetic form.
+- Its spatial orientation and architectural envelope are engineered to withstand severe coastal winds, high salinity, and intense solar radiation.
 
-### [King’s Gate Caernarfon Castle / Buttress](https://www.archdaily.com/1005214/kings-gate-caernarfon-castle-buttress)
+### [Earth House / Gávea Arquitetos](https://www.archdaily.com/1190330/earth-house-gavea-arquitetos)
 **Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of King’s Gate Caernarfon Castle / Buttress.
+- Core Project: Overview of Earth House / Gávea Arquitetos.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily.
 
 ### [Dado Castello Branco creates "shared center for everyday life" in São Paulo house](https://www.dezeen.com/2026/12/24/kas-residence-dado-castello-branco-sao-paulo-home/)
-**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dado Castello Branco | **Typology:** Residential
-**Location / Climate:** São Paulo, Brazil
-**Materials Identified:** `Brick`, `Marble`, `Wood`
+**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Architect Dado Castello Branco has completed a private residence in São Paulo centered around an expansive communal gathering hub.
-- The spatial design integrates a rich, tactile material palette featuring natural brick masonry, polished marble, and warm timber detailing.
-- The spatial layout prioritizes domestic connectivity and shared everyday life, establishing a strong dialogue between communal gathering spaces and private living zones.
+- Core Project: Overview of Dado Castello Branco creates "shared center for everyday life" in São Paulo house.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
 ### [MVRDV "pushes the boundaries of what we see as normal" with photovoltaic-covered building in Taiwan](https://www.dezeen.com/2026/12/24/mvrdv-sun-rock-solar-panels/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
@@ -56,14 +56,14 @@
 - Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
 ### [Radhikaraje Gaekwad explores Nupur Tron’s 19th century Art Nouveau mansion in Brussels](https://www.architecturaldigest.in/story/this-19th-century-art-nouveau-mansion-has-been-lovingly-restored-by-an-indian-curator-nupur-tron-brussels-radhikaraje-gaekwad/)
-**Source:** Architectural Digest India | **Studio / Manufacturer:** Victor Horta | **Typology:** Residential
-**Location / Climate:** Brussels, Belgium
-**Materials Identified:** `Wrought Iron`, `Glass`, `Mosaic Flooring`, `Wood Flooring`, `Fresco Plaster`
+**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Comprehensive restoration of Victor Horta's 1894 Maison Frison in Brussels, serving as a preserved, lived-in Art Nouveau private residence and cultural space.
-- Technical conservation included scalpel-based removal of 12 layers of paint to uncover original frescoes, alongside restoration of original wood flooring, mosaic surfaces, and historical ironwork and glass.
-- Spatial composition reflects Horta's Gesamtkunstwerk ethos with sweeping organic lines, whiplash curves, and a fifth-floor winter garden engineered with unique acoustic properties.
+- Core Project: Overview of Radhikaraje Gaekwad explores Nupur Tron’s 19th century Art Nouveau mansion in Brussels.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Architectural Digest India.
 
 ### [Rethinking the Christmas tree: 7 beautiful alternatives for the holiday season](https://www.architecturaldigest.in/story/rethinking-the-christmas-tree-7-beautiful-alternatives-for-the-holiday-season/)
 **Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
@@ -125,6 +125,16 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
+### [IBSP II House / Ignacio Rojas Hirigoyen Arquitectos + Leonardo Guzmán Valencia](https://www.archdaily.com/1190869/ibsp-ii-house-ignacio-rojas-hirigoyen-arquitectos-plus-leonardo-guzman-valencia)
+**Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of IBSP II House / Ignacio Rojas Hirigoyen Arquitectos + Leonardo Guzmán Valencia.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
+
 ### [Earth House / Gávea Arquitetos](https://www.archdaily.com/1190330/earth-house-gavea-arquitetos)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -135,15 +145,15 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [King’s Gate Caernarfon Castle / Buttress](https://www.archdaily.com/1005214/kings-gate-caernarfon-castle-buttress)
-**Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
+### [TOP 10 public spaces of 2026](https://www.designboom.com/architecture/top-10-public-spaces-2026/)
+**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of King’s Gate Caernarfon Castle / Buttress.
+- Core Project: Overview of TOP 10 public spaces of 2026.
 - Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
+- Spatial Impact: Architectural precedent documented by Designboom.
 
 ### [lee jimin stitches memories of food, family and hospitality into delicate sculptures](https://www.designboom.com/art/lee-jimin-memories-food-family-hospitality-delicate-sculptures/)
 **Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
@@ -152,16 +162,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of lee jimin stitches memories of food, family and hospitality into delicate sculptures.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Designboom.
-
-### [cyril lancelin reimagines christmas tree as immersive inflatable hexflake in perth](https://www.designboom.com/art/cyril-lancelin-christmas-tree-immersive-inflatable-hexflake-perth/)
-**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of cyril lancelin reimagines christmas tree as immersive inflatable hexflake in perth.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Designboom.
 
@@ -205,6 +205,16 @@
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
 
+### [IBSP II House / Ignacio Rojas Hirigoyen Arquitectos + Leonardo Guzmán Valencia](https://www.archdaily.com/1190869/ibsp-ii-house-ignacio-rojas-hirigoyen-arquitectos-plus-leonardo-guzman-valencia)
+**Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of IBSP II House / Ignacio Rojas Hirigoyen Arquitectos + Leonardo Guzmán Valencia.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by ArchDaily Materials.
+
 ### [Earth House / Gávea Arquitetos](https://www.archdaily.com/1190330/earth-house-gavea-arquitetos)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -212,16 +222,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of Earth House / Gávea Arquitetos.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Materials.
-
-### [King’s Gate Caernarfon Castle / Buttress](https://www.archdaily.com/1005214/kings-gate-caernarfon-castle-buttress)
-**Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of King’s Gate Caernarfon Castle / Buttress.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
