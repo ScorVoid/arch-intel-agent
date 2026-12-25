@@ -15,25 +15,25 @@
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
 
-### [Farmhouse Transformation / Wenink Holtkamp Architecten](https://www.archdaily.com/997831/farmhouse-transformation-wenink-holtkamp-architecten)
-**Source:** ArchDaily | **Studio / Manufacturer:** Wenink Holtkamp Architecten | **Typology:** Residential
-**Location / Climate:** Netherlands
+### [Tupin House / BLOCO Arquitetos](https://www.archdaily.com/1068530/tupin-house-bloco-arquitetos)
+**Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Tupin House / BLOCO Arquitetos.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by ArchDaily.
+
+### [129ELL Row House Renovation in Sabadell / Vallribera Noray Arquitectes](https://www.archdaily.com/1190884/129ell-row-house-renovation-in-sabadell-vallribera-noray-arquitectes)
+**Source:** ArchDaily | **Studio / Manufacturer:** Vallribera Noray Arquitectes | **Typology:** Residential
+**Location / Climate:** Sabadell, Spain / Mediterranean
 **Materials Identified:** `Specified on site`
 
 **Key Takeaways:**
-- Wenink Holtkamp Architecten transforms a heritage-protected Dutch long-gabled farmhouse into a dual-identity residential villa.
-- The adaptive reuse intervention preserves traditional exterior fabric toward the village while opening the rear via extensive contemporary architectural interventions.
-- The spatial strategy navigates a conscious contrast between front-facing seclusion/historic conservation and rear-facing open-plan modern living.
-
-### [Tegucigalpa’s Modernist Revolution: Metroplan and the Shift in the Urban Identity of 1970s Honduras](https://www.archdaily.com/1026205/tegucigalpas-modernist-revolution-metroplan-and-the-shift-in-the-urban-identity-of-1970s-honduras)
-**Source:** ArchDaily | **Studio / Manufacturer:** Lisandro Calderón | **Typology:** Urban Planning / Civic
-**Location / Climate:** Tegucigalpa, Honduras / Tropical Highland
-**Materials Identified:** `Specified on site`
-
-**Key Takeaways:**
-- Historical analysis of Tegucigalpa's 1970s modernist transformation driven by the 'Metroplan' master planning scheme during accelerated rural-to-urban migration.
-- Explores large-scale municipal development policies and zoning frameworks formulated to transition a compact historic core into a managed expanding metropolis.
-- Documents the spatial restructuring and modernization of Honduras's capital city through research compiled with urban planner Lisandro Calderón.
+- Vallribera Noray Arquitectes has completed 129ELL, a residential row house renovation in the historic center of Sabadell designed around the family's dynamic routines rather than traditional room configurations.
+- The intervention prioritizes fundamental habitability upgrades and structural adaptation within a historic urban core context.
+- The design redefines domestic living by bypassing rigid spatial conventions in favor of shared communal areas, activity-driven spaces, and tailored environmental rituals.
 
 ### [Dado Castello Branco creates "shared center for everyday life" in São Paulo house](https://www.dezeen.com/2026/12/24/kas-residence-dado-castello-branco-sao-paulo-home/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
@@ -85,16 +85,6 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Matter Architecture.
 
-### [Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner](https://www.designpataki.com/inside-a-faridabad-home-where-the-furniture-is-as-eclectic-as-its-owner/)
-**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Design Pataki.
-
 ### [Aqua Splash: Here’s How To Style Your Home With Pantone Colour Of The Year 2027](https://www.designpataki.com/aqua-splash-heres-how-to-style-your-home-with-pantone-colour-of-the-year-2027/)
 **Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -115,45 +105,55 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
-### [Farmhouse Transformation / Wenink Holtkamp Architecten](https://www.archdaily.com/997831/farmhouse-transformation-wenink-holtkamp-architecten)
+### [Tupin House / BLOCO Arquitetos](https://www.archdaily.com/1068530/tupin-house-bloco-arquitetos)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Farmhouse Transformation / Wenink Holtkamp Architecten.
+- Core Project: Overview of Tupin House / BLOCO Arquitetos.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [Tegucigalpa’s Modernist Revolution: Metroplan and the Shift in the Urban Identity of 1970s Honduras](https://www.archdaily.com/1026205/tegucigalpas-modernist-revolution-metroplan-and-the-shift-in-the-urban-identity-of-1970s-honduras)
+### [129ELL Row House Renovation in Sabadell / Vallribera Noray Arquitectes](https://www.archdaily.com/1190884/129ell-row-house-renovation-in-sabadell-vallribera-noray-arquitectes)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Tegucigalpa’s Modernist Revolution: Metroplan and the Shift in the Urban Identity of 1970s Honduras.
+- Core Project: Overview of 129ELL Row House Renovation in Sabadell / Vallribera Noray Arquitectes.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [ulf mejergren architects stacks wrapped christmas presents into tapering winter shelter](https://www.designboom.com/art/ulf-mejergren-architects-uma-wrapped-christmas-presents-tapering-winter-shelter/)
+### [TOP 10 chairs of 2026](https://www.designboom.com/design/top-10-chairs-2026/)
 **Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of ulf mejergren architects stacks wrapped christmas presents into tapering winter shelter.
+- Core Project: Overview of TOP 10 chairs of 2026.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Designboom.
+
+### [inside a french chapel, wooden automata set silk in motion to reveal the invisible language of air](https://www.designboom.com/art/french-chapel-wooden-automata-silk-motion-invisible-language-air-les3cha-pinaffo-pluvinage/)
+**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of inside a french chapel, wooden automata set silk in motion to reveal the invisible language of air.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Designboom.
 
 ### [A New Book Takes a Serious Look at the Built Environment of Video Games](https://www.architecturalrecord.com/articles/18609-a-new-book-takes-a-serious-look-at-the-built-environment-of-video-games)
-**Source:** Architectural Record | **Studio / Manufacturer:** Luke Caspar Pearson and Sandra Youkhana | **Typology:** Educational
+**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
-**Materials Identified:** `Timber Frame`, `Brick`, `Concrete`, `Earth`
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Authors Luke Caspar Pearson and Sandra Youkhana publish Videogame Architecture: Building Virtual Spaces, investigating the spatial logic, axonometrics, and tectonic languages of virtual worldbuilding.
-- The research dissects virtual modular assembly systems, specifically analyzing The Sims 4's 0.8-meter spatial grid constraints and the algorithmic flattening of distinct material thicknesses into uniform structural barriers.
-- The study examines how digital sandbox environments reinforce low-rise North American suburban typologies and timber-framing conventions over varied international structural methods.
+- Core Project: Overview of A New Book Takes a Serious Look at the Built Environment of Video Games.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Architectural Record.
 
 ### [In Northern Portugal, an Expanse of Disused Land is Transformed into a Green Urban Gateway](https://www.architecturalrecord.com/articles/18590-in-northern-portugal-an-expanse-of-disused-land-is-transformed-into-a-green-urban-gateway)
 **Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
@@ -170,6 +170,16 @@
 ## 2. Interior News
 *Spatial design, hospitality, residential interiors, lighting design, and acoustic environments.*
 
+### [Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner](https://www.designpataki.com/inside-a-faridabad-home-where-the-furniture-is-as-eclectic-as-its-owner/)
+**Source:** Design Pataki | **Studio / Manufacturer:** Mridu Sahai Patnaik (studio archohm) | **Typology:** Residential
+**Location / Climate:** Faridabad, India
+**Materials Identified:** `Industrial Concrete`, `Exposed Brickwork`, `Metal Mesh`, `Stone Slabs`, `Undyed Jute`, `Terracotta`, `Water Hyacinth`
+
+**Key Takeaways:**
+- Mridu Sahai Patnaik of studio archohm renovated a 900 sqft Faridabad apartment for a nomadic design entrepreneur, taking conceptual cues from hospitality models like citizenM.
+- The spatial redesign stripped away false ceilings, plaster, and Italian marble flooring to expose underlying structural brickwork and concrete, paired with an industrial concrete floor that extends to an outdoor balcony.
+- Bespoke structural interventions include a long dining table cantilevered from an existing structural column via metal suspenders and custom stone slab shelving integrated into shortened partition walls.
+
 ### [NoMad Singapore targets lifestyle travellers with art-filled interiors](https://www.dezeen.com/2026/12/24/nomad-singapore-art-filled-interiors/)
 **Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -180,38 +190,28 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
-### [inside a french chapel, wooden automata set silk in motion to reveal the invisible language of air](https://www.designboom.com/art/french-chapel-wooden-automata-silk-motion-invisible-language-air-les3cha-pinaffo-pluvinage/)
-**Source:** Designboom | **Studio / Manufacturer:** Studio / Architect | **Typology:** Cultural / Interior Installation
-**Location / Climate:** France
-**Materials Identified:** `Timber`, `Silk`
-
-**Key Takeaways:**
-- A kinetic spatial installation comprising seven wooden automata activates a historic French chapel by choreographing aerodynamic movement.
-- The installation employs mechanical timber apparatuses to manipulate silk flags through a continuous six-and-a-half-minute sequence of rotations and falls.
-- The intervention leverages the static volume of ecclesiastical architecture to visualize invisible indoor microclimates and airflow patterns.
-
 ---
 
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
 
-### [Farmhouse Transformation / Wenink Holtkamp Architecten](https://www.archdaily.com/997831/farmhouse-transformation-wenink-holtkamp-architecten)
+### [Tupin House / BLOCO Arquitetos](https://www.archdaily.com/1068530/tupin-house-bloco-arquitetos)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Farmhouse Transformation / Wenink Holtkamp Architecten.
+- Core Project: Overview of Tupin House / BLOCO Arquitetos.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
-### [Tegucigalpa’s Modernist Revolution: Metroplan and the Shift in the Urban Identity of 1970s Honduras](https://www.archdaily.com/1026205/tegucigalpas-modernist-revolution-metroplan-and-the-shift-in-the-urban-identity-of-1970s-honduras)
+### [129ELL Row House Renovation in Sabadell / Vallribera Noray Arquitectes](https://www.archdaily.com/1190884/129ell-row-house-renovation-in-sabadell-vallribera-noray-arquitectes)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Tegucigalpa’s Modernist Revolution: Metroplan and the Shift in the Urban Identity of 1970s Honduras.
+- Core Project: Overview of 129ELL Row House Renovation in Sabadell / Vallribera Noray Arquitectes.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
