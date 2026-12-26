@@ -5,8 +5,8 @@
 
 ### Executive Pipeline Metrics
 - **Verified Curated Items:** 22
-- **Architectural Innovations:** 17
-- **Spatial & Interior Design:** 1
+- **Architectural Innovations:** 15
+- **Spatial & Interior Design:** 3
 - **Newly Launched Materials:** 4
 - **Off-Topic / Ads Filtered Out:** 0
 
@@ -15,45 +15,45 @@
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
 
-### [Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today](https://www.archdaily.com/1189003/reuse-systems-and-everyday-needs-what-architecture-awards-reward-today)
+### [Casamirador Catarina Building / Gisele Borges Arquitetura](https://www.archdaily.com/1190679/casamirador-catarina-building-gisele-borges-arquitetura)
+**Source:** ArchDaily | **Studio / Manufacturer:** Gisele Borges Arquitetura | **Typology:** Multi-Family Residential
+**Location / Climate:** Lourdes, Belo Horizonte, Brazil
+**Materials Identified:** `Specified on site`
+
+**Key Takeaways:**
+- Casamirador Catarina Building by Gisele Borges Arquitetura comprises eleven distinct residential units organized as staggered volumes in Belo Horizonte.
+- The building's volumetric massing directly adapts to site geometric constraints, transforming a tight trapezoidal lot into an articulated vertical composition.
+- The modular stacking strategy optimizes density, spatial independence, and daylighting opportunities within a restricted urban infill site.
+
+### [Casa Roca / PPAA](https://www.archdaily.com/1036822/casa-roca-ppaa)
 **Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today.
+- Core Project: Overview of Casa Roca / PPAA.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily.
 
-### [Cabin Karlsoy / Resell+Nicca](https://www.archdaily.com/1190293/cabin-karlsoy-resell-plus-nicca)
-**Source:** ArchDaily | **Studio / Manufacturer:** Resell+Nicca | **Typology:** Residential
-**Location / Climate:** Southeastern Norway / Boreal Forest
-**Materials Identified:** `Timber`, `Pine`
-
-**Key Takeaways:**
-- Resell+Nicca designed Cabin Karlsøy as a bespoke forested family retreat in southeastern Norway.
-- The project directly references the client family's multi-generational forestry and logging heritage through localized context and timber sensitivity.
-- The intervention focuses on minimal disruption to the untouched natural terrain, embedding the footprint among native pine trees and moss-covered bedrock.
-
-### [Edward McCann Architects transforms 1980s garage into light-filled artist's studio](https://www.dezeen.com/2026/12/26/translucent-artists-studio-edward-mccann-architects/)
+### [5 Sólidos creates "dynamic experience" for house high in the hills above Medellín](https://www.dezeen.com/2026/12/26/casa-flecto-medellin-colombia-5-solidos/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Edward McCann Architects transforms 1980s garage into light-filled artist's studio.
+- Core Project: Overview of 5 Sólidos creates "dynamic experience" for house high in the hills above Medellín.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
-### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
-**Source:** Dezeen Architecture | **Studio / Manufacturer:** Studio / Architect | **Typology:** Hospitality
-**Location / Climate:** Greece; Japan
-**Materials Identified:** `Rammed Earth`
+### [Edward McCann Architects transforms 1980s garage into light-filled artist's studio](https://www.dezeen.com/2026/12/26/translucent-artists-studio-edward-mccann-architects/)
+**Source:** Dezeen Architecture | **Studio / Manufacturer:** Edward McCann Architects | **Typology:** Adaptive Reuse / Artist Studio
+**Location / Climate:** Global
+**Materials Identified:** `Polycarbonate`
 
 **Key Takeaways:**
-- Dezeen's roundup highlights standout global hospitality architecture, featuring subterranean cliff interventions and remote contextual retreats.
-- Architectural approaches spotlight earth-based material systems, notably rammed-earth structural wall assemblies and earth-sheltered excavation engineering.
-- The featured projects demonstrate sensitive environmental integration across demanding topographies, ranging from coastal Greek cliff faces to remote Japanese island ecologies.
+- Edward McCann Architects transformed a 1980s garage structure through adaptive reuse into a dedicated, light-filled artist's workspace.
+- The primary architectural intervention features a newly installed polycarbonate roof lantern designed to distribute uniform, diffused natural illumination.
+- The project highlights low-impact circular adaptation of utilitarian outbuildings, revitalizing existing suburban built fabric without total demolition.
 
 ### [26 most beautiful kitchens of 2026, approved by AD editors](https://www.architecturaldigest.in/story/26-most-beautiful-kitchens-of-2026-approved-by-ad-editors/)
 **Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
@@ -66,14 +66,14 @@
 - Spatial Impact: Architectural precedent documented by Architectural Digest India.
 
 ### [Radhikaraje Gaekwad explores Nupur Tron’s 19th century Art Nouveau mansion in Brussels](https://www.architecturaldigest.in/story/this-19th-century-art-nouveau-mansion-has-been-lovingly-restored-by-an-indian-curator-nupur-tron-brussels-radhikaraje-gaekwad/)
-**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+**Source:** Architectural Digest India | **Studio / Manufacturer:** Victor Horta | **Typology:** Residential
+**Location / Climate:** Brussels, Belgium / Temperate Oceanic
+**Materials Identified:** `Iron`, `Glass`, `Mosaic Flooring`, `Hardwood Flooring`, `Fresco Plaster`
 
 **Key Takeaways:**
-- Core Project: Overview of Radhikaraje Gaekwad explores Nupur Tron’s 19th century Art Nouveau mansion in Brussels.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Digest India.
+- Maison Frison, an 1894 Art Nouveau residence in Brussels designed by Victor Horta, has undergone extensive heritage restoration to operate as a living museum and private residence.
+- Restoration techniques involved scalpel-based micro-scraping through 12 layers of paint to uncover original frescoes, alongside preserving original iron, glass, mosaic flooring, and historic timber.
+- The project highlights the Art Nouveau Gesamtkunstwerk concept, featuring organic whiplash curves, advanced 19th-century iron-and-glass structural assemblies, and a fifth-floor winter garden designed for distinct acoustic performance.
 
 ### [The practice of Varna Shashidhar Landscape Architecture](https://thinkmatter.in/2026/12/22/the-practice-of-vsla/)
 **Source:** Matter Architecture | **Studio / Manufacturer:** Matter Architecture | **Typology:** Mixed / Contemporary
@@ -105,43 +105,23 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Design Pataki.
 
-### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
-**Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of The best hotels of 2026.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Interiors.
-
-### [Scott Brownrigg transforms Singapore cinema into "library-plex"](https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/)
-**Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Scott Brownrigg transforms Singapore cinema into "library-plex".
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Interiors.
-
-### [Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today](https://www.archdaily.com/1189003/reuse-systems-and-everyday-needs-what-architecture-awards-reward-today)
+### [Casamirador Catarina Building / Gisele Borges Arquitetura](https://www.archdaily.com/1190679/casamirador-catarina-building-gisele-borges-arquitetura)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today.
+- Core Project: Overview of Casamirador Catarina Building / Gisele Borges Arquitetura.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [Cabin Karlsoy / Resell+Nicca](https://www.archdaily.com/1190293/cabin-karlsoy-resell-plus-nicca)
+### [Casa Roca / PPAA](https://www.archdaily.com/1036822/casa-roca-ppaa)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Cabin Karlsoy / Resell+Nicca.
+- Core Project: Overview of Casa Roca / PPAA.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
@@ -200,28 +180,48 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Design Pataki.
 
+### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
+**Source:** Dezeen Interiors | **Studio / Manufacturer:** Studio / Architect | **Typology:** Hospitality
+**Location / Climate:** Greece; Japan
+**Materials Identified:** `Rammed Earth`
+
+**Key Takeaways:**
+- Annual hospitality architecture roundup highlighting the foremost global hotel projects of 2026, emphasizing extreme topography integration and vernacular methods.
+- Featured typologies leverage subterranean Greek cliffside construction and low-carbon rammed-earth structural systems on remote Japanese islands.
+- Demonstrates spatial strategies rooted in landform-integrated passive cooling, high thermal mass envelopes, and sensitive contextual landscape intervention.
+
+### [Scott Brownrigg transforms Singapore cinema into "library-plex"](https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/)
+**Source:** Dezeen Interiors | **Studio / Manufacturer:** Scott Brownrigg | **Typology:** Civic / Cultural (Library Adaptive Reuse)
+**Location / Climate:** Singapore / Tropical
+**Materials Identified:** `Specified on site`
+
+**Key Takeaways:**
+- Scott Brownrigg converts a decommissioned shopping mall cinema into the Ang Mo Kio public library-plex in Singapore.
+- The spatial layout repurposes the cavernous, tiered cinema volume around a central, sculptural spiralling tower of books.
+- Demonstrates circular adaptive reuse by transforming commercial entertainment space into high-density community and civic infrastructure.
+
 ---
 
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
 
-### [Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today](https://www.archdaily.com/1189003/reuse-systems-and-everyday-needs-what-architecture-awards-reward-today)
+### [Casamirador Catarina Building / Gisele Borges Arquitetura](https://www.archdaily.com/1190679/casamirador-catarina-building-gisele-borges-arquitetura)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today.
+- Core Project: Overview of Casamirador Catarina Building / Gisele Borges Arquitetura.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
-### [Cabin Karlsoy / Resell+Nicca](https://www.archdaily.com/1190293/cabin-karlsoy-resell-plus-nicca)
+### [Casa Roca / PPAA](https://www.archdaily.com/1036822/casa-roca-ppaa)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Cabin Karlsoy / Resell+Nicca.
+- Core Project: Overview of Casa Roca / PPAA.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
