@@ -15,45 +15,45 @@
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
 
-### [ZuF Building / ALVMTR + Beltrán Miceli Arquitectos](https://www.archdaily.com/1190887/zuf-building-alvmtr-plus-beltran-miceli-arquitectos)
+### [Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today](https://www.archdaily.com/1189003/reuse-systems-and-everyday-needs-what-architecture-awards-reward-today)
 **Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of ZuF Building / ALVMTR + Beltrán Miceli Arquitectos.
+- Core Project: Overview of Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily.
 
-### [Tupin House / BLOCO Arquitetos](https://www.archdaily.com/1068530/tupin-house-bloco-arquitetos)
-**Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+### [Cabin Karlsoy / Resell+Nicca](https://www.archdaily.com/1190293/cabin-karlsoy-resell-plus-nicca)
+**Source:** ArchDaily | **Studio / Manufacturer:** Resell+Nicca | **Typology:** Residential
+**Location / Climate:** Southeastern Norway / Boreal Forest
+**Materials Identified:** `Timber`, `Pine`
 
 **Key Takeaways:**
-- Core Project: Overview of Tupin House / BLOCO Arquitetos.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily.
+- Resell+Nicca designed Cabin Karlsøy as a bespoke forested family retreat in southeastern Norway.
+- The project directly references the client family's multi-generational forestry and logging heritage through localized context and timber sensitivity.
+- The intervention focuses on minimal disruption to the untouched natural terrain, embedding the footprint among native pine trees and moss-covered bedrock.
 
-### [Merry Christmas from Dezeen!](https://www.dezeen.com/2026/12/25/merry-christmas-dezeen-2026/)
+### [Edward McCann Architects transforms 1980s garage into light-filled artist's studio](https://www.dezeen.com/2026/12/26/translucent-artists-studio-edward-mccann-architects/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Merry Christmas from Dezeen!.
+- Core Project: Overview of Edward McCann Architects transforms 1980s garage into light-filled artist's studio.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
-### [Dado Castello Branco creates "shared center for everyday life" in São Paulo house](https://www.dezeen.com/2026/12/24/kas-residence-dado-castello-branco-sao-paulo-home/)
-**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
+**Source:** Dezeen Architecture | **Studio / Manufacturer:** Studio / Architect | **Typology:** Hospitality
+**Location / Climate:** Greece; Japan
+**Materials Identified:** `Rammed Earth`
 
 **Key Takeaways:**
-- Core Project: Overview of Dado Castello Branco creates "shared center for everyday life" in São Paulo house.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Architecture.
+- Dezeen's roundup highlights standout global hospitality architecture, featuring subterranean cliff interventions and remote contextual retreats.
+- Architectural approaches spotlight earth-based material systems, notably rammed-earth structural wall assemblies and earth-sheltered excavation engineering.
+- The featured projects demonstrate sensitive environmental integration across demanding topographies, ranging from coastal Greek cliff faces to remote Japanese island ecologies.
 
 ### [26 most beautiful kitchens of 2026, approved by AD editors](https://www.architecturaldigest.in/story/26-most-beautiful-kitchens-of-2026-approved-by-ad-editors/)
 **Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
@@ -95,73 +95,73 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Matter Architecture.
 
-### [Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner](https://www.designpataki.com/inside-a-faridabad-home-where-the-furniture-is-as-eclectic-as-its-owner/)
+### [A Day In Banaras: Eat, Stay, And Explore The Eternal City](https://www.designpataki.com/a-day-in-banaras-eat-stay-and-explore-the-eternal-city/)
 **Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Inside A Faridabad Home Where The Furniture Is As Eclectic As Its Owner.
+- Core Project: Overview of A Day In Banaras: Eat, Stay, And Explore The Eternal City.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Design Pataki.
 
-### [Aqua Splash: Here’s How To Style Your Home With Pantone Colour Of The Year 2027](https://www.designpataki.com/aqua-splash-heres-how-to-style-your-home-with-pantone-colour-of-the-year-2027/)
-**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Aqua Splash: Here’s How To Style Your Home With Pantone Colour Of The Year 2027.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Design Pataki.
-
-### [Dado Castello Branco creates "shared center for everyday life" in São Paulo house](https://www.dezeen.com/2026/12/24/kas-residence-dado-castello-branco-sao-paulo-home/)
+### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
 **Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Dado Castello Branco creates "shared center for everyday life" in São Paulo house.
+- Core Project: Overview of The best hotels of 2026.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
-### [ZuF Building / ALVMTR + Beltrán Miceli Arquitectos](https://www.archdaily.com/1190887/zuf-building-alvmtr-plus-beltran-miceli-arquitectos)
+### [Scott Brownrigg transforms Singapore cinema into "library-plex"](https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/)
+**Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Scott Brownrigg transforms Singapore cinema into "library-plex".
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Dezeen Interiors.
+
+### [Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today](https://www.archdaily.com/1189003/reuse-systems-and-everyday-needs-what-architecture-awards-reward-today)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of ZuF Building / ALVMTR + Beltrán Miceli Arquitectos.
+- Core Project: Overview of Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [Tupin House / BLOCO Arquitetos](https://www.archdaily.com/1068530/tupin-house-bloco-arquitetos)
+### [Cabin Karlsoy / Resell+Nicca](https://www.archdaily.com/1190293/cabin-karlsoy-resell-plus-nicca)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Tupin House / BLOCO Arquitetos.
+- Core Project: Overview of Cabin Karlsoy / Resell+Nicca.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [TOP 10 chairs of 2026](https://www.designboom.com/design/top-10-chairs-2026/)
+### [a closer look inside james turrell’s as seen below through the lens of david altrath](https://www.designboom.com/architecture/closer-look-james-turrell-as-seen-below-lens-david-altrath/)
 **Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of TOP 10 chairs of 2026.
+- Core Project: Overview of a closer look inside james turrell’s as seen below through the lens of david altrath.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Designboom.
 
-### [inside a french chapel, wooden automata set silk in motion to reveal the invisible language of air](https://www.designboom.com/art/french-chapel-wooden-automata-silk-motion-invisible-language-air-les3cha-pinaffo-pluvinage/)
+### [students adapt bangladeshi floodplain house into timber pavilion for delft’s botanical garden](https://www.designboom.com/architecture/students-bangladeshi-floodplain-dohar-house-timber-pavilion-delft-botanical-garden/)
 **Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of inside a french chapel, wooden automata set silk in motion to reveal the invisible language of air.
+- Core Project: Overview of students adapt bangladeshi floodplain house into timber pavilion for delft’s botanical garden.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Designboom.
 
@@ -190,38 +190,38 @@
 ## 2. Interior News
 *Spatial design, hospitality, residential interiors, lighting design, and acoustic environments.*
 
-### [NoMad Singapore targets lifestyle travellers with art-filled interiors](https://www.dezeen.com/2026/12/24/nomad-singapore-art-filled-interiors/)
-**Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
+### [5 Hottest Restaurants In North Goa To Bookmark For The 2026 Party Season](https://www.designpataki.com/5-hottest-restaurants-in-north-goa/)
+**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of NoMad Singapore targets lifestyle travellers with art-filled interiors.
+- Core Project: Overview of 5 Hottest Restaurants In North Goa To Bookmark For The 2026 Party Season.
 - Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Interiors.
+- Spatial Impact: Architectural precedent documented by Design Pataki.
 
 ---
 
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
 
-### [ZuF Building / ALVMTR + Beltrán Miceli Arquitectos](https://www.archdaily.com/1190887/zuf-building-alvmtr-plus-beltran-miceli-arquitectos)
+### [Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today](https://www.archdaily.com/1189003/reuse-systems-and-everyday-needs-what-architecture-awards-reward-today)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of ZuF Building / ALVMTR + Beltrán Miceli Arquitectos.
+- Core Project: Overview of Reuse, Systems, and Everyday Needs: What Architecture Awards Reward Today.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
-### [Tupin House / BLOCO Arquitetos](https://www.archdaily.com/1068530/tupin-house-bloco-arquitetos)
+### [Cabin Karlsoy / Resell+Nicca](https://www.archdaily.com/1190293/cabin-karlsoy-resell-plus-nicca)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Tupin House / BLOCO Arquitetos.
+- Core Project: Overview of Cabin Karlsoy / Resell+Nicca.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
