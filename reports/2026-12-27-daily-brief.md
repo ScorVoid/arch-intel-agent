@@ -25,6 +25,16 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily.
 
+### [Weetap bank card clips together to make spending a shared experience](https://www.dezeen.com/2026/12/27/weetap-bank-card-filament/)
+**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Weetap bank card clips together to make spending a shared experience.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Dezeen Architecture.
+
 ### [5 Sólidos creates "dynamic experience" for house high in the hills above Medellín](https://www.dezeen.com/2026/12/26/casa-flecto-medellin-colombia-5-solidos/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -35,15 +45,15 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
-### [Edward McCann Architects transforms 1980s garage into light-filled artist's studio](https://www.dezeen.com/2026/12/26/translucent-artists-studio-edward-mccann-architects/)
-**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
+### [BIG's first Japanese villa—built into an island—marks a new wave of Japandi design](https://www.architecturaldigest.in/story/bigs-first-japanese-villa-built-into-an-island-marks-a-new-wave-of-japandi-design/)
+**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Edward McCann Architects transforms 1980s garage into light-filled artist's studio.
+- Core Project: Overview of BIG's first Japanese villa—built into an island—marks a new wave of Japandi design.
 - Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Architecture.
+- Spatial Impact: Architectural precedent documented by Architectural Digest India.
 
 ### [26 most beautiful kitchens of 2026, approved by AD editors](https://www.architecturaldigest.in/story/26-most-beautiful-kitchens-of-2026-approved-by-ad-editors/)
 **Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
@@ -55,16 +65,6 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Architectural Digest India.
 
-### [Radhikaraje Gaekwad explores Nupur Tron’s 19th century Art Nouveau mansion in Brussels](https://www.architecturaldigest.in/story/this-19th-century-art-nouveau-mansion-has-been-lovingly-restored-by-an-indian-curator-nupur-tron-brussels-radhikaraje-gaekwad/)
-**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Radhikaraje Gaekwad explores Nupur Tron’s 19th century Art Nouveau mansion in Brussels.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Digest India.
-
 ### [The practice of Varna Shashidhar Landscape Architecture](https://thinkmatter.in/2026/12/22/the-practice-of-vsla/)
 **Source:** Matter Architecture | **Studio / Manufacturer:** Matter Architecture | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -72,16 +72,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of The practice of Varna Shashidhar Landscape Architecture.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Matter Architecture.
-
-### [The Future of Drawing](https://thinkmatter.in/2026/10/13/the-future-of-drawing/)
-**Source:** Matter Architecture | **Studio / Manufacturer:** Matter Architecture | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of The Future of Drawing.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Matter Architecture.
 
@@ -114,6 +104,16 @@
 - Core Project: Overview of Scott Brownrigg transforms Singapore cinema into "library-plex".
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
+
+### [Côté Bougie Flagship Store / Benhamou Studio](https://www.archdaily.com/1190574/cote-bougie-flagship-store-benhamou-studio)
+**Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Côté Bougie Flagship Store / Benhamou Studio.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
 ### [Floating Forms House / MUAZ RAHMAN ARCHITECTS](https://www.archdaily.com/1189922/floating-forms-house-muaz-rahman-architects)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
@@ -170,30 +170,40 @@
 ## 2. Interior News
 *Spatial design, hospitality, residential interiors, lighting design, and acoustic environments.*
 
-### [Calasanz Apartment / Iterare arquitectos](https://www.archdaily.com/1190890/calasanz-apartment-iterare-arquitectos)
-**Source:** ArchDaily | **Studio / Manufacturer:** Iterare arquitectos | **Typology:** Residential Interior
-**Location / Climate:** Albacete, Spain
+### [Côté Bougie Flagship Store / Benhamou Studio](https://www.archdaily.com/1190574/cote-bougie-flagship-store-benhamou-studio)
+**Source:** ArchDaily | **Studio / Manufacturer:** Benhamou Studio | **Typology:** Commercial / Retail Interior
+**Location / Climate:** Casablanca, Morocco
 **Materials Identified:** `Specified on site`
 
 **Key Takeaways:**
-- Renovation of a first-floor residence located in a 1970s block in Albacete, Spain, executed by Iterare arquitectos.
-- The project strategy embraces rather than straightens inherited irregular geometry, using non-orthogonal wall alignments as the primary organizational driver.
-- Spatial intervention optimizes interior flow and natural light distribution while celebrating the idiosyncratic urban footprint of the existing mid-century structure.
+- Benhamou Studio designed a 107 m² flagship store for candle house Côté Bougie in Casablanca, focused on experiential retail.
+- The spatial design integrates architecture, focused materiality, and curated light to shift away from standard retail product display toward an immersive sensory environment.
+- The commercial interior intervention emphasizes experiential branding within a compact footprint under the creative direction of Youssef Benhamou.
 
-### [Calasanz Apartment / Iterare arquitectos](https://www.archdaily.com/1190890/calasanz-apartment-iterare-arquitectos)
-**Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
+### [5 Hottest Restaurants In North Goa To Bookmark For The 2026 Party Season](https://www.designpataki.com/5-hottest-restaurants-in-north-goa/)
+**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Calasanz Apartment / Iterare arquitectos.
+- Core Project: Overview of 5 Hottest Restaurants In North Goa To Bookmark For The 2026 Party Season.
 - Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
+- Spatial Impact: Architectural precedent documented by Design Pataki.
 
 ---
 
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
+
+### [Côté Bougie Flagship Store / Benhamou Studio](https://www.archdaily.com/1190574/cote-bougie-flagship-store-benhamou-studio)
+**Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Côté Bougie Flagship Store / Benhamou Studio.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
 ### [Floating Forms House / MUAZ RAHMAN ARCHITECTS](https://www.archdaily.com/1189922/floating-forms-house-muaz-rahman-architects)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
@@ -202,16 +212,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of Floating Forms House / MUAZ RAHMAN ARCHITECTS.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Materials.
-
-### [Calasanz Apartment / Iterare arquitectos](https://www.archdaily.com/1190890/calasanz-apartment-iterare-arquitectos)
-**Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Calasanz Apartment / Iterare arquitectos.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
