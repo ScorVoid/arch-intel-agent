@@ -4,8 +4,8 @@
 > Executive Architectural & Material Intelligence compiled from verified global publications.
 
 ### Executive Pipeline Metrics
-- **Verified Curated Items:** 22
-- **Architectural Innovations:** 17
+- **Verified Curated Items:** 20
+- **Architectural Innovations:** 15
 - **Spatial & Interior Design:** 1
 - **Newly Launched Materials:** 4
 - **Off-Topic / Ads Filtered Out:** 0
@@ -15,25 +15,25 @@
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
 
+### [Yohaku House / Container Design](https://www.archdaily.com/1190708/yohaku-house-container-design)
+**Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Yohaku House / Container Design.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by ArchDaily.
+
 ### [Rost House / Cedrus Studio](https://www.archdaily.com/1190811/rost-house-cedrus-studio)
-**Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+**Source:** ArchDaily | **Studio / Manufacturer:** Cedrus Studio | **Typology:** Residential
+**Location / Climate:** Foothills of the Alborz Mountains, Iran
+**Materials Identified:** `Specified on site`
 
 **Key Takeaways:**
-- Core Project: Overview of Rost House / Cedrus Studio.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily.
-
-### [Aleph House / Estudio Galera](https://www.archdaily.com/1190871/aleph-house-estudio-galera)
-**Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Aleph House / Estudio Galera.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily.
+- Rost House by Cedrus Studio reconfigures a view-constrained suburban site in the Alborz Mountain foothills into an inward-focused domestic sanctuary.
+- The design circumvents lateral boundary limitations by utilizing zenithal light wells and roof openings to channel natural daylight deep into the interior volumes.
+- The project reframes the sky as the primary landscape, balancing privacy, environmental control, and natural illumination within dense suburban surroundings.
 
 ### [Glass bricks filter daylight into London house extension by THISS Studio](https://www.dezeen.com/2026/12/27/crooks-kitchen-thiss-studio/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
@@ -56,14 +56,14 @@
 - Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
 ### [BIG's first Japanese villa—built into an island—marks a new wave of Japandi design](https://www.architecturaldigest.in/story/bigs-first-japanese-villa-built-into-an-island-marks-a-new-wave-of-japandi-design/)
-**Source:** Architectural Digest India | **Studio / Manufacturer:** BIG (Bjarke Ingels Group) | **Typology:** Hospitality
-**Location / Climate:** Sagishima Island, Seto Inland Sea, Japan / Humid Subtropical
-**Materials Identified:** `Rammed Earth`, `Locally sourced soil`, `Cement binder`, `Exposed Wood`, `Slate Tile`, `Glass`, `Metal`
+**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- BIG (Bjarke Ingels Group) has completed 'NOT A HOTEL Setouchi', a trio of hospitality villas (360, 270, and 180) shaped by the steep coastal topography of Sagishima Island in Japan.
-- The structural and envelope systems integrate site-sourced rammed-earth walls stabilized with cement, expansive retractable glass curtain walls, exposed timber ceilings, and slate tile flooring mapped to traditional tatami proportions.
-- The rammed-earth walls provide passive thermal mass to mitigate cooling/heating loads, contribute structural buttressing for seismic resilience, and are paired with traditional rain chains for water management.
+- Core Project: Overview of BIG's first Japanese villa—built into an island—marks a new wave of Japandi design.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Architectural Digest India.
 
 ### [26 most beautiful kitchens of 2026, approved by AD editors](https://www.architecturaldigest.in/story/26-most-beautiful-kitchens-of-2026-approved-by-ad-editors/)
 **Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
@@ -95,26 +95,6 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Matter Architecture.
 
-### [A Day In Banaras: Eat, Stay, And Explore The Eternal City](https://www.designpataki.com/a-day-in-banaras-eat-stay-and-explore-the-eternal-city/)
-**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of A Day In Banaras: Eat, Stay, And Explore The Eternal City.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Design Pataki.
-
-### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
-**Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of The best hotels of 2026.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Interiors.
-
 ### [Scott Brownrigg transforms Singapore cinema into "library-plex"](https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/)
 **Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -125,6 +105,16 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
+### [Yohaku House / Container Design](https://www.archdaily.com/1190708/yohaku-house-container-design)
+**Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Yohaku House / Container Design.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
+
 ### [Rost House / Cedrus Studio](https://www.archdaily.com/1190811/rost-house-cedrus-studio)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -132,16 +122,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of Rost House / Cedrus Studio.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
-
-### [Aleph House / Estudio Galera](https://www.archdaily.com/1190871/aleph-house-estudio-galera)
-**Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Aleph House / Estudio Galera.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
@@ -190,20 +170,30 @@
 ## 2. Interior News
 *Spatial design, hospitality, residential interiors, lighting design, and acoustic environments.*
 
-### [5 Hottest Restaurants In North Goa To Bookmark For The 2026 Party Season](https://www.designpataki.com/5-hottest-restaurants-in-north-goa/)
-**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
+**Source:** Dezeen Interiors | **Studio / Manufacturer:** Studio / Architect | **Typology:** Hospitality
+**Location / Climate:** Greece; Japan
+**Materials Identified:** `Rammed Earth`, `Natural Stone`
 
 **Key Takeaways:**
-- Core Project: Overview of 5 Hottest Restaurants In North Goa To Bookmark For The 2026 Party Season.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Design Pataki.
+- Comprehensive 2026 hospitality retrospective highlighting progressive global hotel typologies integrated into challenging landscapes.
+- Showcases advanced structural and natural material applications, notably earth-sheltered subterranean cliff engineering and monolithic rammed-earth construction.
+- Exemplifies key contemporary strategies in contextual design, balancing contextual landscape integration in Greece with vernacular earthen material systems in Japan.
 
 ---
 
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
+
+### [Yohaku House / Container Design](https://www.archdaily.com/1190708/yohaku-house-container-design)
+**Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Yohaku House / Container Design.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
 ### [Rost House / Cedrus Studio](https://www.archdaily.com/1190811/rost-house-cedrus-studio)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
@@ -212,16 +202,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of Rost House / Cedrus Studio.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Materials.
-
-### [Aleph House / Estudio Galera](https://www.archdaily.com/1190871/aleph-house-estudio-galera)
-**Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Aleph House / Estudio Galera.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
