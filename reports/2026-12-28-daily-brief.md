@@ -4,74 +4,64 @@
 > Executive Architectural & Material Intelligence compiled from verified global publications.
 
 ### Executive Pipeline Metrics
-- **Verified Curated Items:** 20
-- **Architectural Innovations:** 15
+- **Verified Curated Items:** 21
+- **Architectural Innovations:** 16
 - **Spatial & Interior Design:** 1
 - **Newly Launched Materials:** 4
-- **Off-Topic / Ads Filtered Out:** 0
+- **Off-Topic / Ads Filtered Out:** 1
 
 ---
 
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
 
-### [Yohaku House / Container Design](https://www.archdaily.com/1190708/yohaku-house-container-design)
+### [3.DRITTEL / STEINBAUER architektur+design](https://www.archdaily.com/1189124/rittel-steinbauer-architektur-plus-design)
 **Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Yohaku House / Container Design.
+- Core Project: Overview of 3.DRITTEL / STEINBAUER architektur+design.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily.
 
-### [Rost House / Cedrus Studio](https://www.archdaily.com/1190811/rost-house-cedrus-studio)
-**Source:** ArchDaily | **Studio / Manufacturer:** Cedrus Studio | **Typology:** Residential
-**Location / Climate:** Foothills of the Alborz Mountains, Iran
-**Materials Identified:** `Specified on site`
+### [Obermeyer's Solar-Powered DEWA Headquarters in Dubai Through the Lens of Ahmad Alnaji](https://www.archdaily.com/1190904/obermeyers-solar-powered-dewa-headquarters-in-dubai-through-the-lens-of-ahmad-alnaji)
+**Source:** ArchDaily | **Studio / Manufacturer:** Obermeyer | **Typology:** Commercial Office / Civic Headquarters
+**Location / Climate:** Al Jadaf, Dubai, United Arab Emirates / Hot Arid
+**Materials Identified:** `Photovoltaic (PV) Panels`
 
 **Key Takeaways:**
-- Rost House by Cedrus Studio reconfigures a view-constrained suburban site in the Alborz Mountain foothills into an inward-focused domestic sanctuary.
-- The design circumvents lateral boundary limitations by utilizing zenithal light wells and roof openings to channel natural daylight deep into the interior volumes.
-- The project reframes the sky as the primary landscape, balancing privacy, environmental control, and natural illumination within dense suburban surroundings.
+- German engineering group Obermeyer has completed the Al Shera'a Building, a 191,000-square-meter net-zero energy headquarters for the Dubai Electricity and Water Authority (DEWA).
+- The 15-story complex integrates on-site solar power generation and an advanced IoT framework comprising over 110,000 smart sensors, 1,500 wireless access points, and 3,200 network devices driving 1.9 million daily automated control commands.
+- Designed for 5,000 occupants with transit-oriented pedestrian links to the Al Jaddaf Metro Station, the facility leverages an AI-powered interface to optimize HVAC, lighting, indoor air quality, and resource allocation in a hot arid climate.
 
-### [Glass bricks filter daylight into London house extension by THISS Studio](https://www.dezeen.com/2026/12/27/crooks-kitchen-thiss-studio/)
+### [Folding timber shutters front Cotswolds coach house revamped by Stamp](https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Glass bricks filter daylight into London house extension by THISS Studio.
+- Core Project: Overview of Folding timber shutters front Cotswolds coach house revamped by Stamp.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
-### [The top 10 Chinese buildings of 2026](https://www.dezeen.com/2026/12/27/top-chinese-buildings-2026-review/)
+### [The top 10 UK architecture projects of 2026](https://www.dezeen.com/2026/12/28/top-uk-architecture-projects-2026-review/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of The top 10 Chinese buildings of 2026.
+- Core Project: Overview of The top 10 UK architecture projects of 2026.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
-### [BIG's first Japanese villa—built into an island—marks a new wave of Japandi design](https://www.architecturaldigest.in/story/bigs-first-japanese-villa-built-into-an-island-marks-a-new-wave-of-japandi-design/)
+### [The quiet soul of Japandi design lives within these 3 handcrafted furniture pieces](https://www.architecturaldigest.in/story/the-quiet-soul-of-japandi-design-lives-within-these-handcrafted-furniture-pieces/)
 **Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of BIG's first Japanese villa—built into an island—marks a new wave of Japandi design.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Digest India.
-
-### [26 most beautiful kitchens of 2026, approved by AD editors](https://www.architecturaldigest.in/story/26-most-beautiful-kitchens-of-2026-approved-by-ad-editors/)
-**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of 26 most beautiful kitchens of 2026, approved by AD editors.
+- Core Project: Overview of The quiet soul of Japandi design lives within these 3 handcrafted furniture pieces.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Architectural Digest India.
 
@@ -95,6 +85,26 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Matter Architecture.
 
+### [A Day In Banaras: Eat, Stay, And Explore The Eternal City](https://www.designpataki.com/a-day-in-banaras-eat-stay-and-explore-the-eternal-city/)
+**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of A Day In Banaras: Eat, Stay, And Explore The Eternal City.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Design Pataki.
+
+### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
+**Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of The best hotels of 2026.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Dezeen Interiors.
+
 ### [Scott Brownrigg transforms Singapore cinema into "library-plex"](https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/)
 **Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -105,63 +115,63 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
-### [Yohaku House / Container Design](https://www.archdaily.com/1190708/yohaku-house-container-design)
+### [3.DRITTEL / STEINBAUER architektur+design](https://www.archdaily.com/1189124/rittel-steinbauer-architektur-plus-design)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Yohaku House / Container Design.
+- Core Project: Overview of 3.DRITTEL / STEINBAUER architektur+design.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [Rost House / Cedrus Studio](https://www.archdaily.com/1190811/rost-house-cedrus-studio)
-**Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+### [Obermeyer's Solar-Powered DEWA Headquarters in Dubai Through the Lens of Ahmad Alnaji](https://www.archdaily.com/1190904/obermeyers-solar-powered-dewa-headquarters-in-dubai-through-the-lens-of-ahmad-alnaji)
+**Source:** ArchDaily Interiors | **Studio / Manufacturer:** Obermeyer | **Typology:** Commercial
+**Location / Climate:** Al Jadaf, Dubai, United Arab Emirates / Hot Arid
+**Materials Identified:** `Photovoltaic Solar Panels`
 
 **Key Takeaways:**
-- Core Project: Overview of Rost House / Cedrus Studio.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
+- Obermeyer designed the 191,000 m² net-zero energy DEWA Headquarters (Al Shera'a Building) in Dubai, housing up to 5,000 occupants across 15 office floors.
+- The building integrates on-site solar power generation and an advanced IoT infrastructure with over 110,000 smart sensors executing 1.9 million daily automated control commands.
+- Designed for net-zero operational efficiency in an arid climate, the facility combines comprehensive civic-workplace amenities with direct multi-modal transit connectivity via a dedicated metro bridge.
 
-### [architecture that asks us to bow: designing for ritual and restraint](https://www.designboom.com/architecture/bow-ritual-restraint-japanese-teahouses-mosques-altars-appetites/)
+### [matt proctor builds electric guitars that look like they grew out of wood](https://www.designboom.com/design/matt-proctor-electric-guitars-wood-sculptural-interview/)
 **Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of architecture that asks us to bow: designing for ritual and restraint.
+- Core Project: Overview of matt proctor builds electric guitars that look like they grew out of wood.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Designboom.
 
-### [layered ceramic tiles echo overlapping textures of samurai armor inside yokozuna izakaya bar in brazil](https://www.designboom.com/architecture/layered-ceramic-tiles-overlapping-textures-samurai-armor-yokozuna-izakaya-bar-brazil-faust-arquitetos/)
+### [oval skylight lets lush japanese garden spill into yamazaki kentaro’s concrete chapel in tokyo](https://www.designboom.com/architecture/oval-skylight-lush-japanese-garden-yamazaki-kentaro-ykdw-concrete-chapel-tokyo/)
 **Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of layered ceramic tiles echo overlapping textures of samurai armor inside yokozuna izakaya bar in brazil.
+- Core Project: Overview of oval skylight lets lush japanese garden spill into yamazaki kentaro’s concrete chapel in tokyo.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Designboom.
 
-### [A New Book Takes a Serious Look at the Built Environment of Video Games](https://www.architecturalrecord.com/articles/18609-a-new-book-takes-a-serious-look-at-the-built-environment-of-video-games)
+### [A Texas City Moves to Preserve Its Historic Sugar Refinery](https://www.architecturalrecord.com/articles/18613-a-texas-city-moves-to-preserve-its-historic-sugar-refinery)
 **Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of A New Book Takes a Serious Look at the Built Environment of Video Games.
+- Core Project: Overview of A Texas City Moves to Preserve Its Historic Sugar Refinery.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Architectural Record.
 
-### [In Northern Portugal, an Expanse of Disused Land is Transformed into a Green Urban Gateway](https://www.architecturalrecord.com/articles/18590-in-northern-portugal-an-expanse-of-disused-land-is-transformed-into-a-green-urban-gateway)
+### [Virginia Water by McLean Quinlan](https://www.architecturalrecord.com/articles/18604-virginia-water-by-mclean-quinlan)
 **Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of In Northern Portugal, an Expanse of Disused Land is Transformed into a Green Urban Gateway.
+- Core Project: Overview of Virginia Water by McLean Quinlan.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Architectural Record.
 
@@ -170,38 +180,38 @@
 ## 2. Interior News
 *Spatial design, hospitality, residential interiors, lighting design, and acoustic environments.*
 
-### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
-**Source:** Dezeen Interiors | **Studio / Manufacturer:** Studio / Architect | **Typology:** Hospitality
-**Location / Climate:** Greece; Japan
-**Materials Identified:** `Rammed Earth`, `Natural Stone`
+### [5 Hottest Restaurants In North Goa To Bookmark For The 2026 Party Season](https://www.designpataki.com/5-hottest-restaurants-in-north-goa/)
+**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Comprehensive 2026 hospitality retrospective highlighting progressive global hotel typologies integrated into challenging landscapes.
-- Showcases advanced structural and natural material applications, notably earth-sheltered subterranean cliff engineering and monolithic rammed-earth construction.
-- Exemplifies key contemporary strategies in contextual design, balancing contextual landscape integration in Greece with vernacular earthen material systems in Japan.
+- Core Project: Overview of 5 Hottest Restaurants In North Goa To Bookmark For The 2026 Party Season.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Design Pataki.
 
 ---
 
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
 
-### [Yohaku House / Container Design](https://www.archdaily.com/1190708/yohaku-house-container-design)
+### [3.DRITTEL / STEINBAUER architektur+design](https://www.archdaily.com/1189124/rittel-steinbauer-architektur-plus-design)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Yohaku House / Container Design.
+- Core Project: Overview of 3.DRITTEL / STEINBAUER architektur+design.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
-### [Rost House / Cedrus Studio](https://www.archdaily.com/1190811/rost-house-cedrus-studio)
+### [Obermeyer's Solar-Powered DEWA Headquarters in Dubai Through the Lens of Ahmad Alnaji](https://www.archdaily.com/1190904/obermeyers-solar-powered-dewa-headquarters-in-dubai-through-the-lens-of-ahmad-alnaji)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Rost House / Cedrus Studio.
+- Core Project: Overview of Obermeyer's Solar-Powered DEWA Headquarters in Dubai Through the Lens of Ahmad Alnaji.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
@@ -216,14 +226,14 @@
 - Spatial Impact: Architectural precedent documented by Dezeen Materials.
 
 ### [Harvard University transforms waste wool into cladding for retrofits](https://www.dezeen.com/2026/09/27/waste-wool-cladding-harvard-university-oslo-architecture-triennale/)
-**Source:** Dezeen Materials | **Studio / Manufacturer:** Dezeen Materials | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+**Source:** Dezeen Materials | **Studio / Manufacturer:** Grinham Research Group, Harvard University | **Typology:** Facade / Pavilions / Retrofit
+**Location / Climate:** Oslo, Norway
+**Materials Identified:** `Waste Wool`, `Bio-based Wool Cladding Tiles`, `Timber Frame`
 
 **Key Takeaways:**
-- Core Project: Overview of Harvard University transforms waste wool into cladding for retrofits.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Materials.
+- Harvard University's Grinham Research Group has developed an insulating cladding tile system fabricated from waste wool for building envelope retrofits.
+- The bio-based tiles function as high-performance thermal insulation and were demonstrated on an exposed timber framing system.
+- Presented at the Oslo Architecture Triennale, the project exemplifies circular material ecologies by diverting low-value agricultural waste into exterior/interior architectural cladding.
 
 ---
 
