@@ -4,76 +4,76 @@
 > Executive Architectural & Material Intelligence compiled from verified global publications.
 
 ### Executive Pipeline Metrics
-- **Verified Curated Items:** 21
-- **Architectural Innovations:** 16
-- **Spatial & Interior Design:** 1
-- **Newly Launched Materials:** 4
-- **Off-Topic / Ads Filtered Out:** 1
+- **Verified Curated Items:** 19
+- **Architectural Innovations:** 14
+- **Spatial & Interior Design:** 2
+- **Newly Launched Materials:** 3
+- **Off-Topic / Ads Filtered Out:** 3
 
 ---
 
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
 
-### [Teodoro García I / Estudio PB.](https://www.archdaily.com/1191087/teodoro-garcia-i-estudio-pb)
-**Source:** ArchDaily | **Studio / Manufacturer:** Estudio PB | **Typology:** Residential
-**Location / Climate:** Chacarita, Buenos Aires, Argentina / Temperate
-**Materials Identified:** `Specified on site`
-
-**Key Takeaways:**
-- Estudio PB introduces Teodoro García I, an urban intervention inserted into the hybrid neighborhood fabric of Chacarita in Buenos Aires.
-- The provided project excerpt highlights the contextual dialogue between traditional residential typologies and contemporary infill developments.
-- The scheme addresses the spatial friction and synergy between historic domestic street culture and emerging urban public space uses.
-
-### [RR House / Fernandes Atem Arquitetos](https://www.archdaily.com/1191021/rr-house-fernandes-atem-arquitetos)
-**Source:** ArchDaily | **Studio / Manufacturer:** Fernandes Atem Arquitetos | **Typology:** Residential
+### [Project Residence 1916 / Minimalist Architecture & Design Studio](https://www.archdaily.com/1190733/project-residence-1916-minimalist-architecture-and-design-studio)
+**Source:** ArchDaily | **Studio / Manufacturer:** Minimalist Architecture & Design Studio | **Typology:** Residential
 **Location / Climate:** Global
 **Materials Identified:** `Specified on site`
 
 **Key Takeaways:**
-- Core Project Takeaway: RR House by Fernandes Atem Arquitetos is a residential project shaped directly by site topography and natural landform constraints.
-- Technical/Material Specifications: The site strategy utilizes an incisive cut at one-third of the site depth to generate a stabilized programmatic plateau.
-- Spatial or Environmental Significance: The excavated plateau optimizes slope conditions to host the primary functional spaces of the residence.
+- Residence 1916 by Minimalist Architecture & Design Studio decomposes the conventional pitched-roof house archetype into an interconnected constellation of volumes.
+- The spatial configuration uses varying scales, orientations, and gabled roof geometries to establish an organic rhythm and structural hierarchy rather than a singular monolithic form.
+- The fractured volumetric massing allows the residential program to respond adaptively and visually to its immediate contextual surroundings.
+
+### [Yu-Cheng Sheltered Workshop Campus / JJP Architects & Planners](https://www.archdaily.com/1190699/yu-cheng-sheltered-workshop-campus-jjp-architects-and-planners)
+**Source:** ArchDaily | **Studio / Manufacturer:** JJP Architects & Planners | **Typology:** Civic / Community
+**Location / Climate:** Taipei City, Taiwan / Subtropical
+**Materials Identified:** `Specified on site`
+
+**Key Takeaways:**
+- Transformation of an underutilized infrastructural void beneath the Jianguo Expressway into the Yu-Cheng Sheltered Workshop Campus by JJP Architects & Planners.
+- Adaptive spatial programming addressing acoustic, light, and urban constraints inherent to elevated highway undercroft infrastructure.
+- Activation of residual urban real estate in central Taipei into an inclusive, accessible civic hub providing employment for individuals with intellectual disabilities.
+
+### [Will Gamble Architects adds glass extension to former Thames-side pub](https://www.dezeen.com/2026/12/30/fishermans-lodge-will-gamble-pub-thames-refurbishment/)
+**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Will Gamble Architects adds glass extension to former Thames-side pub.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
 ### [Baird Architects creates "uplifting work spaces" at artist campus in Maine](https://www.dezeen.com/2026/12/29/baird-architects-ellis-beauregard-foundation-maine/)
-**Source:** Dezeen Architecture | **Studio / Manufacturer:** Baird Architects | **Typology:** Cultural
-**Location / Climate:** Maine, USA
-**Materials Identified:** `Green roof assemblies`, `High-performance architectural glazing / Skylights`
-
-**Key Takeaways:**
-- Baird Architects has completed an energy-positive studio campus for the Ellis-Beauregard Foundation in Maine designed to generate a surplus of clean energy.
-- The project features high-performance building envelope systems including extensive green vegetative roofs and large overhead skylights.
-- The design couples net-zero regenerative environmental performance with daylight-driven, uplifting spatial planning for working artists.
-
-### [Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside](https://www.dezeen.com/2026/12/29/france-farmhouse-renovation-dusapin-associes-architectes/)
-**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dusapin & Associés Architectes | **Typology:** Residential / Adaptive Reuse
-**Location / Climate:** South of Paris, France / Temperate
-**Materials Identified:** `Oak`, `Natural Stone`
-
-**Key Takeaways:**
-- Dusapin & Associés Architectes transformed a 1930 agricultural farmhouse into a single-family residence by inserting a modern volume between two existing perpendicular structures.
-- The new connecting volume is predominantly constructed and clad in oak, creating a warm, lightweight material dialogue against the original heavy rural stonework.
-- The intervention serves as an adaptive reuse model, bridging historic farm typologies with contemporary living spaces in the rural area south of Paris.
-
-### [David Bowie at home: 10 photos of the Rock legend off-duty](https://www.architecturaldigest.in/story/david-bowie-at-home-photos-of-the-rock-legend-off-duty/)
-**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
+**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of David Bowie at home: 10 photos of the Rock legend off-duty.
+- Core Project: Overview of Baird Architects creates "uplifting work spaces" at artist campus in Maine.
 - Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Digest India.
+- Spatial Impact: Architectural precedent documented by Dezeen Architecture.
+
+### [India's best architecture of 2026, including Sanjay Puri's award-winning Indore university](https://www.architecturaldigest.in/story/indias-best-architecture-of-2026-including-sanjay-puris-award-winning-indore-university/)
+**Source:** Architectural Digest India | **Studio / Manufacturer:** Compartment s4 / Sanjay Puri Architects | **Typology:** Cultural / Museum / Adaptive Reuse
+**Location / Climate:** Bhowali, Uttarakhand, India / Himalayan Temperate
+**Materials Identified:** `Pine Wood`, `Teak Wood`, `Glass Skylight Ridge Panels`, `Aluminum-coated Reflectors`
+
+**Key Takeaways:**
+- The feature explores notable Indian architecture, spotlighting the adaptive reuse and restoration of a historic 19th-century Shauka dharamshala into a climate-responsive museum in Bhowali, Uttarakhand.
+- Material interventions include pine ceilings, teak columns and railings, aluminum-coated reflector lamps, and replacement of solid ridge panels with glass skylights for passive daylighting.
+- Led by Compartment s4, the project revives vernacular Himalayan wayside infrastructure (sarai/dharamshala) while implementing regional vernacular woodwork and natural lighting strategies.
 
 ### [The practice of Varna Shashidhar Landscape Architecture](https://thinkmatter.in/2026/12/22/the-practice-of-vsla/)
-**Source:** Matter Architecture | **Studio / Manufacturer:** Matter Architecture | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+**Source:** Matter Architecture | **Studio / Manufacturer:** Varna Shashidhar Landscape Architecture (VSLA) | **Typology:** Landscape Architecture
+**Location / Climate:** Bengaluru, India
+**Materials Identified:** `Specified on site`
 
 **Key Takeaways:**
-- Core Project: Overview of The practice of Varna Shashidhar Landscape Architecture.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Matter Architecture.
+- Profile of Bengaluru-based practice Varna Shashidhar Landscape Architecture (VSLA), examining their design methodology centered on everyday landscapes.
+- Technical and spatial discourse emphasizes the direct intersection and balance between built interventions and native natural ecology.
+- The firm prioritizes deep ecological awareness and contextual responsiveness beyond surface-level sensorial cues.
 
 ### [The Future of Drawing](https://thinkmatter.in/2026/10/13/the-future-of-drawing/)
 **Source:** Matter Architecture | **Studio / Manufacturer:** Matter Architecture | **Typology:** Mixed / Contemporary
@@ -85,26 +85,6 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Matter Architecture.
 
-### [At MoMA Now: Nilima Sheikh On Kashmir, Climate Change & Much More](https://www.designpataki.com/at-moma-now-nilima-sheikh-on-kashmir-climate-change-much-more/)
-**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of At MoMA Now: Nilima Sheikh On Kashmir, Climate Change & Much More.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Design Pataki.
-
-### [Eat, Stay, Explore: How To Have The Most Unique Sri Lanka Holiday](https://www.designpataki.com/eat-stay-explore-how-to-have-the-most-unique-sri-lanka-holiday/)
-**Source:** Design Pataki | **Studio / Manufacturer:** Design Pataki | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Eat, Stay, Explore: How To Have The Most Unique Sri Lanka Holiday.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Design Pataki.
-
 ### [The best hotels of 2026](https://www.dezeen.com/2026/12/26/best-hotels-2026-review/)
 **Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -115,103 +95,103 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
-### [Scott Brownrigg transforms Singapore cinema into "library-plex"](https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/)
-**Source:** Dezeen Interiors | **Studio / Manufacturer:** Dezeen Interiors | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Scott Brownrigg transforms Singapore cinema into "library-plex".
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Dezeen Interiors.
-
-### [Teodoro García I / Estudio PB.](https://www.archdaily.com/1191087/teodoro-garcia-i-estudio-pb)
+### [Project Residence 1916 / Minimalist Architecture & Design Studio](https://www.archdaily.com/1190733/project-residence-1916-minimalist-architecture-and-design-studio)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Teodoro García I / Estudio PB..
+- Core Project: Overview of Project Residence 1916 / Minimalist Architecture & Design Studio.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [RR House / Fernandes Atem Arquitetos](https://www.archdaily.com/1191021/rr-house-fernandes-atem-arquitetos)
+### [Yu-Cheng Sheltered Workshop Campus / JJP Architects & Planners](https://www.archdaily.com/1190699/yu-cheng-sheltered-workshop-campus-jjp-architects-and-planners)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of RR House / Fernandes Atem Arquitetos.
+- Core Project: Overview of Yu-Cheng Sheltered Workshop Campus / JJP Architects & Planners.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [TOP 10: 2026’s most innovative homes under 65 sqm](https://www.designboom.com/architecture/top-10-homes-under-65-sqm-of-2026/)
+### [ROAR brings neuroscience design, spatial rhythm and chicago heritage to law office](https://www.designboom.com/readers/roar-white-case-law-office-chicago-interior-design/)
 **Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of TOP 10: 2026’s most innovative homes under 65 sqm.
+- Core Project: Overview of ROAR brings neuroscience design, spatial rhythm and chicago heritage to law office.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Designboom.
 
-### [Announcing the 2026 Cocktail Napkin Sketch Contest Winners](https://www.architecturalrecord.com/articles/18603-announcing-the-2026-cocktail-napkin-sketch-contest-winners)
+### [we are hiring – lab editor](https://www.designboom.com/design/we-are-hiring-lab-editor-2027/)
+**Source:** Designboom | **Studio / Manufacturer:** Designboom | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of we are hiring – lab editor.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Designboom.
+
+### [Casa de las Aves by León Orraca Arquitectos and V Taller](https://www.architecturalrecord.com/articles/18611-casa-de-las-aves-by-leon-orraca-arquitectos-and-v-taller)
 **Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Announcing the 2026 Cocktail Napkin Sketch Contest Winners.
+- Core Project: Overview of Casa de las Aves by León Orraca Arquitectos and V Taller.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Architectural Record.
 
-### [House in Nakano by Hiroyuki Oinuma / HOAA](https://www.architecturalrecord.com/articles/18610-house-in-nakano-by-hiroyuki-oinuma-hoaa)
-**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+### [Yu-Cheng Sheltered Workshop Campus / JJP Architects & Planners](https://www.archdaily.com/1190699/yu-cheng-sheltered-workshop-campus-jjp-architects-and-planners)
+**Source:** ArchDaily Materials | **Studio / Manufacturer:** JJP Architects & Planners | **Typology:** Civic
+**Location / Climate:** Taipei City, Taiwan / Humid Subtropical
+**Materials Identified:** `Specified on site`
 
 **Key Takeaways:**
-- Core Project: Overview of House in Nakano by Hiroyuki Oinuma / HOAA.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Record.
+- JJP Architects & Planners has transformed underutilized urban void space beneath Taipei's Jianguo Expressway into the Yu-Cheng Sheltered Workshop Campus.
+- The infrastructural infill project repurposes residual spaces under elevated highway spans into secure, climate-sheltered facilities for vocational training and employment.
+- The intervention highlights progressive social and urban planning by embedding community infrastructure for individuals with intellectual disabilities directly into central urban transit corridors.
 
 ---
 
 ## 2. Interior News
 *Spatial design, hospitality, residential interiors, lighting design, and acoustic environments.*
 
-### [Beautiful Indian homes today look like this 700-square-foot Navi Mumbai apartment](https://www.architecturaldigest.in/story/this-navi-mumbai-apartment-is-what-beautiful-indian-homes-look-like-today/)
-**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+### [20 refreshing bathroom designs that are perfect for your dream makeover](https://www.architecturaldigest.in/story/20-refreshing-bathroom-designs-that-are-perfect-for-your-dream-makeover/)
+**Source:** Architectural Digest India | **Studio / Manufacturer:** Construction Associates, Bonita Casa, Suvarna Jain, Smit Shah Innovative Designs (SSID) | **Typology:** Residential
+**Location / Climate:** India (including Gurugram and Mumbai)
+**Materials Identified:** `White-veined marble`, `Textured plaster`, `Timber ceiling slats`, `Pebbles`, `Brass`, `Ceramic tile`, `Natural stone`, `Glass`
 
 **Key Takeaways:**
-- Core Project: Overview of Beautiful Indian homes today look like this 700-square-foot Navi Mumbai apartment.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Digest India.
+- A showcase of high-end residential bathroom designs shifting the typology from secondary utility zones to rigorously detailed wellness sanctuaries.
+- Material palettes emphasize textural contrast, integrating white-veined marble, acoustic wooden ceiling slats, cast plaster, brass accents, and custom on-site masonry/tile bathtubs.
+- Spatial innovations focus on deep biophilic integration, pairing framed living walls, glazed garden enclosures, and layered lighting to merge interior wash zones with natural landscapes.
+
+### [Scott Brownrigg transforms Singapore cinema into "library-plex"](https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/)
+**Source:** Dezeen Interiors | **Studio / Manufacturer:** Scott Brownrigg | **Typology:** Civic / Cultural
+**Location / Climate:** Singapore / Tropical
+**Materials Identified:** `Specified on site`
+
+**Key Takeaways:**
+- Scott Brownrigg completes the adaptive reuse transformation of a former shopping mall cinema into the Ang Mo Kio 'library-plex' in Singapore.
+- The spatial design introduces a central, spiralling vertical tower of books serving as both a core organizational element and sculptural storage volume.
+- The intervention highlights sustainable urban retrofitting by reclaiming deep-plan commercial entertainment space for civic and public learning infrastructure.
 
 ---
 
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
 
-### [Teodoro García I / Estudio PB.](https://www.archdaily.com/1191087/teodoro-garcia-i-estudio-pb)
+### [Project Residence 1916 / Minimalist Architecture & Design Studio](https://www.archdaily.com/1190733/project-residence-1916-minimalist-architecture-and-design-studio)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Teodoro García I / Estudio PB..
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by ArchDaily Materials.
-
-### [RR House / Fernandes Atem Arquitetos](https://www.archdaily.com/1191021/rr-house-fernandes-atem-arquitetos)
-**Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of RR House / Fernandes Atem Arquitetos.
+- Core Project: Overview of Project Residence 1916 / Minimalist Architecture & Design Studio.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
