@@ -4,36 +4,46 @@
 > Executive Architectural & Material Intelligence compiled from verified global publications.
 
 ### Executive Pipeline Metrics
-- **Verified Curated Items:** 21
-- **Architectural Innovations:** 17
+- **Verified Curated Items:** 22
+- **Architectural Innovations:** 18
 - **Spatial & Interior Design:** 0
 - **Newly Launched Materials:** 4
-- **Off-Topic / Ads Filtered Out:** 1
+- **Off-Topic / Ads Filtered Out:** 0
 
 ---
 
 ## 1. Architectural News
 *Structures, civic & cultural developments, masterplans, and structural engineering feats.*
 
-### [Prism House / PS | Pascali Semerdjian Arquitetos](https://www.archdaily.com/1191026/prism-house-ps-pascali-semerdjian-arquitetos)
+### [Betweenness Light Installation at Jinji Lake / Atelier Yipan](https://www.archdaily.com/1191062/betweenness-light-installation-at-jinji-lake-atelier-yipan)
 **Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Prism House / PS | Pascali Semerdjian Arquitetos.
+- Core Project: Overview of Betweenness Light Installation at Jinji Lake / Atelier Yipan.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily.
 
-### [Las Tres Marías / Claudio Rojas](https://www.archdaily.com/1191119/las-tres-marias-claudio-rojas)
+### [ONTO Álvaro Obregón / CRB Arquitectos](https://www.archdaily.com/1191124/onto-alvaro-obregon-crb-arquitectos)
 **Source:** ArchDaily | **Studio / Manufacturer:** ArchDaily | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Las Tres Marías / Claudio Rojas.
+- Core Project: Overview of ONTO Álvaro Obregón / CRB Arquitectos.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily.
+
+### [Berlin design student reinvents wine glass to curb excessive drinking](https://www.dezeen.com/2026/12/31/toni-muller-entkatert-glassware/)
+**Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of Berlin design student reinvents wine glass to curb excessive drinking.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
 ### [Wadhal and Max Radford revamp London home with recurring steel-mesh details](https://www.dezeen.com/2026/12/30/wadhal-max-radford-stepwell-house/)
 **Source:** Dezeen Architecture | **Studio / Manufacturer:** Dezeen Architecture | **Typology:** Mixed / Contemporary
@@ -45,6 +55,16 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Architecture.
 
+### [8 most beautiful hotels, homestays and resorts of 2026, approved by AD editors](https://www.architecturaldigest.in/story/most-beautiful-hotels-homestays-and-resorts-of-2026-approved-by-ad-editors/)
+**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of 8 most beautiful hotels, homestays and resorts of 2026, approved by AD editors.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Architectural Digest India.
+
 ### [India's best architecture of 2026, including Sanjay Puri's award-winning Indore university](https://www.architecturaldigest.in/story/indias-best-architecture-of-2026-including-sanjay-puris-award-winning-indore-university/)
 **Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -52,16 +72,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of India's best architecture of 2026, including Sanjay Puri's award-winning Indore university.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Digest India.
-
-### [20 refreshing bathroom designs that are perfect for your dream makeover](https://www.architecturaldigest.in/story/20-refreshing-bathroom-designs-that-are-perfect-for-your-dream-makeover/)
-**Source:** Architectural Digest India | **Studio / Manufacturer:** Architectural Digest India | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of 20 refreshing bathroom designs that are perfect for your dream makeover.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Architectural Digest India.
 
@@ -125,23 +135,23 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Dezeen Interiors.
 
-### [Prism House / PS | Pascali Semerdjian Arquitetos](https://www.archdaily.com/1191026/prism-house-ps-pascali-semerdjian-arquitetos)
+### [Betweenness Light Installation at Jinji Lake / Atelier Yipan](https://www.archdaily.com/1191062/betweenness-light-installation-at-jinji-lake-atelier-yipan)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Prism House / PS | Pascali Semerdjian Arquitetos.
+- Core Project: Overview of Betweenness Light Installation at Jinji Lake / Atelier Yipan.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
-### [Las Tres Marías / Claudio Rojas](https://www.archdaily.com/1191119/las-tres-marias-claudio-rojas)
+### [ONTO Álvaro Obregón / CRB Arquitectos](https://www.archdaily.com/1191124/onto-alvaro-obregon-crb-arquitectos)
 **Source:** ArchDaily Interiors | **Studio / Manufacturer:** ArchDaily Interiors | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Las Tres Marías / Claudio Rojas.
+- Core Project: Overview of ONTO Álvaro Obregón / CRB Arquitectos.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Interiors.
 
@@ -165,6 +175,16 @@
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Designboom.
 
+### [The Year in Superlatives: 26 Memorable Projects from 2026](https://www.architecturalrecord.com/articles/18620-the-year-in-superlatives-26-memorable-projects-from-2026)
+**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
+**Location / Climate:** Global
+**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
+
+**Key Takeaways:**
+- Core Project: Overview of The Year in Superlatives: 26 Memorable Projects from 2026.
+- Material Specifications: Extracted from verified publication editorial stream.
+- Spatial Impact: Architectural precedent documented by Architectural Record.
+
 ### [Tribute: Remembering Those We Lost in 2026](https://www.architecturalrecord.com/articles/18602-tribute-remembering-those-we-lost-in-2026)
 **Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
@@ -172,16 +192,6 @@
 
 **Key Takeaways:**
 - Core Project: Overview of Tribute: Remembering Those We Lost in 2026.
-- Material Specifications: Extracted from verified publication editorial stream.
-- Spatial Impact: Architectural precedent documented by Architectural Record.
-
-### [Casa de las Aves by León Orraca Arquitectos and V Taller](https://www.architecturalrecord.com/articles/18611-casa-de-las-aves-by-leon-orraca-arquitectos-and-v-taller)
-**Source:** Architectural Record | **Studio / Manufacturer:** Architectural Record | **Typology:** Mixed / Contemporary
-**Location / Climate:** Global
-**Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
-
-**Key Takeaways:**
-- Core Project: Overview of Casa de las Aves by León Orraca Arquitectos and V Taller.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by Architectural Record.
 
@@ -197,23 +207,23 @@ _No verified interior spaces in this cycle._
 ## 3. Newly Launched Material News
 *Engineered surfaces, bio-based composites, facade technologies, and sustainable material breakthroughs.*
 
-### [Prism House / PS | Pascali Semerdjian Arquitetos](https://www.archdaily.com/1191026/prism-house-ps-pascali-semerdjian-arquitetos)
+### [Betweenness Light Installation at Jinji Lake / Atelier Yipan](https://www.archdaily.com/1191062/betweenness-light-installation-at-jinji-lake-atelier-yipan)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Prism House / PS | Pascali Semerdjian Arquitetos.
+- Core Project: Overview of Betweenness Light Installation at Jinji Lake / Atelier Yipan.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
-### [Las Tres Marías / Claudio Rojas](https://www.archdaily.com/1191119/las-tres-marias-claudio-rojas)
+### [ONTO Álvaro Obregón / CRB Arquitectos](https://www.archdaily.com/1191124/onto-alvaro-obregon-crb-arquitectos)
 **Source:** ArchDaily Materials | **Studio / Manufacturer:** ArchDaily Materials | **Typology:** Mixed / Contemporary
 **Location / Climate:** Global
 **Materials Identified:** `Engineered Timber`, `Architectural Glass`, `Concrete`
 
 **Key Takeaways:**
-- Core Project: Overview of Las Tres Marías / Claudio Rojas.
+- Core Project: Overview of ONTO Álvaro Obregón / CRB Arquitectos.
 - Material Specifications: Extracted from verified publication editorial stream.
 - Spatial Impact: Architectural precedent documented by ArchDaily Materials.
 
